@@ -365,7 +365,7 @@ $("fab").addEventListener("click", dip);
 ["who","occ","when","sort"].forEach(id => $(id).addEventListener("input", render));
 $("f").addEventListener("submit", e => { e.preventDefault(); render(); $("results").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
 // Google Analytics loads only after the visitor accepts cookies (UK PECR), and only on the live site.
-const GA_ID = "";
+const GA_ID = "G-MNRDSY21NX";
 const live = /(^|\.)pressiefinder\.co\.uk$/.test(location.hostname);
 function loadGA(){
   if (!GA_ID || window.gtag) return;

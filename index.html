@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pressie Finder</title>
+<meta name="claude:search" content="Pressie Finder, a budget gift finder: pick a budget from £10 to £50, who the gift is for, the occasion, how fast you need it and what they love, and get matching gift ideas with prices, pictures and buy links, or press Lucky dip for a surprise pick. A festive deep red night-sky hero with an illustrated stack of presents, a white finder panel, then polished gift cards. Like a gift guide or present picker app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf3f5,#14070c);--ink:light-dark(#2a0f1a,#f8eef2);--mute:light-dark(#7a5a67,#c4a9b4);--wine:#5c0a26;--red:#c3123f;--gold:#ffc93c;--panel:light-dark(#fff,#21101a);--card:light-dark(#fff,#1d0d15);--line:light-dark(#f1dfe5,#3a1d29);--soft:light-dark(#fdf2f5,#2a1420);--pr:light-dark(#c3123f,#ff7a98);--shadow:0 10px 30px light-dark(rgba(92,10,38,.12),rgba(0,0,0,.5))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+/* hero */
+.hero{color:#fff;background:radial-gradient(1.5px 1.5px at 12% 20%,#fff9 50%,transparent),radial-gradient(2px 2px at 30% 70%,#fff8 50%,transparent),radial-gradient(1.5px 1.5px at 55% 15%,#fff9 50%,transparent),radial-gradient(2px 2px at 78% 40%,#fff7 50%,transparent),radial-gradient(1.5px 1.5px at 90% 80%,#fff9 50%,transparent),radial-gradient(2px 2px at 45% 45%,#fff6 50%,transparent),linear-gradient(160deg,#3d0519 0%,var(--wine) 45%,#8c0d2c 100%);padding-bottom:120px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fredoka,sans-serif;font-weight:700;font-size:22px;text-decoration:none}
+.logo svg{width:34px;height:34px}
+nav .pill{font-size:14px;font-weight:800;background:#ffffff1f;border:1px solid #ffffff40;border-radius:999px;padding:6px 14px}
+.heroin{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:clamp(12px,3vw,36px)}
+.hero h1{font-size:clamp(38px,6.5vw,62px);font-weight:700;letter-spacing:-.01em}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:clamp(16px,2vw,19px);color:#ffdbe5;max-width:44ch;margin:.7em 0 1.1em}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;margin:0;list-style:none;font-weight:700;font-size:15px}
+.ticks li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold);margin-right:8px}
+.art svg{width:100%;height:auto;max-height:300px;display:block}
+@media(max-width:700px){.heroin{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:240px;margin:-6px auto 0}.hero{padding-bottom:110px}nav .pill{display:none}}
+/* finder panel */
+.panel{background:var(--panel);border-radius:28px;box-shadow:var(--shadow);margin-top:-96px;padding:clamp(18px,3vw,30px);position:relative;border:1px solid var(--line)}
+.step{font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:15px}
+.tiers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.tiers button{font:600 20px Fredoka,sans-serif;min-height:56px;border-radius:16px;border:2px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.tiers button.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 6px 16px rgba(195,18,63,.35)}
+@media(max-width:560px){.tiers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:800;font-size:14px;color:var(--mute);margin-bottom:6px}
+select{width:100%;font:inherit;font-size:16px;font-weight:700;min-height:50px;padding:8px 40px 8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c3123f' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink);appearance:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a0f1a}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.go button{font:600 18px Fredoka,sans-serif;min-height:52px;padding:8px 22px;border-radius:16px;cursor:pointer;border:0}
+.see{background:var(--red);color:#fff}
+.dipb{background:var(--gold);color:#2a0f1a}
+.go span{color:var(--mute);font-size:14px;font-weight:700}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* notice */
+.ship{margin:22px 0 0;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-weight:700;display:flex;gap:10px;align-items:flex-start}
+.ship::before{content:"";flex:none;width:12px;height:12px;margin-top:6px;border-radius:3px;background:var(--red);transform:rotate(45deg)}
+/* results */
+main{padding-block:clamp(28px,4vw,48px)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}
+.bar h2{font-size:clamp(26px,4vw,36px)}
+.bar select{width:auto;min-height:44px;background-color:var(--panel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.card{background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);border:1px solid var(--line)}
+.pic{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.pic img{width:100%;height:100%;object-fit:contain;padding:14px}
+.pic svg{width:46%;height:auto;max-height:76%;filter:none}
+.pic .tag{position:absolute;top:12px;left:12px}
+.pic .price{position:absolute;right:12px;bottom:12px;background:var(--card);color:var(--pr);border-radius:14px;padding:4px 12px;font:700 24px Fredoka,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:20px;font-weight:600}
+.meta{color:var(--mute);font-size:14px;font-weight:700}
+.tag{display:inline-block;background:var(--gold);color:#2a0f1a;font-weight:800;font-size:13px;border-radius:999px;padding:3px 11px}
+.fast{font-size:14px;font-weight:700;background:var(--soft);border-radius:12px;padding:8px 12px}
+.why{font-size:15px;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.btns a{flex:1 1 auto;text-align:center;font-weight:800;text-decoration:none;min-height:46px;display:flex;align-items:center;justify-content:center;padding:8px 14px;border-radius:14px}
+.buy{background:var(--red);color:#fff}
+.alt{background:var(--soft);color:var(--ink)}
+.empty{padding:32px;border:2px dashed var(--line);border-radius:22px;text-align:center;grid-column:1/-1}
+/* lucky dip */
+#dip{display:none;margin-bottom:28px;background:linear-gradient(150deg,var(--wine),#8c0d2c);color:#fff;border-radius:28px;padding:clamp(18px,3vw,28px);gap:22px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;box-shadow:var(--shadow)}
+#dip.show{display:grid}
+#dip .card{color:var(--ink);max-width:420px}#dip .card p{color:var(--ink);margin:0}
+#dip h2{font-size:clamp(30px,4vw,44px)}
+#dip h2 span{color:var(--gold)}
+#dip p{color:#ffdbe5;margin:.5em 0 1.1em}
+#dip button{font:600 17px Fredoka,sans-serif;min-height:48px;padding:8px 18px;border-radius:14px;border:0;background:var(--gold);color:#2a0f1a;cursor:pointer;margin:0 8px 8px 0}
+#dip button+button{background:#ffffff26;color:#fff}
+@media(max-width:700px){#dip{grid-template-columns:minmax(0,1fr)}}
+#fab{display:none}
+@media(max-width:700px){#fab{display:block;position:fixed;right:16px;bottom:16px;z-index:5;font:600 17px Fredoka,sans-serif;min-height:52px;padding:8px 20px;border-radius:999px;border:0;background:var(--gold);color:#2a0f1a;box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:pointer}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px)}#dip.show .card{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}}
+footer{background:var(--wine);color:#ffdbe5;font-size:14px;padding-block:32px 90px}
+footer p{margin:.4em 0;max-width:90ch}
+footer a{color:#fff}
+footer .logo{color:#fff;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav><a class="logo" href="#top" id="top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="16" width="30" height="20" rx="4" fill="#ffc93c"/><rect x="3" y="11" width="34" height="8" rx="3" fill="#ffd76a"/><rect x="18" y="11" width="4" height="25" fill="#c3123f"/><path d="M20 11c-4-7-11-6-9-1 1 2 5 2 9 1zm0 0c4-7 11-6 9-1-1 2-5 2-9 1z" fill="#c3123f"/></svg>Pressie Finder</a><span class="pill">Free · UK · Any budget</span></nav>
+<div class="heroin">
+<div><h1>Great gifts, <span>whatever</span> your budget</h1>
+<p>Pick a budget, tell us who it's for, and get the toys and gifts kids are actually asking for, with the best place to buy.</p>
+<ul class="ticks"><li>£10 to £50+</li><li>This year's most-wanted toys</li><li>Last-minute options</li></ul></div>
+<div class="art"><svg viewBox="0 0 320 260" aria-hidden="true">
+<ellipse cx="165" cy="246" rx="140" ry="12" fill="#00000040"/>
+<rect x="40" y="130" width="130" height="112" rx="10" fill="#ffc93c"/><rect x="40" y="130" width="130" height="112" rx="10" fill="url(#sh)"/><rect x="32" y="112" width="146" height="28" rx="8" fill="#ffd76a"/><rect x="96" y="112" width="18" height="130" fill="#c3123f"/><path d="M105 112c-16-28-46-24-38-6 5 9 22 9 38 6zm0 0c16-28 46-24 38-6-5 9-22 9-38 6z" fill="#e8355f"/>
+<rect x="178" y="160" width="104" height="82" rx="10" fill="#f8eef2"/><rect x="172" y="146" width="116" height="22" rx="7" fill="#fff"/><rect x="222" y="146" width="16" height="96" fill="#2f9e5b"/><path d="M230 146c-12-22-36-19-30-5 4 7 17 7 30 5zm0 0c12-22 36-19 30-5-4 7-17 7-30 5z" fill="#38b46a"/>
+<rect x="120" y="56" width="86" height="60" rx="9" fill="#e8355f"/><rect x="114" y="44" width="98" height="18" rx="6" fill="#ff5c80"/><rect x="155" y="44" width="16" height="72" fill="#ffc93c"/><path d="M163 44c-10-19-30-16-25-4 3 6 14 6 25 4zm0 0c10-19 30-16 25-4-3 6-14 6-25 4z" fill="#ffd76a"/>
+<g fill="#ffc93c"><path d="M262 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M60 60l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M290 110l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+<defs><linearGradient id="sh" x1="0" x2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>
+</svg></div>
+</div></div></header>
+<div class="wrap">
+<form class="panel" id="f">
+<p class="step"><b>1</b>Your budget</p>
+<div class="tiers" id="tiers" role="group" aria-label="Budget"></div>
+<div class="row">
+<div><label for="who">Who is it for?</label><select id="who">
+<option value="any">Anyone</option><option value="baby">Baby (0-2)</option><option value="little">Little one (3-5)</option><option value="kid" selected>Kid (6-9)</option><option value="tween">Tween (10-12)</option><option value="teen">Teen (13-17)</option><option value="adult">Adult</option><option value="family">The whole family</option></select></div>
+<div><label for="occ">Occasion</label><select id="occ">
+<option value="christmas">Christmas</option><option value="birthday">Birthday</option><option value="secret">Secret Santa</option><option value="wedding">Wedding</option><option value="newbaby">New baby</option><option value="thanks">Thank you</option></select></div>
+<div><label for="when">How fast do you need it?</label><select id="when">
+<option value="any">No rush</option><option value="fast">Last minute: today or tomorrow</option><option value="day">On Christmas Day: print or email it</option></select></div>
+</div>
+<p class="step" id="intl"><b>2</b>What do they love? <span style="font:700 14px Nunito,sans-serif;color:var(--mute)">(optional)</span></p>
+<div class="chips" id="chips" role="group" aria-labelledby="intl"></div>
+<div class="go"><button type="submit" class="see">Show my gifts</button><button type="button" class="dipb" id="dipbtn">Lucky dip</button><span>Can't decide? We'll pick one for you.</span></div>
+<p class="ship" id="ship"></p>
+</form>
+</div>
+<main class="wrap" id="results">
+<section id="dip" aria-live="polite"></section>
+<div class="bar"><div><h2 id="count">Gift ideas</h2><p style="margin:4px 0 0;color:var(--mute);font-weight:700;font-size:14px">Prices and stock checked 15 Dec 2026 · Only well-reviewed gifts from trusted shops</p></div>
+<div><label for="sort" style="display:inline;margin-right:8px">Sort</label><select id="sort"><option value="fit">Best fit</option><option value="viral">Most popular first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div></div>
+<div class="grid" id="grid"></div>
+</main>
+<button type="button" id="fab">Lucky dip</button>
+<footer><div class="wrap">
+<div class="logo">Pressie Finder</div>
+<p><strong>Popular picks</strong> come from the toy industry's official <a href="https://www.madeformums.com/news/product-news/dreamtoys-2026-top-toy-list-revealed/">DreamToys 2026 list</a> and the <a href="https://www.which.co.uk/news/article/trending-toys-and-where-to-find-them-cheapest-abtng5w466TT">Which?</a> and <a href="https://www.madeformums.com/reviews/must-have-toys-for-christmas-from-the-biggest-sellers/">MadeForMums</a> Christmas 2026 trend guides.</p>
+<p><strong>Prices and stock checked 15 Dec 2026.</strong> Prices, stock and delivery times change fast near Christmas, so check at checkout before you buy. Same-day options depend on your postcode and local store stock.</p>
+<p>As an Amazon Associate we earn from qualifying purchases. We may also earn a small commission from other shops' links, at no extra cost to you. It never changes which gifts we pick.</p>
+</div></footer>
+<script>
+{
+// Affiliate tag goes here once Amazon Associates approves the account (e.g. "pressiefinder-21").
+const AMZ_TAG = "pressiefinder-21";
+const INTS = [["build","Building & LEGO"],["create","Arts & crafts"],["cuddly","Cuddly toys"],["games","Games & puzzles"],["collect","Collecting & Pokémon"],["sensory","Squishy & fidget"],["music","Music & dancing"],["pretend","Pretend play"],["sport","Sport & outdoors"],["tech","Tech & gadgets"],["stories","Stories & books"],["home","Home & kitchen"],["experience","Days out"]];
+// How fast each shop can get it to you. f = 1 means same day or next day is possible.
+const SHOP = {
+  "Argos":[1,"Same day: free Click & Collect, or Fast Track delivery by 9pm for £7.95 if ordered by 1pm"],
+  "Amazon":[1,"Prime: next-day or same-day in many areas. Check the date at checkout"],
+  "Smyths":[1,"Click & Collect from your local Smyths store"],
+  "The Entertainer":[1,"Free in-store pickup, often ready within 30 minutes"],
+  "John Lewis":[1,"Click & Collect at John Lewis and Waitrose"],
+  "B&M":[1,"Pick it up in a B&M store"],
+  "Very":[1,"Next-day delivery available"]
+};
+const SLOW = "Delivery only, so order early";
+// [name, price, shop, url, [minAge,maxAge], interests, occasions, popular, why]
+// occasions: x christmas, b birthday, s secret santa, w wedding, n new baby, t thanks
+const G = [
+["Liar's UNO card game",5.99,"Smyths","https://www.smythstoys.com/uk/en-gb/toys/games-puzzles-and-books/board-games/family-board-games/uno-liars-card-game/p/254855",[7,99],["games"],"xbst",0,"A bluffing twist on UNO. Brilliant stocking filler for the whole family."],
+["Disney Stitch crystal art kit",9.99,"Craft Buddy","https://www.craftbuddyshop.com/collections/disney/products/disney-stitch-crystal-art-sparkle-studio-kit",[6,12],["create"],"xbs",1,"Stitch is everywhere this year. Sparkly gem art for under a tenner."],
+["The Big Squij Croissant",9.99,"Hamleys","https://www.hamleys.com/the-big-squij-croissant",[3,99],["sensory","cuddly"],"xbs",1,"Giant slow-rise squishy. Squishies are all over kids' TikTok this year."],
+["Clickeez Bubble Pop keychain",10,"Argos","https://www.argos.co.uk/product/8976466",[5,12],["sensory","collect"],"xbs",1,"Pocket-money version of the DreamToys 2026 Clickeez craze."],
+["Tomy Hide & Squeak Eggs",10,"Argos","https://www.argos.co.uk/product/4028868",[1,3],["sensory","games"],"xbn",0,"Rated 4.8 by 700+ Argos buyers. A classic toddler shape-sorter that squeaks."],
+["Mega Bloks First Builders 60-piece bag",10,"Argos","https://www.argos.co.uk/product/9082603",[1,5],["build"],"xbn",0,"Rated 4.9 by nearly 1,500 Argos buyers. Big chunky blocks for little hands."],
+["Bluey interactive book & 5-sound torch",10,"Argos","https://www.argos.co.uk/product/7666179",[3,6],["stories"],"xb",1,"Bluey book with a sound torch. Rated 4.8 at Argos."],
+["FIFA World Cup 2026 football (size 5)",10,"Argos","https://www.argos.co.uk/product/7896406",[5,99],["sport"],"xbs",0,"Official World Cup ball for a tenner."],
+["Four-function flip clock",12.99,"Wicked Uncle","https://www.wickeduncle.co.uk/presents/all/age-15-105/flip-clock",[13,99],["tech","home"],"xbst",0,"Retro flip clock for a teen's room or a grown-up's desk."],
+["LEGO Botanicals Rocking Plants",13.49,"Amazon","https://www.amazon.co.uk/dp/B0FPXFLNR7",[8,99],["build","home"],"xbstw",0,"Build-your-own plants. Loved by kids and adults alike."],
+["NeeDoh Swirl Niceberg",14,"The Entertainer","https://www.thetoyshop.com/sensory-toys/squishies/NeeDoh-Niceberg-Swirl-Squishy-Toy-%28Styles-Vary%29/p/586110",[3,99],["sensory"],"xbs",1,"DreamToys 2026 pick. Sold out online on 15 Dec, so ask at your local Entertainer."],
+["Momiji Sugar Plum message doll",14.99,"John Lewis","https://www.johnlewis.com/momiji-sugar-plum-wood-message-doll-assorted/p115582177",[6,99],["collect"],"xbst",0,"Collectable doll with a secret message inside. Sold out online on 15 Dec, so check your local John Lewis."],
+["Ravensburger 3D puzzle vase",14.99,"Ravensburger","https://www.ravensburger.co.uk/en-GB/products/3d-puzzles/3d-puzzle-organizer/vase-3d-puzzle-162pc-design-5-12008084",[12,99],["games","create","home"],"xbst",0,"A puzzle that becomes a real vase. Great for teens and adults."],
+["Bluey 'A Playful Day' Tonieplay game",14.99,"tonies","https://tonies.com/en-gb/tonieplay/games/a-playful-day-with-bluey/",[3,7],["stories","games"],"xb",0,"Bluey audio game. Only works with a Toniebox 2 and Tonieplay controller."],
+["Chad Valley wooden train set",15,"Argos","https://www.argos.co.uk/product/8390341",[2,5],["pretend","build"],"xb",0,"Proper wooden train set for under £15."],
+["EXIT: Dead Man on the Orient Express",16.99,"Wicked Uncle","https://www.wickeduncle.co.uk/presents/all/age-15-105/dead-man-on-the-orient-express-exit-game",[12,99],["games"],"xbst",0,"Escape room in a box for a family games night."],
+["Rainbow sound-activated light bar",18.99,"Wicked Uncle","https://www.wickeduncle.co.uk/presents/all/age-15-105/rainbow-light-bar",[10,99],["tech","music"],"xbs",1,"Lights pulse to music. Made for TikTok bedroom setups."],
+["Pictionary Air: Takeover",18.99,"Very","https://www.very.co.uk/pictionary-air-takeover-family-game-with-electronic-air-pen-amp-clue-cardsbr-br-nbsp/1601328082.prd",[8,99],["games","tech"],"xb",0,"Draw in the air, guess on the TV. Christmas Day sorted."],
+["Wooden breakfast in bed set",19.2,"John Lewis","https://www.johnlewis.com/john-lewis-wooden-breakfast-in-bed-set/p115382286",[3,6],["pretend"],"xb",0,"Lovely wooden play food set."],
+["Starts With Ends With game",19.99,"Smyths","https://www.smythstoys.com/uk/en-gb/toys/games-puzzles-and-books/board-games/family-board-games/starts-with-ends-with-game/p/261901",[8,99],["games"],"xbs",1,"DreamToys 2026 family game. Quick, loud and very funny."],
+["Mini Brands Really Works vinyl playset",20,"Argos","https://www.argos.co.uk/product/8560140",[6,99],["music","collect"],"xb",1,"A tiny record player that actually plays. DreamToys 2026 pick."],
+["Flutter monster 40cm soft toy",20,"Argos","https://www.argos.co.uk/product/7932700",[0,99],["cuddly"],"xbn",0,"Big, soft and huggable."],
+["KitSound HD digital camera (pink)",20,"B&M","https://www.bmstores.co.uk/products/kitsound-hd-digital-camera-pink-4359732",[5,12],["tech","create"],"xb",0,"A kids' camera for their own photos and videos."],
+["Jellycat Amuseables Horatio Pistachio",20,"Jellycat","https://jellycat.com/amuseables-horatio-pistachio/",[0,99],["cuddly"],"xbsnt",1,"Jellycat is huge on TikTok with teens and adults too."],
+["Clickeez Controller mystery 5-pack",20,"The Entertainer","https://www.thetoyshop.com/pocket-money/blind-bags/Clickeez-Controller-Mystery-Figure-5-Pack-(Styles-Vary)/p/575749",[5,12],["sensory","collect"],"xb",1,"Clickeez fidget figures, the DreamToys 2026 craze, in a mystery pack."],
+["LEGO Pokémon SMART Play battle set",22.5,"Argos","https://www.argos.co.uk/product/8780401",[7,99],["build","collect"],"xb",1,"Pokémon and LEGO in one. Now £22.50 at Argos, down from £30."],
+["Fisher-Price 4-in-1 Cuddle & Crawl Duck",26.6,"Amazon","https://www.amazon.co.uk/dp/B0G3XS3H6Y",[0,2],["cuddly","music"],"xbn",0,"Grows with baby from tummy time to crawling."],
+["Peppa Pig Ready, Pedal, Go",26.99,"Amazon","https://www.amazon.co.uk/dp/B0G2TDNKBJ",[3,5],["pretend","games"],"xb",0,"Peppa toy that pre-schoolers love."],
+["Beyblade X Sneak Attack battle set",29.99,"Smyths","https://www.smythstoys.com/uk/en-gb/toys/action-figures-and-playsets/beyblade/beyblade-x-sneak-attack-battle-set/p/258278",[8,14],["games","collect"],"xb",1,"DreamToys 2026. Beyblade is back and huge in playgrounds."],
+["Clickeez Bubble Pops Keyboard",30,"The Entertainer","https://www.thetoyshop.com/pocket-money/blind-bags/Clickeez-Bubble-Pops-Keyboard-Mega-Mystery-Figure-Pack-%28Styles-Vary%29/p/575750",[5,12],["sensory","collect"],"xb",1,"DreamToys 2026 fidget hit. Sold out online on 15 Dec, so check in-store pickup."],
+["KPop Demon Hunters Huntr/x singing doll",30,"Amazon","https://www.amazon.co.uk/dp/B0GCC4HQRP",[5,12],["music","collect"],"xb",1,"The toy from the biggest kids' film of the year. Expect sell-outs."],
+["Primal Hatch Megalodon",30,"The Entertainer","https://www.thetoyshop.com/educational-electronic-toys/pets/Primal-Hatch-Megalodon-Electronic-Pet/p/583223",[5,12],["pretend","tech"],"xb",1,"DreamToys 2026. Now £30. Sold out online, so only in some Entertainer stores."],
+["Giftie Badge Maker",34.99,"Smyths","https://www.smythstoys.com/uk/en-gb/toys/arts-crafts-and-music/craft-sets/giftie-badge-maker-and-carry-case/p/258217",[6,12],["create"],"xb",1,"DreamToys 2026. Make your own badges, a big craft trend."],
+["PAW Patrol Megasaurus dino vehicle",39.99,"Smyths","https://www.smythstoys.com/uk/en-gb/toys/pre-school-and-electronic-learning/paw-patrol-toys/paw-patrol-the-dino-movie-megasaurus-dino-vehicle/p/258442",[3,6],["pretend"],"xb",1,"DreamToys 2026 big pre-school present."],
+["Pokémon TCG 30th Celebration Elite Trainer Box",49.99,"Amazon","https://www.amazon.co.uk/dp/B0H8SV3WJ8",[8,99],["collect","games"],"xb",1,"30th anniversary cards. Kids and grown-up collectors both want this."],
+["Little Live Pets My Magical Dragon Skye",55,"Argos","https://www.argos.co.uk/product/8739823",[5,10],["cuddly","pretend"],"xb",1,"Interactive dragon pet with a big reveal moment."],
+["Toniebox Lite story set",59.99,"tonies","https://tonies.com/en-gb/toniebox-lite/toniebox-lite-story-set/",[3,7],["stories","music"],"xb",0,"Screen-free audio stories. Great for 3 to 7 year olds."],
+["Hot Wheels City Ultimate T-Rex Garage",70,"Argos","https://www.argos.co.uk/product/8941460",[4,9],["pretend","build"],"xb",1,"DreamToys 2026 big present, now £70: Argos's lowest price yet."],
+["furReal Gabby the Grow & Roar Tiger",89.99,"True Toys","https://truetoys.co.uk/products/furreal-gabby-the-grow-roar-tiger",[4,10],["cuddly","pretend"],"xb",1,"DreamToys 2026. Grows and roars as you care for her."],
+["Yoto Mini (4th gen)",89.99,"Yoto","https://uk.yotoplay.com/players/yoto-mini-4",[3,10],["stories","music","tech"],"xb",0,"Card-based audio player. Screen-free and parents love it."],
+["LEGO Creator 3-in-1 Iconic Pirate Ship",89.99,"LEGO","https://www.lego.com/en-gb/product/iconic-pirate-ship-31387",[9,99],["build"],"b",1,"DreamToys 2026 big build. Back-ordered until 5 Jan, so one for birthdays, not Christmas."]
+];
+// Ideas without one checked product: price guide + a search link. d = 1 means it can be given as a print-at-home or email voucher on the day.
+const IDEAS = [
+["Personalised chopping board",[15,30],"personalised wooden chopping board",[18,99],["home"],"wtx",0,"A keepsake for a couple's new kitchen."],
+["Couples' photo frame",[10,25],"wedding photo frame mr and mrs",[18,99],["home"],"w",0,"Somewhere for the first wedding photo."],
+["Board game night bundle",[15,40],"family board game",[8,99],["games"],"xbw",0,"Fun the whole household can share."],
+["Cosy blanket and hot chocolate set",[15,30],"hot chocolate gift set",[12,99],["home"],"xbst",0,"A cosy night in, wrapped up."],
+["Baby's first book set",[8,20],"baby board books set",[0,2],["stories"],"nbx",0,"Bedtime stories from day one."],
+["Kids' art box",[10,25],"kids art set case",[4,12],["create"],"xb",0,"Hours of drawing and colouring."],
+["Family day-out voucher",[20,50],"https://www.virginexperiencedays.co.uk",[3,99],["experience"],"xbwt",1,"Print or email the voucher on Christmas morning. Zoo, farm and adventure days."],
+["Experience gift voucher",[10,50],"https://www.buyagift.co.uk",[8,99],["experience"],"xbwst",1,"Printable voucher they pick from: cinema, afternoon tea, activities."]
+];
+// Real product photos, by gift name. Only add photos you have the right to use: your own, a retailer's affiliate feed, or Amazon's Creators API.
+const PHOTOS = {};
+const WHO = {any:[0,99],baby:[0,2],little:[3,5],kid:[6,9],tween:[10,12],teen:[13,17],adult:[18,99],family:[8,99]};
+const OCC = {christmas:"x",birthday:"b",secret:"s",wedding:"w",newbaby:"n",thanks:"t"};
+const TIERS = [10,20,30,40,50,999];
+// Simple drawings, one per interest. Colours: bg tile, main shape.
+const ART = {
+ build:["#ffe08a",'<rect x="8" y="34" width="84" height="44" rx="6" fill="#e8452c"/><rect x="8" y="34" width="84" height="10" fill="#c7351f"/><g fill="#ff6a4f"><rect x="16" y="20" width="16" height="16" rx="3"/><rect x="42" y="20" width="16" height="16" rx="3"/><rect x="68" y="20" width="16" height="16" rx="3"/></g>'],
+ create:["#d8f0ff",'<path d="M20 80 L62 18 L76 28 L34 90 Z" fill="#4f7cff"/><path d="M62 18 L70 8 L84 18 L76 28Z" fill="#ffc93c"/><path d="M20 80 L34 90 L16 94Z" fill="#22121a"/><circle cx="74" cy="72" r="14" fill="#ff5c8a"/>'],
+ cuddly:["#ffe3ea",'<circle cx="30" cy="26" r="12" fill="#b07a4f"/><circle cx="70" cy="26" r="12" fill="#b07a4f"/><circle cx="50" cy="52" r="32" fill="#c9905f"/><ellipse cx="50" cy="62" rx="14" ry="10" fill="#f2d3b3"/><circle cx="39" cy="46" r="4" fill="#22121a"/><circle cx="61" cy="46" r="4" fill="#22121a"/><circle cx="50" cy="58" r="4" fill="#22121a"/>'],
+ games:["#e6f7ef",'<rect x="12" y="22" width="44" height="44" rx="9" fill="#fff" stroke="#22121a" stroke-width="3"/><g fill="#22121a"><circle cx="24" cy="34" r="4"/><circle cx="44" cy="54" r="4"/><circle cx="34" cy="44" r="4"/></g><rect x="50" y="42" width="38" height="44" rx="6" fill="#b3123a" transform="rotate(12 69 64)"/><text x="69" y="72" font-size="22" font-family="Fredoka,sans-serif" fill="#fff" text-anchor="middle" transform="rotate(12 69 64)">7</text>'],
+ collect:["#fff4c2",'<path d="M14 40 L50 26 L86 40 L50 54Z" fill="#ffd76a"/><path d="M14 40 V76 L50 90 V54Z" fill="#4f7cff"/><path d="M86 40 V76 L50 90 V54Z" fill="#3a5fd9"/><text x="32" y="74" font-size="22" font-family="Fredoka,sans-serif" font-weight="700" fill="#fff" text-anchor="middle">?</text><text x="68" y="74" font-size="22" font-family="Fredoka,sans-serif" font-weight="700" fill="#fff" text-anchor="middle">?</text><g fill="#ff5c8a"><path d="M50 8l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>'],
+ sensory:["#f1e6ff",'<path d="M18 60 C10 30 40 14 56 22 C76 10 96 36 82 58 C92 80 60 92 46 82 C26 92 8 78 18 60Z" fill="#c38bff"/><circle cx="40" cy="48" r="4" fill="#22121a"/><circle cx="62" cy="48" r="4" fill="#22121a"/><path d="M42 62 Q51 70 60 62" stroke="#22121a" stroke-width="3" fill="none"/>'],
+ music:["#e0fbff",'<path d="M40 70 V22 L80 14 V62" stroke="#22121a" stroke-width="6" fill="none"/><ellipse cx="30" cy="72" rx="12" ry="9" fill="#ff5c8a"/><ellipse cx="70" cy="64" rx="12" ry="9" fill="#ff5c8a"/>'],
+ pretend:["#ffeede",'<path d="M14 50 L50 18 L86 50 V86 H14Z" fill="#ff8a3d"/><path d="M6 52 L50 12 L94 52" stroke="#b3123a" stroke-width="8" fill="none" stroke-linejoin="round"/><rect x="40" y="58" width="20" height="28" fill="#fff"/><rect x="62" y="56" width="14" height="12" fill="#d8f0ff"/>'],
+ sport:["#e6f7ef",'<circle cx="50" cy="50" r="36" fill="#fff" stroke="#22121a" stroke-width="3"/><path d="M50 34 L64 44 L59 61 H41 L36 44Z" fill="#22121a"/><path d="M50 34 V16 M64 44 L82 38 M59 61 L70 78 M41 61 L30 78 M36 44 L18 38" stroke="#22121a" stroke-width="3"/>'],
+ tech:["#dfe6ff",'<rect x="10" y="30" width="80" height="50" rx="10" fill="#22121a"/><rect x="18" y="22" width="22" height="12" rx="3" fill="#22121a"/><circle cx="50" cy="55" r="17" fill="#4f7cff" stroke="#fff" stroke-width="4"/><circle cx="76" cy="40" r="4" fill="#ffc93c"/>'],
+ stories:["#fff1d6",'<path d="M50 26 C36 16 20 18 10 22 V82 C20 78 36 76 50 86Z" fill="#4f7cff"/><path d="M50 26 C64 16 80 18 90 22 V82 C80 78 64 76 50 86Z" fill="#ff5c8a"/><path d="M50 26 V86" stroke="#22121a" stroke-width="3"/>'],
+ home:["#ffe8d6",'<path d="M26 48 H74 L68 88 H32Z" fill="#e8452c"/><path d="M50 48 C40 30 26 30 22 20 C36 18 48 26 50 48 C52 26 64 18 78 20 C74 30 60 30 50 48Z" fill="#2f9e5b"/>'],
+ experience:["#d8f0ff",'<rect x="10" y="28" width="80" height="46" rx="8" fill="#ffc93c"/><circle cx="10" cy="51" r="8" fill="#d8f0ff"/><circle cx="90" cy="51" r="8" fill="#d8f0ff"/><path d="M34 32 V70" stroke="#22121a" stroke-width="3" stroke-dasharray="5 5"/><text x="62" y="58" font-size="20" font-family="Fredoka,sans-serif" fill="#22121a" text-anchor="middle">GO</text>']
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gbp = n => "£" + (n%1 ? n.toFixed(2) : n);
+const tagged = u => u.includes("amazon.co.uk") && AMZ_TAG ? u + (u.includes("?") ? "&" : "?") + "tag=" + AMZ_TAG : u;
+const amz = q => "https://www.amazon.co.uk/s?k=" + encodeURIComponent(q) + (AMZ_TAG ? "&tag=" + AMZ_TAG : "");
+const overlap = (a,b) => a[0] <= b[1] && b[0] <= a[1];
+let budget = 20, picked = new Set(), rows = [];
+try { const s = JSON.parse(localStorage.getItem("pf") || "{}"); if (TIERS.includes(s.b)) budget = s.b; if (s.w) $("who").value = s.w; if (s.o) $("occ").value = s.o; if (s.n) $("when").value = s.n; if (s.i) picked = new Set(s.i); } catch (e) {}
+$("tiers").innerHTML = TIERS.map(v => `<button type="button" data-v="${v}">${v > 100 ? "£50+" : "£" + v}</button>`).join("");
+$("chips").innerHTML = INTS.map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${picked.has(k)}">${l}</button>`).join("");
+const pic = (tag, pop, price, img, name) => { const a = ART[tag] || ART.games; return `<div class="pic" style="background:${img ? '#fff' : 'radial-gradient(circle at 50% 45%,#fff8 0,transparent 60%),' + a[0]}">${pop ? '<span class="tag">Popular pick</span>' : ''}${img ? `<img src="${esc(img)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer">` : `<svg viewBox="0 0 100 100" aria-hidden="true">${a[1]}</svg>`}<span class="price">${price}</span></div>`; };
+function card(r){
+  if (r.k === "p") return `<article class="card">${pic(r.tag, r.pop, gbp(r.price), r.img, r.name)}<div class="body"><h3>${esc(r.name)}</h3>
+<div class="meta">${esc(r.shop)}</div><div class="fast">${esc(r.speed)}</div>
+<p class="why">${esc(r.why)}</p>
+<div class="btns"><a class="buy" href="${esc(tagged(r.url))}" target="_blank" rel="noopener sponsored">See at ${esc(r.shop)}</a>${r.shop !== "Amazon" ? `<a class="alt" href="${esc(amz(r.name))}" target="_blank" rel="noopener sponsored">Compare on Amazon</a>` : ""}</div></div></article>`;
+  const link = r.q.startsWith("http") ? r.q : amz(r.q), where = r.q.startsWith("http") ? new URL(r.q).hostname.replace("www.","") : "Amazon";
+  return `<article class="card">${pic(r.tag, 0, gbp(r.range[0]) + "-" + gbp(r.range[1]))}<div class="body"><h3>${esc(r.name)}</h3>
+<div class="meta">Gift idea · price guide</div>${r.day ? '<div class="fast">Print or email it, even on Christmas Day</div>' : ''}<p class="why">${esc(r.why)}</p>
+<div class="btns"><a class="buy" href="${esc(link)}" target="_blank" rel="noopener sponsored">Find on ${esc(where)}</a></div></div></article>`;
+}
+function render(){
+  const w = WHO[$("who").value], o = OCC[$("occ").value], when = $("when").value, sort = $("sort").value;
+  try { localStorage.setItem("pf", JSON.stringify({b:budget, w:$("who").value, o:$("occ").value, n:when, i:[...picked]})); } catch (e) {}
+  for (const x of $("tiers").querySelectorAll("[data-v]")) x.classList.toggle("on", +x.dataset.v === budget);
+  const score = tags => picked.size ? tags.filter(t => picked.has(t)).length : 0;
+  const likes = tags => !picked.size || score(tags) > 0;
+  rows = [];
+  if (when !== "day") rows = G.filter(g => g[1] <= budget && overlap(g[4], w) && g[6].includes(o) && likes(g[5]) && (when !== "fast" || (SHOP[g[2]] || [0])[0]))
+    .map(g => ({k:"p", name:g[0], price:g[1], shop:g[2], url:g[3], pop:g[7], why:g[8], img:PHOTOS[g[0]] || "", tag:(g[5].find(t => picked.has(t)) || g[5][0]), speed:(SHOP[g[2]] || [0, SLOW])[1], s:score(g[5]) * 100 + g[1] / Math.min(budget, 150) * 50 + g[7] * 20}));
+  rows = rows.concat(IDEAS.filter(i => i[1][0] <= budget && overlap(i[3], w) && i[5].includes(o) && likes(i[4]) && (when !== "day" || i[6]) && (when !== "fast" || i[6]))
+    .map(i => ({k:"i", name:i[0], price:i[1][0], range:i[1], q:i[2], day:i[6], why:i[7], pop:0, tag:i[4][0], s:score(i[4]) * 100 + 10})));
+  const f = {fit:(a,c) => c.s - a.s, low:(a,c) => a.price - c.price, high:(a,c) => c.price - a.price, viral:(a,c) => c.pop - a.pop || c.s - a.s}[sort];
+  rows.sort(f);
+  const lim = budget > 100 ? "any budget" : "up to " + gbp(budget);
+  $("count").textContent = rows.length ? `${rows.length} gift idea${rows.length > 1 ? "s" : ""}, ${lim}` : "No matches yet";
+  $("grid").innerHTML = rows.length ? rows.map(card).join("") : `<div class="empty">Nothing fits yet. Try a bigger budget, fewer interests, "Anyone" or "No rush".</div>`;
+}
+function dip(){
+  const box = $("dip");
+  if (!rows.length) { box.className = "show"; box.innerHTML = `<div><h2>Lucky dip</h2><p>Nothing to pick from yet. Try a bigger budget or fewer filters.</p></div>`; return; }
+  const r = rows[Math.floor(Math.random() * rows.length)];
+  box.className = ""; void box.offsetWidth;
+  box.innerHTML = `<div><h2>Your <span>lucky dip</span></h2><p>One surprise pick from ${rows.length} gifts that match your budget and filters.</p><button type="button" id="again">Dip again</button><button type="button" id="close">Close</button></div>${card(r)}`;
+  box.className = "show";
+  $("again").onclick = dip; $("close").onclick = () => { box.className = ""; };
+  box.scrollIntoView({block:"nearest"});
+}
+function ship(){
+  const t = new Date(), m = t.getMonth(), d = t.getDate();
+  let msg = "Shop all year round: birthdays, weddings, new babies and more.";
+  if (m === 11 && d <= 23) {
+    const cut = [[18,"Royal Mail 2nd class"],[21,"Royal Mail 1st class"],[23,"Special Delivery"]].filter(c => c[0] >= d);
+    msg = "Posting gifts? " + cut.map(c => `${c[1]} by ${c[0]} Dec`).join(" · ") + ". Running late? Choose \"Last minute\" for same-day pickup and delivery.";
+  } else if (m === 11 && d === 24) msg = "Christmas Eve: choose \"Last minute\" for store pickups, or \"On Christmas Day\" for gifts you can print or email.";
+  else if (m === 11 && d === 25) msg = "Happy Christmas! Forgot someone? Choose \"On Christmas Day\" for gifts you can print or email right now.";
+  $("ship").textContent = msg;
+}
+$("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.k; picked.has(k) ? picked.delete(k) : picked.add(k); b.setAttribute("aria-pressed", picked.has(k)); render(); });
+$("tiers").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; budget = +b.dataset.v; render(); });
+$("dipbtn").addEventListener("click", dip);
+$("fab").addEventListener("click", dip);
+["who","occ","when","sort"].forEach(id => $(id).addEventListener("input", render));
+$("f").addEventListener("submit", e => { e.preventDefault(); render(); $("results").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
+ship(); render();
+}
+</script>
+</body>
+</html>

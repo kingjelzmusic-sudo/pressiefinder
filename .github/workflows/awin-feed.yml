@@ -1,0 +1,42 @@
+# Daily: pull the Awin product feed, add shop photos/links/prices to matching gifts,
+# and open a pull request for review. Nothing goes live until the PR is merged.
+# Setup: add a repository secret AWIN_FEED_URL (Awin > Toolbox > Create-a-Feed > download link),
+# and tick Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+name: Awin feed photos
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download feed
+        env:
+          AWIN_FEED_URL: ${{ secrets.AWIN_FEED_URL }}
+        run: |
+          if [ -z "$AWIN_FEED_URL" ]; then echo "No AWIN_FEED_URL secret yet, nothing to do."; exit 0; fi
+          curl -fsSL "$AWIN_FEED_URL" -o feed.raw
+          if gzip -t feed.raw 2>/dev/null; then gunzip -c feed.raw > feed.csv; else mv feed.raw feed.csv; fi
+          echo "Feed rows: $(wc -l < feed.csv)"
+      - name: Match gifts and open a PR
+        if: hashFiles('feed.csv') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/add_photos.py index.html --feed feed.csv | tee matches.txt
+          rm -f index.html.bak feed.csv feed.raw
+          if git diff --quiet index.html; then echo "No changes."; exit 0; fi
+          branch="feed-update-$(date +%F)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add index.html
+          git commit -m "Shop photos, links and prices from the Awin feed ($(date +%F))"
+          git push -f origin "$branch"
+          { echo "Gifts matched to the Awin feed. Check each match is the right product before merging:"; echo; echo '```'; cat matches.txt; echo '```'; } > body.md
+          gh pr create --base main --head "$branch" --title "Shop photos from Awin feed ($(date +%F))" --body-file body.md || echo "PR already open."

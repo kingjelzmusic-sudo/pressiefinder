@@ -20,18 +20,33 @@ html = open(a.page, encoding="utf-8").read()
 names = re.findall(r'^\["(.+?)",[\d.]+,"[^"]+","https', html, re.M)
 photos = json.loads(re.search(r"const PHOTOS = (\{.*?\});", html, re.S).group(1))
 links = {}
+# Awin merchant names -> the shop name shown on the card (and used for delivery info in SHOP)
+SHOP_NAMES = {"thetoyshop": "The Entertainer", "the entertainer": "The Entertainer", "hamleys": "Hamleys", "the range": "The Range",
+              "early learning centre": "Early Learning Centre", "elc": "Early Learning Centre", "notonthehighstreet": "notonthehighstreet",
+              "tonies": "tonies", "yoto": "Yoto"}
+def shop_name(m):
+    k = m.lower().replace(".com", "").replace(" uk", "").strip()
+    return next((v for key, v in SHOP_NAMES.items() if key in k), m)
 if a.feed:
-    rows = list(csv.DictReader(open(a.feed, encoding="utf-8-sig")))
     pick = lambda r, *ks: next((r[k] for k in ks if r.get(k)), "")
-    feed = [(norm(pick(r, "product_name")), r) for r in rows]
+    feed = []
+    for r in csv.DictReader(open(a.feed, encoding="utf-8-sig")):
+        if pick(r, "in_stock", "is_for_sale") in ("0", "no", "false"): continue  # skip out-of-stock items
+        feed.append((norm(pick(r, "product_name")), r))
+    words = {}  # word -> feed rows containing it, so big feeds (100k+ rows) stay fast
+    for f in feed:
+        for w in set(f[0].split()):
+            if len(w) > 2: words.setdefault(w, []).append(f)
     for n in names:
-        best = max(feed, key=lambda f: sim(n, f[0]), default=None)
-        if not best: break
+        keys = sorted((w for w in norm(n).split() if len(w) > 2 and w in words), key=lambda w: len(words[w]))[:2]
+        cands = [f for w in keys for f in words[w]]
+        best = max(cands, key=lambda f: sim(n, f[0]), default=None)
+        if not best: continue
         score = sim(n, best[0])
         r = best[1]; img = pick(r, "large_image", "merchant_image_url", "aw_image_url")
         if score >= a.min and img:
-            photos[n] = img; links[n] = (pick(r, "aw_deep_link"), pick(r, "search_price", "store_price"), a.shop or pick(r, "merchant_name"))
-            print(f"FEED  {score:.2f}  {n}  <-  {pick(r,'product_name')} ({pick(r,'merchant_name')}) £{links[n][1]}")
+            photos[n] = img; links[n] = (pick(r, "aw_deep_link"), pick(r, "search_price", "store_price"), a.shop or shop_name(pick(r, "merchant_name")))
+            print(f"FEED  {score:.2f}  {n}  <-  {pick(r,'product_name')} ({links[n][2]}) £{links[n][1]}")
 if a.photos:
     for f in sorted(os.listdir(a.photos)):
         stem, ext = os.path.splitext(f)

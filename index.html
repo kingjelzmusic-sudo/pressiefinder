@@ -293,6 +293,30 @@ const STOCK = {
  sport:U("1519516806580-c11fe89bd47f"), tech:U("1590845947676-fa2576f401b2"), stories:U("1662309374783-e39b2d415dc7"),
  home:U("1659355122807-08e100739f3e"), experience:U("1480717846107-87837abec1e9")
 };
+// Closest free photo for a specific gift (still illustrative, not the exact product).
+const GIFTPIC = {
+ "Liar's UNO card game":U("1633285505120-5144276a0757"),
+ "Crayola Super Tips washable felt tips (24)":U("1773609689150-fcecb4f147f4"),
+ "Dobble card game":U("1725918791887-ad422d9bb730"),
+ "Flip 7 With A Vengeance card game":U("1703000970463-bd63dbe98e15"),
+ "Animagic Let's Glo capybara bath toy":U("1730700395561-c2af9acb4fe8"),
+ "Squishmallows 7.5 inch (Patton Peppermint)":U("1706697267467-d628942c35b0"),
+ "The Big Squij Croissant":U("1762352612385-231b079aa8d5"),
+ "LEGO Botanicals Rocking Plants":U("1743383085813-595fa3337642"),
+ "NeeDoh Swirl Niceberg":U("1785874159213-f7cfb7d20f4e"),
+ "Pokémon TCG 30th Celebration Elite Trainer Box":U("1613771404784-3a5686aa2be3"),
+ "LEGO Pokémon SMART Play battle set":U("1613771404721-1f92d799e49f"),
+ "LEGO Creator 3-in-1 Iconic Pirate Ship":U("1788754112228-e3e75e84f0a5"),
+ "Hot Wheels City Ultimate T-Rex Garage":U("1759943624524-43368a401971"),
+ "furReal Gabby the Grow & Roar Tiger":U("1771339789751-ba7bfe93ca30"),
+ "Mini Brands Really Works vinyl playset":U("1682603644252-9d80c9a5c382"),
+ "Ravensburger 3D puzzle vase":U("1494059980473-813e73ee784b"),
+ "Little Live Pets My Magical Dragon Skye":U("1674053965701-bb1e48bed3de"),
+ "KPop Demon Hunters Huntr/x singing doll":U("1758919005125-363f7be78139"),
+ "Momiji Sugar Plum message doll":U("1773979551152-3b6083f8fbd3"),
+ "Mega Bloks First Builders 60-piece bag":U("1545558014-8692077e9b5c"),
+ "Yoto Mini (4th gen)":U("1742233105502-6d0e8d5dac2b")
+};
 const WHO = {any:[0,99],baby:[0,2],little:[3,5],kid:[6,9],tween:[10,12],teen:[13,17],adult:[18,99],family:[8,99]};
 const OCC = {christmas:"x",birthday:"b",secret:"s",wedding:"w",newbaby:"n",thanks:"t"};
 const TIERS = [10,20,30,40,50,999];
@@ -322,7 +346,7 @@ let budget = 20, picked = new Set(), rows = [];
 try { const s = JSON.parse(localStorage.getItem("pf") || "{}"); if (TIERS.includes(s.b)) budget = s.b; if (s.w) $("who").value = s.w; if (s.o) $("occ").value = s.o; if (s.n) $("when").value = s.n; if (s.i) picked = new Set(s.i); } catch (e) {}
 $("tiers").innerHTML = TIERS.map(v => `<button type="button" data-v="${v}">${v > 100 ? "£50+" : "£" + v}</button>`).join("");
 $("chips").innerHTML = INTS.map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${picked.has(k)}">${l}</button>`).join("");
-const pic = (tag, img, name) => { const a = ART[tag] || ART.games, st = !img && STOCK[tag]; if (st) return `<div class="pic" style="background:${a[0]}"><img class="stock" src="${esc(st)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="stk">Illustrative photo</span></div>`; return `<div class="pic" style="background:${img ? '#fff' : 'radial-gradient(circle at 50% 45%,#fff8 0,transparent 60%),' + a[0]}">${img ? `<img src="${esc(img)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer">` : `<svg viewBox="0 0 100 100" aria-hidden="true">${a[1]}</svg><span class="ill">Illustration</span>`}</div>`; };
+const pic = (tag, img, name) => { const a = ART[tag] || ART.games, st = !img && (GIFTPIC[name] || STOCK[tag]); if (st) return `<div class="pic" style="background:${a[0]}"><img class="stock" src="${esc(st)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="stk">Illustrative photo</span></div>`; return `<div class="pic" style="background:${img ? '#fff' : 'radial-gradient(circle at 50% 45%,#fff8 0,transparent 60%),' + a[0]}">${img ? `<img src="${esc(img)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer">` : `<svg viewBox="0 0 100 100" aria-hidden="true">${a[1]}</svg><span class="ill">Illustration</span>`}</div>`; };
 function card(r){
   if (r.k === "p") return `<article class="card">${pic(r.tag, r.img, r.name)}<div class="body"><h3>${esc(r.name)}</h3>
 <div class="line"><span class="ptag">${gbp(r.price)}</span><span>${esc(r.shop)}</span>${r.pop ? '<span class="pop">Popular pick</span>' : ''}</div><div class="fast">${esc(r.speed)}</div>

@@ -98,7 +98,7 @@ main{padding-block:clamp(30px,4vw,52px)}
 .pic img{width:100%;height:100%;object-fit:contain;padding:14px}
 .pic svg{width:44%;height:auto;max-height:74%}
 .pic .ill{position:absolute;left:10px;bottom:8px;font-size:11px;font-weight:600;color:#2a0f1a99}
-.pic img{position:absolute;inset:0;z-index:1}
+.pic img{position:absolute;inset:0;padding:6px 8px 21px;filter:drop-shadow(0 4px 3px #401d3d15)}
 .pic .feature{width:76%;filter:drop-shadow(0 6px 3px #530e2b16)}
 .card .pic .ill{display:block;color:#530e2b;background:#fff9e9;padding:2px 7px;border-radius:8px;font-weight:700}
 .shop-photo{font-weight:700;color:inherit;display:inline-flex;align-items:center;min-height:42px;text-underline-offset:3px;font-size:15px}
@@ -149,7 +149,7 @@ main{padding-block:clamp(30px,4vw,52px)}
  .grid{gap:12px}
  .card{display:grid;grid-template-columns:104px minmax(0,1fr);border-radius:18px}
  .card .pic{aspect-ratio:1;margin:12px 0 0 12px;border-radius:14px;overflow:hidden;align-self:start}
- .card .pic svg{width:58%}
+ .card .pic img{padding:0 0 13px}
  .card .pic .ill{font-size:10px;bottom:2px;left:4px;padding:1px 4px}.card .pic .feature{width:94%;margin-bottom:8px}
  .body{padding:12px 14px 0 12px;gap:6px}
  .card h3{font-size:17.5px}
@@ -172,7 +172,7 @@ main{padding-block:clamp(30px,4vw,52px)}
 #dip button+button{background:#ffffff1f;color:#fff}
 @media(max-width:700px){#dip{grid-template-columns:minmax(0,1fr)}#dip::before{display:none}#dip>div:first-child{padding-left:0}}
 #fab{display:none}
-@media(max-width:700px){#fab{display:flex;align-items:center;gap:8px;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;font:600 17px Fredoka,sans-serif;min-height:50px;padding:8px 20px 8px 16px;border-radius:999px;border:0;background:var(--gold);color:var(--wine);box-shadow:0 8px 24px rgba(42,15,26,.35);cursor:pointer}
+@media(max-width:700px){#fab{display:none;align-items:center;gap:8px;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;font:600 17px Fredoka,sans-serif;min-height:50px;padding:8px 20px 8px 16px;border-radius:999px;border:0;background:var(--gold);color:var(--wine);box-shadow:0 8px 24px rgba(42,15,26,.35);cursor:pointer}
 #fab::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--mark) center/cover}}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .2s,box-shadow .2s}@media(hover:hover){.grid .card:hover{transform:translateY(-3px)}}#dip.show .card{animation:pop .5s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{from{transform:scale(.7) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}}
 footer{background:var(--wine);color:#ffdce6;font-size:14px;padding-block:36px 96px}
@@ -233,7 +233,7 @@ footer .logo{color:#fff;margin-bottom:12px}
 <footer><div class="wrap">
 <div class="logo">Pressie Finder</div>
 <p><strong>Popular picks</strong> come from the toy industry's official <a href="https://www.madeformums.com/news/product-news/dreamtoys-2026-top-toy-list-revealed/">DreamToys 2026 list</a> and the <a href="https://www.which.co.uk/news/article/trending-toys-and-where-to-find-them-cheapest-abtng5w466TT">Which?</a> and <a href="https://www.madeformums.com/reviews/must-have-toys-for-christmas-from-the-biggest-sellers/">MadeForMums</a> Christmas 2026 trend guides.</p>
-<p>Illustrations show the type of gift. Follow the photo links to see the product and check its edition before buying.</p>
+<p>Cartoons are illustrative. Designs and packaging may vary. Follow the photo links to see the product and check its edition before buying.</p>
 <p><strong>Check prices and stock with each shop.</strong> Prices, stock and delivery times change fast near Christmas, so check at checkout before you buy. Same-day and next-day delivery depend on your postcode and Prime.</p>
 <p><strong>#ad</strong> As an Amazon Associate we earn from qualifying purchases. This costs you nothing extra and never changes which gifts we pick.</p>
 <p><a href="https://commons.wikimedia.org/wiki/File:Dobble_jeu.jpg">Dobble jeu</a> by zizou man, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Playing_Dobble.jpg">Playing Dobble</a> by Dan Hughes, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Game in play, edition may vary.</p>
@@ -323,22 +323,6 @@ const PHOTOS = {"Dobble card game":"https://upload.wikimedia.org/wikipedia/commo
 const WHO = {any:[0,99],baby:[0,2],little:[3,5],kid:[6,9],tween:[10,12],teen:[13,17],adult:[18,99],family:[8,99]};
 const OCC = {christmas:"x",birthday:"b",secret:"s",wedding:"w",newbaby:"n",thanks:"t"};
 const TIERS = [10,20,30,40,50,999];
-// Simple drawings, one per interest. Colours: bg tile, main shape.
-const ART = {
- build:["#ffe08a",'<rect x="8" y="34" width="84" height="44" rx="6" fill="#e8452c"/><rect x="8" y="34" width="84" height="10" fill="#c7351f"/><g fill="#ff6a4f"><rect x="16" y="20" width="16" height="16" rx="3"/><rect x="42" y="20" width="16" height="16" rx="3"/><rect x="68" y="20" width="16" height="16" rx="3"/></g>'],
- create:["#d8f0ff",'<path d="M20 80 L62 18 L76 28 L34 90 Z" fill="#4f7cff"/><path d="M62 18 L70 8 L84 18 L76 28Z" fill="#ffc93c"/><path d="M20 80 L34 90 L16 94Z" fill="#22121a"/><circle cx="74" cy="72" r="14" fill="#ff5c8a"/>'],
- cuddly:["#ffe3ea",'<circle cx="30" cy="26" r="12" fill="#b07a4f"/><circle cx="70" cy="26" r="12" fill="#b07a4f"/><circle cx="50" cy="52" r="32" fill="#c9905f"/><ellipse cx="50" cy="62" rx="14" ry="10" fill="#f2d3b3"/><circle cx="39" cy="46" r="4" fill="#22121a"/><circle cx="61" cy="46" r="4" fill="#22121a"/><circle cx="50" cy="58" r="4" fill="#22121a"/>'],
- games:["#e6f7ef",'<rect x="12" y="22" width="44" height="44" rx="9" fill="#fff" stroke="#22121a" stroke-width="3"/><g fill="#22121a"><circle cx="24" cy="34" r="4"/><circle cx="44" cy="54" r="4"/><circle cx="34" cy="44" r="4"/></g><rect x="50" y="42" width="38" height="44" rx="6" fill="#b3123a" transform="rotate(12 69 64)"/><text x="69" y="72" font-size="22" font-family="Fredoka,sans-serif" fill="#fff" text-anchor="middle" transform="rotate(12 69 64)">7</text>'],
- collect:["#fff4c2",'<path d="M14 40 L50 26 L86 40 L50 54Z" fill="#ffd76a"/><path d="M14 40 V76 L50 90 V54Z" fill="#4f7cff"/><path d="M86 40 V76 L50 90 V54Z" fill="#3a5fd9"/><text x="32" y="74" font-size="22" font-family="Fredoka,sans-serif" font-weight="700" fill="#fff" text-anchor="middle">?</text><text x="68" y="74" font-size="22" font-family="Fredoka,sans-serif" font-weight="700" fill="#fff" text-anchor="middle">?</text><g fill="#ff5c8a"><path d="M50 8l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>'],
- sensory:["#f1e6ff",'<path d="M18 60 C10 30 40 14 56 22 C76 10 96 36 82 58 C92 80 60 92 46 82 C26 92 8 78 18 60Z" fill="#c38bff"/><circle cx="40" cy="48" r="4" fill="#22121a"/><circle cx="62" cy="48" r="4" fill="#22121a"/><path d="M42 62 Q51 70 60 62" stroke="#22121a" stroke-width="3" fill="none"/>'],
- music:["#e0fbff",'<path d="M40 70 V22 L80 14 V62" stroke="#22121a" stroke-width="6" fill="none"/><ellipse cx="30" cy="72" rx="12" ry="9" fill="#ff5c8a"/><ellipse cx="70" cy="64" rx="12" ry="9" fill="#ff5c8a"/>'],
- pretend:["#ffeede",'<path d="M14 50 L50 18 L86 50 V86 H14Z" fill="#ff8a3d"/><path d="M6 52 L50 12 L94 52" stroke="#b3123a" stroke-width="8" fill="none" stroke-linejoin="round"/><rect x="40" y="58" width="20" height="28" fill="#fff"/><rect x="62" y="56" width="14" height="12" fill="#d8f0ff"/>'],
- sport:["#e6f7ef",'<circle cx="50" cy="50" r="36" fill="#fff" stroke="#22121a" stroke-width="3"/><path d="M50 34 L64 44 L59 61 H41 L36 44Z" fill="#22121a"/><path d="M50 34 V16 M64 44 L82 38 M59 61 L70 78 M41 61 L30 78 M36 44 L18 38" stroke="#22121a" stroke-width="3"/>'],
- tech:["#dfe6ff",'<rect x="10" y="30" width="80" height="50" rx="10" fill="#22121a"/><rect x="18" y="22" width="22" height="12" rx="3" fill="#22121a"/><circle cx="50" cy="55" r="17" fill="#4f7cff" stroke="#fff" stroke-width="4"/><circle cx="76" cy="40" r="4" fill="#ffc93c"/>'],
- stories:["#fff1d6",'<path d="M50 26 C36 16 20 18 10 22 V82 C20 78 36 76 50 86Z" fill="#4f7cff"/><path d="M50 26 C64 16 80 18 90 22 V82 C80 78 64 76 50 86Z" fill="#ff5c8a"/><path d="M50 26 V86" stroke="#22121a" stroke-width="3"/>'],
- home:["#ffe8d6",'<path d="M26 48 H74 L68 88 H32Z" fill="#e8452c"/><path d="M50 48 C40 30 26 30 22 20 C36 18 48 26 50 48 C52 26 64 18 78 20 C74 30 60 30 50 48Z" fill="#2f9e5b"/>'],
- experience:["#d8f0ff",'<rect x="10" y="28" width="80" height="46" rx="8" fill="#ffc93c"/><circle cx="10" cy="51" r="8" fill="#d8f0ff"/><circle cx="90" cy="51" r="8" fill="#d8f0ff"/><path d="M34 32 V70" stroke="#22121a" stroke-width="3" stroke-dasharray="5 5"/><text x="62" y="58" font-size="20" font-family="Fredoka,sans-serif" fill="#22121a" text-anchor="middle">GO</text>']
-};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const gbp = n => "£" + (n%1 ? n.toFixed(2) : n);
@@ -349,22 +333,68 @@ let budget = 20, picked = new Set(), rows = [];
 try { const s = JSON.parse(localStorage.getItem("pf") || "{}"); if (TIERS.includes(s.b)) budget = s.b; if (s.w) $("who").value = s.w; if (s.o) $("occ").value = s.o; if (s.n) $("when").value = s.n; if (s.i) picked = new Set(s.i); } catch (e) {}
 $("tiers").innerHTML = TIERS.map(v => `<button type="button" data-v="${v}">${v > 100 ? "£50+" : "£" + v}</button>`).join("");
 $("chips").innerHTML = INTS.map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${picked.has(k)}">${l}</button>`).join("");
-const playingCards=values=>values.map((v,i)=>{
- const x=50+25*(i-(values.length-1)/2);
- return `<g transform="translate(${x} 50) rotate(${(x-50)*.64})"><rect x="-16" y="-24" width="32" height="48" rx="5" fill="${['#8de1c4','#ffd45c','#ff8d87'][i]}" stroke="#530e2b" stroke-width="2"/><text x="0" y="8" text-anchor="middle" font-size="23" font-weight="900" fill="#530e2b">${v}</text></g>`;
-}).join("");
-const drawings={
- "LEGO Creator 3-in-1 Magical Unicorn (31140)":["#ebe0ff",'<path d="M35 33Q79 14 87 72L64 67 73 87 33 83Z" fill="#f574a5"/><path d="M44 24L26 5 33 34Z" fill="#ffc338"/><path d="M45 35L58 19 59 37Q70 48 62 80H33L40 58 26 66Q7 65 13 54L30 32Z" fill="white" stroke="#552242" stroke-width="2"/><circle cx="35" cy="44" r="3" fill="#552242"/><path d="M61 41Q72 46 77 61M59 34Q78 38 81 50" fill="none" stroke="#6a59dc" stroke-width="5"/>'],
- "Play-Doh Rainbow Animal Storage Set":["#ccf1eb",['#f85b71','#4ca8ea','#83c849','#b787ec'].map((c,i)=>`<g transform="translate(${19+i*20} ${49+(i%2)*12})"><path d="M-13-12H13L10 18H-10Z" fill="#ffca35" stroke="#ac650c"/><rect x="-15" y="-17" width="30" height="7" rx="3" fill="${c}"/><ellipse cy="2" rx="7" ry="5" fill="#fffbef"/></g>`).join("")],
- "Crayola Super Tips washable felt tips (24)":["#fff2da",['#ee4958','#ff9138','#ffbf27','#26aa79','#4495ec','#946de3'].map((c,i)=>`<g transform="translate(${10+i*14} ${18+4*(i%3)})"><rect width="11" height="58" rx="3" fill="${c}"/><rect x="1" y="18" width="9" height="35" rx="1" fill="white"/><rect x="4" y="22" width="3" height="27" rx="1" fill="${c}"/><path d="M2 7h7" stroke="#530e2b"/></g>`).join("")],
- "Tomy Hide & Squeak Eggs":["#d9efff",'<rect x="4" y="18" width="92" height="60" rx="14" fill="#ffca35"/>'+['#44bca2','#fd8669','#9670e7'].map((c,i)=>`<g transform="translate(${21+29*i} ${51-9*(i%2)})"><ellipse rx="14" ry="19" fill="white"/><circle cx="-5" cy="-4" r="1.7"/><circle cx="5" cy="-4" r="1.7"/><path d="M-3 0h6l-3 4z" fill="orange"/><path d="M-14 5l7 4 7-4 7 4 7-4Q9 28 0 24Q-10 28-14 5" fill="${c}"/></g>`).join("")+'<rect x="3" y="66" width="94" height="14" rx="6" fill="#ffb715"/><rect x="41" y="69" width="18" height="7" rx="3" fill="#ffe899"/>'],
- "Liar's UNO card game":["#ffe2df",playingCards(["7","?"])],
- "Flip 7 With A Vengeance card game":["#fff0c9",playingCards(["3","5","7"])]
+const illustrations={
+  "LEGO Creator 3-in-1 Magical Unicorn (31140)": "art/lego-creator-3-in-1-magical-unicorn-31140.svg",
+  "Play-Doh Rainbow Animal Storage Set": "art/play-doh-rainbow-animal-storage-set.svg",
+  "Liar's UNO card game": "art/liar-s-uno-card-game.svg",
+  "Crayola Super Tips washable felt tips (24)": "art/crayola-super-tips-washable-felt-tips-24.svg",
+  "Bluey Mystery Minis blind box": "art/bluey-mystery-minis-blind-box.svg",
+  "Dobble card game": "art/dobble-card-game.svg",
+  "Flip 7 With A Vengeance card game": "art/flip-7-with-a-vengeance-card-game.svg",
+  "Animagic Let's Glo capybara bath toy": "art/animagic-let-s-glo-capybara-bath-toy.svg",
+  "Squishmallows 7.5 inch (Patton Peppermint)": "art/squishmallows-7-5-inch-patton-peppermint.svg",
+  "Disney Stitch crystal art kit": "art/disney-stitch-crystal-art-kit.svg",
+  "The Big Squij Croissant": "art/the-big-squij-croissant.svg",
+  "Clickeez Bubble Pop keychain": "art/clickeez-bubble-pop-keychain.svg",
+  "Tomy Hide & Squeak Eggs": "art/tomy-hide-squeak-eggs.svg",
+  "Mega Bloks First Builders 60-piece bag": "art/mega-bloks-first-builders-60-piece-bag.svg",
+  "Bluey interactive book & 5-sound torch": "art/bluey-interactive-book-5-sound-torch.svg",
+  "FIFA World Cup 2026 football (size 5)": "art/fifa-world-cup-2026-football-size-5.svg",
+  "LEGO Botanicals Rocking Plants": "art/lego-botanicals-rocking-plants.svg",
+  "NeeDoh Swirl Niceberg": "art/needoh-swirl-niceberg.svg",
+  "Momiji Sugar Plum message doll": "art/momiji-sugar-plum-message-doll.svg",
+  "Ravensburger 3D puzzle vase": "art/ravensburger-3d-puzzle-vase.svg",
+  "Bluey 'A Playful Day' Tonieplay game": "art/bluey-a-playful-day-tonieplay-game.svg",
+  "EXIT: Dead Man on the Orient Express": "art/exit-dead-man-on-the-orient-express.svg",
+  "Pictionary Air: Takeover": "art/pictionary-air-takeover.svg",
+  "Starts With Ends With game": "art/starts-with-ends-with-game.svg",
+  "Mini Brands Really Works vinyl playset": "art/mini-brands-really-works-vinyl-playset.svg",
+  "Jellycat Amuseables Horatio Pistachio": "art/jellycat-amuseables-horatio-pistachio.svg",
+  "Clickeez Controller mystery 5-pack": "art/clickeez-controller-mystery-5-pack.svg",
+  "LEGO Pok\u00e9mon SMART Play battle set": "art/lego-pok-mon-smart-play-battle-set.svg",
+  "Fisher-Price 4-in-1 Cuddle & Crawl Duck": "art/fisher-price-4-in-1-cuddle-crawl-duck.svg",
+  "Peppa Pig Ready, Pedal, Go": "art/peppa-pig-ready-pedal-go.svg",
+  "Beyblade X Sneak Attack battle set": "art/beyblade-x-sneak-attack-battle-set.svg",
+  "Clickeez Bubble Pops Keyboard": "art/clickeez-bubble-pops-keyboard.svg",
+  "KPop Demon Hunters Huntr/x singing doll": "art/kpop-demon-hunters-huntr-x-singing-doll.svg",
+  "Primal Hatch Megalodon": "art/primal-hatch-megalodon.svg",
+  "Giftie Badge Maker": "art/giftie-badge-maker.svg",
+  "PAW Patrol Megasaurus dino vehicle": "art/paw-patrol-megasaurus-dino-vehicle.svg",
+  "Pok\u00e9mon TCG 30th Celebration Elite Trainer Box": "art/pok-mon-tcg-30th-celebration-elite-trainer-box.svg",
+  "Little Live Pets My Magical Dragon Skye": "art/little-live-pets-my-magical-dragon-skye.svg",
+  "Toniebox Lite story set": "art/toniebox-lite-story-set.svg",
+  "Hot Wheels City Ultimate T-Rex Garage": "art/hot-wheels-city-ultimate-t-rex-garage.svg",
+  "furReal Gabby the Grow & Roar Tiger": "art/furreal-gabby-the-grow-roar-tiger.svg",
+  "Yoto Mini (4th gen)": "art/yoto-mini-4th-gen.svg",
+  "LEGO Creator 3-in-1 Iconic Pirate Ship": "art/lego-creator-3-in-1-iconic-pirate-ship.svg",
+  "Personalised chopping board": "art/personalised-chopping-board.svg",
+  "Couples' photo frame": "art/couples-photo-frame.svg",
+  "Board game night bundle": "art/board-game-night-bundle.svg",
+  "Cosy blanket and hot chocolate set": "art/cosy-blanket-and-hot-chocolate-set.svg",
+  "Baby's first book set": "art/baby-s-first-book-set.svg",
+  "Kids' art box": "art/kids-art-box.svg",
+  "Amazon e-gift card": "art/amazon-e-gift-card.svg",
+  "Retro flip clock": "art/retro-flip-clock.svg",
+  "Wooden train set": "art/wooden-train-set.svg",
+  "Sound-reactive LED light bar": "art/sound-reactive-led-light-bar.svg",
+  "Wooden play food set": "art/wooden-play-food-set.svg",
+  "Big cuddly soft toy": "art/big-cuddly-soft-toy.svg",
+  "Kids' digital camera": "art/kids-digital-camera.svg"
 };
 function pic(tag,img,name){
- const [bg,art]=drawings[name] || ART[tag] || ART.games;
- const fallback=`<svg class="${drawings[name]?'feature':'icon'}" viewBox="0 0 100 100" aria-hidden="true">${art}</svg><span class="ill">Illustration</span>`;
- return `<div class="pic" style="background:${bg}">${fallback}${img?`<img style="background:white" src="${esc(img)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div>`;
+ const palette=["#e4f5ff","#ffefca","#ffe2ea","#e2f9ef","#f0e7ff"];
+ const tint=palette[name.length%palette.length];
+ return `<div class="pic" style="background:radial-gradient(ellipse at 48% 42%,#fff9,${tint} 75%),${tint}"><img src="${esc(illustrations[name])}" alt="${esc(name)} illustration" loading="lazy"><span class="ill">Illustration</span></div>`;
 }
 function shopPhoto(r){
  const exact=Object.entries(listings[r.name] || {})[0];
@@ -488,7 +518,7 @@ function card(r){
 <p class="why">${esc(r.why)}</p>${shopPhoto(r)}${demo(r.name)}</div>
 ${photos(r)}<div class="btns">${priceBox(r)}<a class="buy" href="${esc(tagged(r.url))}" target="_blank" rel="noopener sponsored">${r.url.includes("/dp/") ? "See photos &amp; price" : "Search"} on ${esc(r.shop)}</a>${r.shop !== "Amazon" ? `<a class="alt" href="${esc(amz(r.name))}" target="_blank" rel="noopener sponsored">Compare on Amazon</a>` : ""}</div>${compare(r)}</article>`;
   const link = r.q.startsWith("http") ? r.q : amz(r.q), where = r.q.startsWith("http") ? new URL(r.q).hostname.replace("www.","") : "Amazon";
-  return `<article class="card">${pic(r.tag)}<div class="body"><h3>${esc(r.name)}</h3>
+  return `<article class="card">${pic(r.tag,null,r.name)}<div class="body"><h3>${esc(r.name)}</h3>
 <div class="line"><span>Gift idea</span></div>${r.day ? '<div class="fast">Email delivery • check the arrival time</div>' : ''}<p class="why">${esc(r.why)}</p>${shopPhoto(r)}${demo(r.name)}</div>
 <div class="btns">${priceBox(r)}<a class="buy" href="${esc(link)}" target="_blank" rel="noopener sponsored">Search on ${esc(where)}</a></div>${compare(r)}</article>`;
 }

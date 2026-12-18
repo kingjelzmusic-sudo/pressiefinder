@@ -38,7 +38,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 .hero{position:relative;color:#fff;background:radial-gradient(120% 90% at 20% 0%,#7a1031 0%,var(--wine) 55%,#3f0619 100%);padding-bottom:84px;overflow:hidden;isolation:isolate}
 .hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:clamp(22px,9vw,150px);width:clamp(16px,2.2vw,26px);background:linear-gradient(90deg,var(--gold-d),var(--gold) 30%,#ffe39a 50%,var(--gold) 70%,var(--gold-d))}
 .bow{position:absolute;z-index:-1;top:clamp(54px,7vw,70px);right:calc(clamp(22px,9vw,150px) + clamp(16px,2.2vw,26px)/2);width:clamp(84px,11vw,132px);transform:translateX(50%)}
-nav{display:flex;align-items:center;gap:12px;padding-block:16px}
+header nav{display:flex;align-items:center;gap:12px;padding-block:16px}
 .logo{display:inline-flex;align-items:center;gap:10px;font:700 21px Fredoka,sans-serif;text-decoration:none;letter-spacing:.005em}
 .logo::before{content:"";width:38px;height:38px;border-radius:50%;background:var(--mark) center/cover;box-shadow:0 0 0 2px #ffffff26}
 .heroin{padding-block:clamp(36px,6vw,64px) 0;max-width:min(36rem,calc(100% - 64px))}
@@ -185,6 +185,14 @@ footer .logo{color:#fff;margin-bottom:12px}
 #cookie button{flex:1 1 0;font:600 16px Fredoka,sans-serif;min-height:46px;border-radius:12px;cursor:pointer;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
 #cookie button.yes{background:var(--red);border-color:var(--red);color:#fff}
 .linkbtn{font:inherit;color:#fff;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.video-entry{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:17px;padding:12px 19px;background:var(--gold);color:#480e22;border-radius:14px;margin-top:16px;text-decoration:none}
+.video-entry:hover{text-decoration:underline}
+#video-nav{padding:8px 0 14px}#video-nav[hidden]{display:none}
+#video-nav h2{font-size:24px;margin-bottom:10px}
+#video-nav button{flex:1 1 140px;line-height:1.25;border-radius:14px}
+#video-nav a{display:inline-block;color:inherit;font-weight:600;padding:12px 0 0}
+#results:has(#video-nav:not([hidden])) .checked{max-width:52ch}
+#results:has(#video-nav:not([hidden])) .sort{display:none}
 </style>
 </head>
 <body>
@@ -194,7 +202,7 @@ footer .logo{color:#fff;margin-bottom:12px}
 <div class="heroin">
 <h1>Quality presents on a budget</h1>
 <p>Pick a budget from £10 to £50+ and say who it's for. Compare UK shops and check delivery before you order.</p>
-<p class="shops">Choose a shortcut or build your own list below.</p>
+<a class="video-entry" href="?list=videos">▶ Shop the TikTok picks</a>
 </div></div></header>
 <div class="wrap">
 <form class="panel" id="f">
@@ -222,10 +230,19 @@ footer .logo{color:#fff;margin-bottom:12px}
 </form>
 </div>
 <main class="wrap" id="results">
+<nav id="video-nav" hidden aria-label="TikTok gift lists">
+<h2>Pressie Finder · TikTok picks</h2>
+<div class="chips">
+<button type="button" data-preset="creative">Build, mould or draw?</button>
+<button type="button" data-preset="five">Five gifts for £10 or less</button>
+<button type="button" data-preset="ten">All £10 ideas</button>
+</div>
+<a href="#f">Choose your own filters ↑</a>
+</nav>
 <section id="dip" aria-live="polite"></section>
-<div class="bar"><div><h2 id="count">Gift ideas</h2><p class="checked">Budgets are a guide. We show checked prices for up to 24 hours. Open Amazon to see its price. Check the exact edition, age range, delivery and total price at each shop.</p></div>
+<div class="bar"><div><h2 id="count">Gift ideas</h2><p class="checked">Guide prices exclude delivery and expire after 24 hours. Check age, stock and total at the shop.</p></div>
 <div class="sort"><label for="sort">Sort</label><select id="sort"><option value="fit">Best fit</option><option value="viral">Most popular first</option><option value="low">Lower budgets first</option><option value="high">Higher budgets first</option></select></div></div>
-<p class="adnote"><b>#ad</b>Amazon links are affiliate links. We may earn a commission at no extra cost to you. Other shop searches are unpaid.</p>
+<p class="adnote"><b>#ad</b>We may earn commission from Amazon links at no extra cost to you.</p>
 <div class="grid" id="grid"></div>
 </main>
 <button type="button" id="fab">Lucky dip</button>
@@ -523,12 +540,20 @@ ${photos(r)}<div class="btns">${priceBox(r)}<a class="buy" href="${esc(tagged(r.
 <div class="btns">${priceBox(r)}<a class="buy" href="${esc(link)}" target="_blank" rel="noopener sponsored">Search on ${esc(where)}</a></div>${compare(r)}</article>`;
 }
 const direct = r => Number(!!r.url?.includes("/dp/"));
+const creativePicks=["LEGO Creator 3-in-1 Magical Unicorn (31140)","Play-Doh Rainbow Animal Storage Set","Crayola Super Tips washable felt tips (24)"];
+let currentList="finder";
 const tiktokPicks=["Crayola Super Tips washable felt tips (24)","Dobble card game","Tomy Hide & Squeak Eggs","Liar's UNO card game","Flip 7 With A Vengeance card game"];
 function render(presetKey){
+  currentList=typeof presetKey==="string"?presetKey:"finder";
+  const inVideos=["videos","creative","five"].includes(currentList);
+  $("video-nav").hidden=!inVideos;
+  for(const button of document.querySelectorAll("#video-nav button")){
+    button.setAttribute("aria-pressed",String(button.dataset.preset===currentList));
+  }
   $("dip").className = "";
   $("dip").innerHTML = "";
   const w = WHO[$("who").value], o = OCC[$("occ").value], when = $("when").value, sort = $("sort").value;
-  try { localStorage.setItem("pf", JSON.stringify({b:budget, w:$("who").value, o:$("occ").value, n:when, i:[...picked]})); } catch (e) {}
+  if(!inVideos) try { localStorage.setItem("pf", JSON.stringify({b:budget, w:$("who").value, o:$("occ").value, n:when, i:[...picked]})); } catch (e) {}
   for (const x of $("tiers").querySelectorAll("[data-v]")) x.setAttribute("aria-pressed", x.classList.toggle("on", +x.dataset.v === budget));
   const score = tags => picked.size ? tags.filter(t => picked.has(t)).length : 0;
   const likes = tags => !picked.size || score(tags) > 0;
@@ -540,8 +565,9 @@ function render(presetKey){
   for (const r of rows) r.coverage=Math.min(2,currentPrices(r.name).length);
   const f = {fit:(a,c) => score(c.tags)-score(a.tags) || c.coverage-a.coverage || direct(c)-direct(a) || c.s - a.s, low:(a,c) => a.price - c.price, high:(a,c) => c.price - a.price, viral:(a,c) => c.pop - a.pop || c.s - a.s}[sort];
   rows.sort(f);
-  if(presetKey==="five"){
-    rows=rows.filter(r=>tiktokPicks.includes(r.name)).sort((a,b)=>tiktokPicks.indexOf(a.name)-tiktokPicks.indexOf(b.name));
+  if(inVideos){
+    const selected=currentList==="five"?tiktokPicks:currentList==="creative"?creativePicks:[...new Set([...creativePicks,...tiktokPicks])];
+    rows=rows.filter(r=>selected.includes(r.name)).sort((a,b)=>selected.indexOf(a.name)-selected.indexOf(b.name));
   }
   const lim = budget > 100 ? "any budget" : gbp(budget) + " budget";
   $("count").textContent = rows.length ? `${rows.length} gift idea${rows.length > 1 ? "s" : ""}, ${lim}` : "No matches yet";
@@ -571,6 +597,7 @@ function shortcut(key){
   for(const x of $("chips").querySelectorAll("[data-k]")) x.setAttribute("aria-pressed", picked.has(x.dataset.k));
   render(key);
   $("results").scrollIntoView();
+  if(typeof window!=="undefined" && window.gtag) trackList();
 }
 for(const button of document.querySelectorAll("[data-preset]")){
   button.onclick = () => shortcut(button.dataset.preset);
@@ -584,11 +611,20 @@ $("f").addEventListener("submit", e => { e.preventDefault(); render(); $("result
 // Google Analytics loads only after the visitor accepts cookies (UK PECR), and only on the live site.
 const GA_ID = "G-MNRDSY21NX";
 const live = /(^|\.)pressiefinder\.co\.uk$/.test(location.hostname);
+function trackList(){
+  if(window.gtag && live && currentList!=="finder") window.gtag("event","gift_list_view",{list_name:currentList});
+}
+$("results").addEventListener("click",e=>{
+  if(!live || !window.gtag) return;
+  const link=e.target.closest("article a[href]");
+  if(!link || !link.hostname || link.hostname.endsWith("youtube.com")) return;
+  window.gtag("event","shop_click",{list_name:currentList,shop_domain:link.hostname.replace(/^www\./,""),gift_name:link.closest("article").querySelector("h3").textContent});
+});
 function loadGA(){
-  if (!GA_ID || window.gtag) return;
+  if (!live || !GA_ID || window.gtag) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){ dataLayer.push(arguments); };
-  gtag("js", new Date()); gtag("config", GA_ID, {anonymize_ip: true});
+  gtag("js", new Date()); gtag("config", GA_ID, {anonymize_ip: true}); trackList();
   const sc = document.createElement("script"); sc.async = true; sc.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID; document.head.appendChild(sc);
 }
 function cookies(show){
@@ -600,9 +636,11 @@ const setCookies = v => { try { localStorage.setItem("pf-cookies", v); } catch (
 $("cookieyes").addEventListener("click", () => setCookies("yes"));
 $("cookieno").addEventListener("click", () => setCookies("no"));
 $("cookieset").addEventListener("click", () => cookies(true));
-ship(); render(); cookies(false);
+ship();
 const preset = new URLSearchParams(location.search).get("list");
-if (["ten","games","email","five"].includes(preset)) shortcut(preset);
+if (["ten","games","email","five","videos","creative"].includes(preset)) shortcut(preset);
+else render();
+cookies(false);
 }
 </script>
 </body>

@@ -258,6 +258,8 @@ const SLOW = "Delivery only, so order early";
 // [name, price, shop, url, [minAge,maxAge], interests, occasions, popular, why]
 // occasions: x christmas, b birthday, s secret santa, w wedding, n new baby, t thanks
 const G = [
+["LEGO Creator 3-in-1 Magical Unicorn (31140)",7.2,"Amazon","https://www.amazon.co.uk/s?k=lego+creator+31140",[7,99],["build","pretend"],"xbs",0,"Build a unicorn, then take it apart and turn it into a seahorse or a peacock. One model at a time."],
+["Play-Doh Rainbow Animal Storage Set",10,"Amazon","https://www.amazon.co.uk/s?k=play+doh+rainbow+animal+storage+set+8+tubs",[3,10],["create","sensory"],"xb",0,"Eight tubs and 22 tools for making colourful animals. Everything packs back into the case."],
 ["Liar's UNO card game",5.99,"Amazon","https://www.amazon.co.uk/s?k=uno+liars+card+game",[7,99],["games"],"xbst",0,"A bluffing twist on UNO. Brilliant stocking filler for the whole family."],
 ["Crayola Super Tips washable felt tips (24)",5.75,"Amazon","https://www.amazon.co.uk/s?k=crayola+super+tips+24",[3,12],["create"],"xbs",0,"24 bright washable felt tips. Every kid gets through them."],
 ["Bluey Mystery Minis blind box",6,"Amazon","https://www.amazon.co.uk/dp/B0HTQFMQYM",[3,8],["collect"],"xbs",1,"Surprise Bluey figures. Bluey is still the biggest kids' show around."],
@@ -352,6 +354,8 @@ const playingCards=values=>values.map((v,i)=>{
  return `<g transform="translate(${x} 50) rotate(${(x-50)*.64})"><rect x="-16" y="-24" width="32" height="48" rx="5" fill="${['#8de1c4','#ffd45c','#ff8d87'][i]}" stroke="#530e2b" stroke-width="2"/><text x="0" y="8" text-anchor="middle" font-size="23" font-weight="900" fill="#530e2b">${v}</text></g>`;
 }).join("");
 const drawings={
+ "LEGO Creator 3-in-1 Magical Unicorn (31140)":["#ebe0ff",'<path d="M35 33Q79 14 87 72L64 67 73 87 33 83Z" fill="#f574a5"/><path d="M44 24L26 5 33 34Z" fill="#ffc338"/><path d="M45 35L58 19 59 37Q70 48 62 80H33L40 58 26 66Q7 65 13 54L30 32Z" fill="white" stroke="#552242" stroke-width="2"/><circle cx="35" cy="44" r="3" fill="#552242"/><path d="M61 41Q72 46 77 61M59 34Q78 38 81 50" fill="none" stroke="#6a59dc" stroke-width="5"/>'],
+ "Play-Doh Rainbow Animal Storage Set":["#ccf1eb",['#f85b71','#4ca8ea','#83c849','#b787ec'].map((c,i)=>`<g transform="translate(${19+i*20} ${49+(i%2)*12})"><path d="M-13-12H13L10 18H-10Z" fill="#ffca35" stroke="#ac650c"/><rect x="-15" y="-17" width="30" height="7" rx="3" fill="${c}"/><ellipse cy="2" rx="7" ry="5" fill="#fffbef"/></g>`).join("")],
  "Crayola Super Tips washable felt tips (24)":["#fff2da",['#ee4958','#ff9138','#ffbf27','#26aa79','#4495ec','#946de3'].map((c,i)=>`<g transform="translate(${10+i*14} ${18+4*(i%3)})"><rect width="11" height="58" rx="3" fill="${c}"/><rect x="1" y="18" width="9" height="35" rx="1" fill="white"/><rect x="4" y="22" width="3" height="27" rx="1" fill="${c}"/><path d="M2 7h7" stroke="#530e2b"/></g>`).join("")],
  "Tomy Hide & Squeak Eggs":["#d9efff",'<rect x="4" y="18" width="92" height="60" rx="14" fill="#ffca35"/>'+['#44bca2','#fd8669','#9670e7'].map((c,i)=>`<g transform="translate(${21+29*i} ${51-9*(i%2)})"><ellipse rx="14" ry="19" fill="white"/><circle cx="-5" cy="-4" r="1.7"/><circle cx="5" cy="-4" r="1.7"/><path d="M-3 0h6l-3 4z" fill="orange"/><path d="M-14 5l7 4 7-4 7 4 7-4Q9 28 0 24Q-10 28-14 5" fill="${c}"/></g>`).join("")+'<rect x="3" y="66" width="94" height="14" rx="6" fill="#ffb715"/><rect x="41" y="69" width="18" height="7" rx="3" fill="#ffe899"/>'],
  "Liar's UNO card game":["#ffe2df",playingCards(["7","?"])],
@@ -373,6 +377,8 @@ const shops = {
   "Hamleys":"hamleys.com", "Early Learning Centre":"elc.co.uk", "John Lewis":"johnlewis.com", "The Range":"therange.co.uk", "Very":"very.co.uk", "eBay UK":"ebay.co.uk"
 };
 const listings = {
+  "LEGO Creator 3-in-1 Magical Unicorn (31140)":{"Argos":"https://www.argos.co.uk/product/3128642"},
+  "Play-Doh Rainbow Animal Storage Set":{"Argos":"https://www.argos.co.uk/product/7122448"},
   "Crayola Super Tips washable felt tips (24)":{"Sainsbury’s":"https://www.sainsburys.co.uk/groceries/product/crayola-pack-of-24-super-tips","Ryman":"https://www.ryman.co.uk/crayola-supertips-washable-pens-pack-of-24"},
   "LEGO Botanicals Rocking Plants":{"Argos":"https://www.argos.co.uk/product/8092357","LEGO":"https://www.lego.com/en-gb/product/rocking-plants-11506"},
   "Liar's UNO card game":{"Argos":"https://www.argos.co.uk/product/7816747","The Entertainer":"https://www.thetoyshop.com/games/card-games/UNO-Liars-Card-Game/p/580462","John Lewis":"https://www.johnlewis.com/mattel-uno-liars-card-game/p114929144"},
@@ -384,6 +390,8 @@ const listings = {
 };
 // UK standard item prices in pence. Only record matching editions with a direct listing.
 const checks = {
+  "LEGO Creator 3-in-1 Magical Unicorn (31140)":{"Argos":[720,"2026-12-18T07:40:00Z"]},
+  "Play-Doh Rainbow Animal Storage Set":{"Argos":[1000,"2026-12-18T07:40:00Z"]},
   "LEGO Botanicals Rocking Plants":{"Argos":[1400,"2026-12-18T02:16:00Z"],"LEGO":[1799,"2026-12-18T02:16:00Z"]},
   "Liar's UNO card game":{"Argos":[800,"2026-12-18T02:16:00Z"]},
   "Dobble card game":{"Argos":[900,"2026-12-18T01:45:00Z"],"The Entertainer":[1000,"2026-12-18T01:45:00Z"]},

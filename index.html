@@ -98,7 +98,11 @@ main{padding-block:clamp(30px,4vw,52px)}
 .pic img{width:100%;height:100%;object-fit:contain;padding:14px}
 .pic svg{width:44%;height:auto;max-height:74%}
 .pic .ill{position:absolute;left:10px;bottom:8px;font-size:11px;font-weight:600;color:#2a0f1a99}
-.pic img.stock{object-fit:cover;padding:0}
+.pic img{position:absolute;inset:0;z-index:1}
+.pic .feature{width:76%;filter:drop-shadow(0 6px 3px #530e2b16)}
+.card .pic .ill{display:block;color:#530e2b;background:#fff9e9;padding:2px 7px;border-radius:8px;font-weight:700}
+.shop-photo{font-weight:700;color:inherit;display:inline-flex;align-items:center;min-height:42px;text-underline-offset:3px;font-size:15px}
+.shop-photo:hover{text-decoration-thickness:2px}
 .pic .stk{position:absolute;left:4px;bottom:4px;font-size:9px;white-space:nowrap;font-weight:700;color:#fff;background:#2a0f1acc;padding:2px 6px;border-radius:6px}
 .body{padding:16px 18px 0;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h3{font-size:20px;font-weight:600;line-height:1.15}
@@ -146,7 +150,7 @@ main{padding-block:clamp(30px,4vw,52px)}
  .card{display:grid;grid-template-columns:104px minmax(0,1fr);border-radius:18px}
  .card .pic{aspect-ratio:1;margin:12px 0 0 12px;border-radius:14px;overflow:hidden;align-self:start}
  .card .pic svg{width:58%}
- .card .pic .ill{display:none}
+ .card .pic .ill{font-size:10px;bottom:2px;left:4px;padding:1px 4px}.card .pic .feature{width:94%;margin-bottom:8px}
  .body{padding:12px 14px 0 12px;gap:6px}
  .card h3{font-size:17.5px}
  .ptag{font-size:17px;padding:5px 9px 5px 19px}
@@ -229,7 +233,7 @@ footer .logo{color:#fff;margin-bottom:12px}
 <footer><div class="wrap">
 <div class="logo">Pressie Finder</div>
 <p><strong>Popular picks</strong> come from the toy industry's official <a href="https://www.madeformums.com/news/product-news/dreamtoys-2026-top-toy-list-revealed/">DreamToys 2026 list</a> and the <a href="https://www.which.co.uk/news/article/trending-toys-and-where-to-find-them-cheapest-abtng5w466TT">Which?</a> and <a href="https://www.madeformums.com/reviews/must-have-toys-for-christmas-from-the-biggest-sellers/">MadeForMums</a> Christmas 2026 trend guides.</p>
-<p>Photos marked "Illustrative photo" show the kind of gift, not the exact product (photos from Unsplash).</p>
+<p>Illustrations show the type of gift. Follow the photo links to see the product and check its edition before buying.</p>
 <p><strong>Check prices and stock with each shop.</strong> Prices, stock and delivery times change fast near Christmas, so check at checkout before you buy. Same-day and next-day delivery depend on your postcode and Prime.</p>
 <p><strong>#ad</strong> As an Amazon Associate we earn from qualifying purchases. This costs you nothing extra and never changes which gifts we pick.</p>
 <p><a href="https://commons.wikimedia.org/wiki/File:Dobble_jeu.jpg">Dobble jeu</a> by zizou man, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Playing_Dobble.jpg">Playing Dobble</a> by Dan Hughes, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Game in play, edition may vary.</p>
@@ -314,39 +318,6 @@ const IDEAS = [
 ];
 // Real product photos, by gift name. Only add photos you have the right to use: your own, a retailer's affiliate feed, or Amazon's Creators API.
 const PHOTOS = {"Dobble card game":"https://upload.wikimedia.org/wikipedia/commons/8/84/Dobble_jeu.jpg"};
-// Temporary illustrative photos, one per interest, until shop feed photos arrive (Unsplash License: free to use).
-// They show the kind of gift, not the actual product, so the card labels them "Illustrative photo".
-const U = id => "https://images.unsplash.com/photo-" + id + "?w=480&h=480&fit=crop&q=70&auto=format";
-const STOCK = {
- build:U("1575364289437-fb1479d52732"), create:U("1647967560446-9209bf3bfb41"), cuddly:U("1588090644556-14707d0e886a"),
- games:U("1577896849786-738ed6c78bd3"), collect:U("1728865371724-93a64e85ca02"), music:U("1541447554742-4b7eff548fe1"),
- sport:U("1519516806580-c11fe89bd47f"), tech:U("1590845947676-fa2576f401b2"), stories:U("1662309374783-e39b2d415dc7"),
- home:U("1659355122807-08e100739f3e"), experience:U("1480717846107-87837abec1e9")
-};
-// Closest free photo for a specific gift (still illustrative, not the exact product).
-const GIFTPIC = {
- "Liar's UNO card game":U("1633285505120-5144276a0757"),
- "Crayola Super Tips washable felt tips (24)":U("1773609689150-fcecb4f147f4"),
- "Dobble card game":U("1725918791887-ad422d9bb730"),
- "Flip 7 With A Vengeance card game":U("1703000970463-bd63dbe98e15"),
- "Animagic Let's Glo capybara bath toy":U("1730700395561-c2af9acb4fe8"),
- "Squishmallows 7.5 inch (Patton Peppermint)":U("1706697267467-d628942c35b0"),
- "The Big Squij Croissant":U("1762352612385-231b079aa8d5"),
- "LEGO Botanicals Rocking Plants":U("1743383085813-595fa3337642"),
- "NeeDoh Swirl Niceberg":U("1785874159213-f7cfb7d20f4e"),
- "Pokémon TCG 30th Celebration Elite Trainer Box":U("1613771404784-3a5686aa2be3"),
- "LEGO Pokémon SMART Play battle set":U("1613771404721-1f92d799e49f"),
- "LEGO Creator 3-in-1 Iconic Pirate Ship":U("1788754112228-e3e75e84f0a5"),
- "Hot Wheels City Ultimate T-Rex Garage":U("1759943624524-43368a401971"),
- "furReal Gabby the Grow & Roar Tiger":U("1771339789751-ba7bfe93ca30"),
- "Mini Brands Really Works vinyl playset":U("1682603644252-9d80c9a5c382"),
- "Ravensburger 3D puzzle vase":U("1494059980473-813e73ee784b"),
- "Little Live Pets My Magical Dragon Skye":U("1674053965701-bb1e48bed3de"),
- "KPop Demon Hunters Huntr/x singing doll":U("1758919005125-363f7be78139"),
- "Momiji Sugar Plum message doll":U("1773979551152-3b6083f8fbd3"),
- "Mega Bloks First Builders 60-piece bag":U("1545558014-8692077e9b5c"),
- "Yoto Mini (4th gen)":U("1742233105502-6d0e8d5dac2b")
-};
 const WHO = {any:[0,99],baby:[0,2],little:[3,5],kid:[6,9],tween:[10,12],teen:[13,17],adult:[18,99],family:[8,99]};
 const OCC = {christmas:"x",birthday:"b",secret:"s",wedding:"w",newbaby:"n",thanks:"t"};
 const TIERS = [10,20,30,40,50,999];
@@ -376,7 +347,26 @@ let budget = 20, picked = new Set(), rows = [];
 try { const s = JSON.parse(localStorage.getItem("pf") || "{}"); if (TIERS.includes(s.b)) budget = s.b; if (s.w) $("who").value = s.w; if (s.o) $("occ").value = s.o; if (s.n) $("when").value = s.n; if (s.i) picked = new Set(s.i); } catch (e) {}
 $("tiers").innerHTML = TIERS.map(v => `<button type="button" data-v="${v}">${v > 100 ? "£50+" : "£" + v}</button>`).join("");
 $("chips").innerHTML = INTS.map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${picked.has(k)}">${l}</button>`).join("");
-const pic = (tag, img, name) => { const a = ART[tag] || ART.games, st = !img && (GIFTPIC[name] || STOCK[tag]); if (st) return `<div class="pic" style="background:${a[0]}"><img class="stock" src="${esc(st)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="stk">Illustrative photo</span></div>`; return `<div class="pic" style="background:${img ? '#fff' : 'radial-gradient(circle at 50% 45%,#fff8 0,transparent 60%),' + a[0]}">${img ? `<img src="${esc(img)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer">` : `<svg viewBox="0 0 100 100" aria-hidden="true">${a[1]}</svg><span class="ill">Illustration</span>`}</div>`; };
+const playingCards=values=>values.map((v,i)=>{
+ const x=50+25*(i-(values.length-1)/2);
+ return `<g transform="translate(${x} 50) rotate(${(x-50)*.64})"><rect x="-16" y="-24" width="32" height="48" rx="5" fill="${['#8de1c4','#ffd45c','#ff8d87'][i]}" stroke="#530e2b" stroke-width="2"/><text x="0" y="8" text-anchor="middle" font-size="23" font-weight="900" fill="#530e2b">${v}</text></g>`;
+}).join("");
+const drawings={
+ "Crayola Super Tips washable felt tips (24)":["#fff2da",['#ee4958','#ff9138','#ffbf27','#26aa79','#4495ec','#946de3'].map((c,i)=>`<g transform="translate(${10+i*14} ${18+4*(i%3)})"><rect width="11" height="58" rx="3" fill="${c}"/><rect x="1" y="18" width="9" height="35" rx="1" fill="white"/><rect x="4" y="22" width="3" height="27" rx="1" fill="${c}"/><path d="M2 7h7" stroke="#530e2b"/></g>`).join("")],
+ "Tomy Hide & Squeak Eggs":["#d9efff",'<rect x="4" y="18" width="92" height="60" rx="14" fill="#ffca35"/>'+['#44bca2','#fd8669','#9670e7'].map((c,i)=>`<g transform="translate(${21+29*i} ${51-9*(i%2)})"><ellipse rx="14" ry="19" fill="white"/><circle cx="-5" cy="-4" r="1.7"/><circle cx="5" cy="-4" r="1.7"/><path d="M-3 0h6l-3 4z" fill="orange"/><path d="M-14 5l7 4 7-4 7 4 7-4Q9 28 0 24Q-10 28-14 5" fill="${c}"/></g>`).join("")+'<rect x="3" y="66" width="94" height="14" rx="6" fill="#ffb715"/><rect x="41" y="69" width="18" height="7" rx="3" fill="#ffe899"/>'],
+ "Liar's UNO card game":["#ffe2df",playingCards(["7","?"])],
+ "Flip 7 With A Vengeance card game":["#fff0c9",playingCards(["3","5","7"])]
+};
+function pic(tag,img,name){
+ const [bg,art]=drawings[name] || ART[tag] || ART.games;
+ const fallback=`<svg class="${drawings[name]?'feature':'icon'}" viewBox="0 0 100 100" aria-hidden="true">${art}</svg><span class="ill">Illustration</span>`;
+ return `<div class="pic" style="background:${bg}">${fallback}${img?`<img style="background:white" src="${esc(img)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div>`;
+}
+function shopPhoto(r){
+ const exact=Object.entries(listings[r.name] || {})[0];
+ if(!exact) return "";
+ return `<a class="shop-photo" href="${esc(exact[1])}" target="_blank" rel="noopener noreferrer">See product photos at ${esc(exact[0])} ↗</a>`;
+}
 const shops = {
   "LEGO":"lego.com",
   "Argos":"argos.co.uk", "Smyths Toys":"smythstoys.com/uk", "The Entertainer":"thetoyshop.com",
@@ -487,11 +477,11 @@ function photos(r){
 function card(r){
   if (r.k === "p") return `<article class="card">${pic(r.tag, r.img, r.name)}<div class="body"><h3>${esc(r.name)}</h3>
 <div class="line">${r.ages ? `<span>Age guide: ${r.ages[1]===99 ? r.ages[0]+"+" : r.ages.join("–")}</span>` : ""}${r.pop ? '<span class="pop">Popular pick</span>' : ''}</div><div class="fast">${esc(r.speed)}</div>
-<p class="why">${esc(r.why)}</p>${demo(r.name)}</div>
+<p class="why">${esc(r.why)}</p>${shopPhoto(r)}${demo(r.name)}</div>
 ${photos(r)}<div class="btns">${priceBox(r)}<a class="buy" href="${esc(tagged(r.url))}" target="_blank" rel="noopener sponsored">${r.url.includes("/dp/") ? "See photos &amp; price" : "Search"} on ${esc(r.shop)}</a>${r.shop !== "Amazon" ? `<a class="alt" href="${esc(amz(r.name))}" target="_blank" rel="noopener sponsored">Compare on Amazon</a>` : ""}</div>${compare(r)}</article>`;
   const link = r.q.startsWith("http") ? r.q : amz(r.q), where = r.q.startsWith("http") ? new URL(r.q).hostname.replace("www.","") : "Amazon";
   return `<article class="card">${pic(r.tag)}<div class="body"><h3>${esc(r.name)}</h3>
-<div class="line"><span>Gift idea</span></div>${r.day ? '<div class="fast">Email delivery • check the arrival time</div>' : ''}<p class="why">${esc(r.why)}</p>${demo(r.name)}</div>
+<div class="line"><span>Gift idea</span></div>${r.day ? '<div class="fast">Email delivery • check the arrival time</div>' : ''}<p class="why">${esc(r.why)}</p>${shopPhoto(r)}${demo(r.name)}</div>
 <div class="btns">${priceBox(r)}<a class="buy" href="${esc(link)}" target="_blank" rel="noopener sponsored">Search on ${esc(where)}</a></div>${compare(r)}</article>`;
 }
 const direct = r => Number(!!r.url?.includes("/dp/"));

@@ -195,6 +195,7 @@ footer .logo{color:#fff;margin-bottom:12px}
 <div class="wrap">
 <form class="panel" id="f">
 <div class="chips" aria-label="Christmas shortcuts" role="group" style="margin-bottom:20px">
+<button type="button" data-preset="five">Five TikTok picks</button>
 <button type="button" data-preset="ten">£10 Christmas ideas</button>
 <button type="button" data-preset="games">£20 family games</button>
 <button type="button" data-preset="email">Email a gift</button>
@@ -382,6 +383,7 @@ const shops = {
   "Hamleys":"hamleys.com", "Early Learning Centre":"elc.co.uk", "John Lewis":"johnlewis.com", "The Range":"therange.co.uk", "Very":"very.co.uk", "eBay UK":"ebay.co.uk"
 };
 const listings = {
+  "Crayola Super Tips washable felt tips (24)":{"Sainsbury’s":"https://www.sainsburys.co.uk/groceries/product/crayola-pack-of-24-super-tips","Ryman":"https://www.ryman.co.uk/crayola-supertips-washable-pens-pack-of-24"},
   "LEGO Botanicals Rocking Plants":{"Argos":"https://www.argos.co.uk/product/8092357","LEGO":"https://www.lego.com/en-gb/product/rocking-plants-11506"},
   "Liar's UNO card game":{"Argos":"https://www.argos.co.uk/product/7816747","The Entertainer":"https://www.thetoyshop.com/games/card-games/UNO-Liars-Card-Game/p/580462","John Lewis":"https://www.johnlewis.com/mattel-uno-liars-card-game/p114929144"},
   "Flip 7 With A Vengeance card game":{"Zatu":"https://zatu.com/products/flip-7-with-a-vengeance","Magic Madhouse":"https://magicmadhouse.co.uk/the-op-flip-7-with-a-vengeance","Hobbycraft":"https://www.hobbycraft.co.uk/flip-7--with-a-vengeance/6971881000.html"},
@@ -493,7 +495,8 @@ ${photos(r)}<div class="btns">${priceBox(r)}<a class="buy" href="${esc(tagged(r.
 <div class="btns">${priceBox(r)}<a class="buy" href="${esc(link)}" target="_blank" rel="noopener sponsored">Search on ${esc(where)}</a></div>${compare(r)}</article>`;
 }
 const direct = r => Number(!!r.url?.includes("/dp/"));
-function render(){
+const tiktokPicks=["Crayola Super Tips washable felt tips (24)","Dobble card game","Tomy Hide & Squeak Eggs","Liar's UNO card game","Flip 7 With A Vengeance card game"];
+function render(presetKey){
   $("dip").className = "";
   $("dip").innerHTML = "";
   const w = WHO[$("who").value], o = OCC[$("occ").value], when = $("when").value, sort = $("sort").value;
@@ -509,6 +512,9 @@ function render(){
   for (const r of rows) r.coverage=Math.min(2,currentPrices(r.name).length);
   const f = {fit:(a,c) => score(c.tags)-score(a.tags) || c.coverage-a.coverage || direct(c)-direct(a) || c.s - a.s, low:(a,c) => a.price - c.price, high:(a,c) => c.price - a.price, viral:(a,c) => c.pop - a.pop || c.s - a.s}[sort];
   rows.sort(f);
+  if(presetKey==="five"){
+    rows=rows.filter(r=>tiktokPicks.includes(r.name)).sort((a,b)=>tiktokPicks.indexOf(a.name)-tiktokPicks.indexOf(b.name));
+  }
   const lim = budget > 100 ? "any budget" : gbp(budget) + " budget";
   $("count").textContent = rows.length ? `${rows.length} gift idea${rows.length > 1 ? "s" : ""}, ${lim}` : "No matches yet";
   $("grid").innerHTML = rows.length ? rows.map(card).join("") : `<div class="empty">Nothing fits yet. Try fewer interests or choose "Anyone".</div>`;
@@ -535,7 +541,7 @@ function shortcut(key){
   $("sort").value = "fit";
   picked = new Set(games ? ["games"] : []);
   for(const x of $("chips").querySelectorAll("[data-k]")) x.setAttribute("aria-pressed", picked.has(x.dataset.k));
-  render();
+  render(key);
   $("results").scrollIntoView();
 }
 for(const button of document.querySelectorAll("[data-preset]")){
@@ -568,7 +574,7 @@ $("cookieno").addEventListener("click", () => setCookies("no"));
 $("cookieset").addEventListener("click", () => cookies(true));
 ship(); render(); cookies(false);
 const preset = new URLSearchParams(location.search).get("list");
-if (["ten","games","email"].includes(preset)) shortcut(preset);
+if (["ten","games","email","five"].includes(preset)) shortcut(preset);
 }
 </script>
 </body>

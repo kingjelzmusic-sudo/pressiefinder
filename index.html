@@ -290,7 +290,7 @@ const G = [
 ["Tomy Hide & Squeak Eggs",10,"Amazon","https://www.amazon.co.uk/s?k=tomy+hide+and+squeak+eggs",[1,3],["sensory","games"],"xbn",0,"A classic toddler shape-sorter that squeaks. Loved by parents for years."],
 ["Mega Bloks First Builders 60-piece bag",10,"Amazon","https://www.amazon.co.uk/s?k=mega+bloks+first+builders+60+piece+bag",[1,5],["build"],"xbn",0,"Big chunky blocks for little hands. A toddler favourite."],
 ["Bluey interactive book & 5-sound torch",10,"Amazon","https://www.amazon.co.uk/s?k=bluey+book+sound+torch",[3,6],["stories"],"xb",1,"Bluey book with a sound torch for bedtime stories."],
-["FIFA World Cup 2026 football (size 5)",10,"Amazon","https://www.amazon.co.uk/s?k=fifa+world+cup+2026+football+size+5",[5,99],["sport"],"xbs",0,"Official World Cup ball for a tenner."],
+["FIFA World Cup 2026 football (size 5)",10,"Amazon","https://www.amazon.co.uk/s?k=fifa+world+cup+2026+football+size+5",[5,99],["sport"],"xbs",0,"Check the ball size and edition before buying. Prices vary by model."],
 ["LEGO Botanicals Rocking Plants",13.49,"Amazon","https://www.amazon.co.uk/dp/B0FPXFLNR7",[8,99],["build","home"],"xbstw",0,"Build-your-own plants. Loved by kids and adults alike."],
 ["NeeDoh Swirl Niceberg",14,"Amazon","https://www.amazon.co.uk/s?k=needoh+swirl+niceberg",[3,99],["sensory"],"xbs",1,"DreamToys 2026 pick. A slow-squish fidget toy kids love."],
 ["Momiji Sugar Plum message doll",14.99,"Amazon","https://www.amazon.co.uk/s?k=momiji+sugar+plum+message+doll",[6,99],["collect"],"xbst",0,"Collectable doll with a secret message inside."],
@@ -336,7 +336,7 @@ const IDEAS = [
 ["Kids' digital camera",[15,25],"kids digital camera",[5,12],["tech","create"],"xb",0,"A kids' camera for their own photos and videos."]
 ];
 // Real product photos, by gift name. Only add photos you have the right to use: your own, a retailer's affiliate feed, or Amazon's Creators API.
-const PHOTOS = {"Dobble card game":"https://upload.wikimedia.org/wikipedia/commons/8/84/Dobble_jeu.jpg"};
+const PHOTOS = {};
 const WHO = {any:[0,99],baby:[0,2],little:[3,5],kid:[6,9],tween:[10,12],teen:[13,17],adult:[18,99],family:[8,99]};
 const OCC = {christmas:"x",birthday:"b",secret:"s",wedding:"w",newbaby:"n",thanks:"t"};
 const TIERS = [10,20,30,40,50,999];
@@ -413,10 +413,170 @@ function pic(tag,img,name){
  const tint=palette[name.length%palette.length];
  return `<div class="pic" style="background:radial-gradient(ellipse at 48% 42%,#fff9,${tint} 75%),${tint}"><img src="${esc(illustrations[name])}" alt="${esc(name)} illustration" loading="lazy"><span class="ill">Illustration</span></div>`;
 }
+// Links to external product pages, not images for redistribution.
+const photoPages={
+ "Disney Stitch crystal art kit": [
+  "Hobbycraft",
+  "https://www.hobbycraft.co.uk/stitch-crystal-art-buddy-kit-10cm-x-15cm/6616381002.html",
+  true
+ ],
+ "The Big Squij Croissant": [
+  "Gifts Kids Want",
+  "https://www.giftskidswant.com/nv986-the-big-squij-croissant",
+  false
+ ],
+ "Clickeez Bubble Pop keychain": [
+  "Argos",
+  "https://www.argos.co.uk/product/8922290",
+  true
+ ],
+ "Mega Bloks First Builders 60-piece bag": [
+  "Mattel",
+  "https://shopping.mattel.com/en-gb/products/first-builders-big-building-bag-cyp67-en-gb",
+  true
+ ],
+ "Bluey interactive book & 5-sound torch": [
+  "Argos",
+  "https://www.argos.co.uk/product/7666179",
+  false
+ ],
+ "FIFA World Cup 2026 football (size 5)": [
+  "Decathlon",
+  "https://www.decathlon.co.uk/p/trionda-world-cup-fifa-2026-football-size-5/_/R-p-372775",
+  true
+ ],
+ "NeeDoh Swirl Niceberg": [
+  "Toy Retailers Association",
+  "https://www.toyretailersassociation.co.uk/dttoys/needoh-swirl-niceberg/",
+  false
+ ],
+ "Momiji Sugar Plum message doll": [
+  "Momiji",
+  "https://lovemomiji.com/products/sugar-plum-wood-momiji-doll-blind-boxed-single",
+  true
+ ],
+ "Ravensburger 3D puzzle vase": [
+  "Ravensburger",
+  "https://www.ravensburger.co.uk/en-GB/pdp/12008083",
+  true
+ ],
+ "Bluey 'A Playful Day' Tonieplay game": [
+  "tonies",
+  "https://tonies.com/en-gb/tonieplay/bluey-g/a-playful-day-with-bluey/",
+  false
+ ],
+ "EXIT: Dead Man on the Orient Express": [
+  "Thames & Kosmos",
+  "https://www.thamesandkosmos.co.uk/product/exit-dead-man-orient-express/",
+  false
+ ],
+ "Pictionary Air: Takeover": [
+  "Mattel",
+  "https://shopping.mattel.com/en-gb/products/pictionary-air-takeover-jmx98-en-gb",
+  false
+ ],
+ "Starts With Ends With game": [
+  "True Toys",
+  "https://truetoys.co.uk/products/starts-with-ends-with-word-game",
+  false
+ ],
+ "Mini Brands Really Works vinyl playset": [
+  "Argos",
+  "https://www.argos.co.uk/product/8560140",
+  false
+ ],
+ "Jellycat Amuseables Horatio Pistachio": [
+  "Jellycat",
+  "https://jellycat.com/amuseables-horatio-pistachio/",
+  false
+ ],
+ "Clickeez Controller mystery 5-pack": [
+  "Very",
+  "https://www.very.co.uk/clickeez-controller/1601188680.prd",
+  true
+ ],
+ "LEGO Pokémon SMART Play battle set": [
+  "LEGO",
+  "https://www.lego.com/en-gb/product/smart-play-umbreon-vs-garchomp-championship-battle-72165",
+  true
+ ],
+ "Fisher-Price 4-in-1 Cuddle & Crawl Duck": [
+  "Mattel",
+  "https://shopping.mattel.com/en-gb/products/fisher-price-4-in-1-cuddle-crawl-duck-jmx99-en-gb",
+  false
+ ],
+ "Peppa Pig Ready, Pedal, Go": [
+  "The Entertainer",
+  "https://www.thetoyshop.com/gift-guide/gift-guide-pre-school/Peppa-Pig-Ready%2C-Pedal%2C-Go-Peppa-Interactive-Playset/p/582700",
+  false
+ ],
+ "Beyblade X Sneak Attack battle set": [
+  "AB Gee",
+  "https://www.abgee.co.uk/beyblade-x-sneak-attack-battle-set.html",
+  false
+ ],
+ "Clickeez Bubble Pops Keyboard": [
+  "Toy Retailers Association",
+  "https://www.toyretailersassociation.co.uk/dttoys/clickeez-bubble-pops-keyboard/",
+  false
+ ],
+ "KPop Demon Hunters Huntr/x singing doll": [
+  "Toy Retailers Association",
+  "https://www.toyretailersassociation.co.uk/dttoys/kpop-demon-hunters-huntr-x-singing-dolls/",
+  true
+ ],
+ "Primal Hatch Megalodon": [
+  "The Entertainer",
+  "https://www.thetoyshop.com/educational-electronic-toys/pets/Primal-Hatch-Megalodon-Electronic-Pet/p/583223",
+  false
+ ],
+
+ "PAW Patrol Megasaurus dino vehicle": [
+  "Smyths Toys",
+  "https://www.smythstoys.com/uk/en-gb/toys/pre-school-and-electronic-learning/paw-patrol-toys/paw-patrol-the-dino-movie-megasaurus-dino-vehicle/p/258442",
+  false
+ ],
+ "Pokémon TCG 30th Celebration Elite Trainer Box": [
+  "Asmodee",
+  "https://www.asmodee.co.uk/products/pok1010447101-pokemon-tcg-elite-trainer-box-30th-celebration",
+  false
+ ],
+ "Little Live Pets My Magical Dragon Skye": [
+  "The Entertainer",
+  "https://www.thetoyshop.com/educational-electronic-toys/pets/Little-Live-Pets-Magical-Dragon-Skye-Electronic-Pet/p/582380",
+  false
+ ],
+ "Toniebox Lite story set": [
+  "tonies",
+  "https://tonies.com/en-gb/toniebox-lite/toniebox-lite-story-set/",
+  false
+ ],
+ "Hot Wheels City Ultimate T-Rex Garage": [
+  "Mattel",
+  "https://shopping.mattel.com/en-gb/products/hot-wheels-city-ultimate-t-rex-garage-jhl98-en-gb",
+  false
+ ],
+ "furReal Gabby the Grow & Roar Tiger": [
+  "The Entertainer",
+  "https://www.thetoyshop.com/educational-electronic-toys/pets/FurReal-Gabby-The-Grow-And-Roar-Tiger-Interactive-Pet/p/584265",
+  false
+ ],
+ "Yoto Mini (4th gen)": [
+  "Yoto",
+  "https://uk.yotoplay.com/players/yoto-mini-4",
+  false
+ ],
+ "LEGO Creator 3-in-1 Iconic Pirate Ship": [
+  "LEGO",
+  "https://www.lego.com/en-gb/product/iconic-pirate-ship-31387",
+  false
+ ]
+};
 function shopPhoto(r){
- const exact=Object.entries(listings[r.name] || {})[0];
- if(!exact) return "";
- return `<a class="shop-photo" href="${esc(exact[1])}" target="_blank" rel="noopener noreferrer">See product photos at ${esc(exact[0])} ↗</a>`;
+ const page=Object.entries(listings[r.name] || {})[0] || photoPages[r.name];
+ if(!page) return "";
+ const [shop,url,variant]=page;
+ return `<a class="shop-photo" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${variant?"See an example at":"See product photos at"} ${esc(shop)} ↗</a>`;
 }
 const shops = {
   "LEGO":"lego.com",
@@ -424,6 +584,7 @@ const shops = {
   "Hamleys":"hamleys.com", "Early Learning Centre":"elc.co.uk", "John Lewis":"johnlewis.com", "The Range":"therange.co.uk", "Very":"very.co.uk", "eBay UK":"ebay.co.uk"
 };
 const listings = {
+  "Giftie Badge Maker":{"Argos":"https://www.argos.co.uk/product/8982601"},
   "LEGO Creator 3-in-1 Magical Unicorn (31140)":{"Argos":"https://www.argos.co.uk/product/3128642"},
   "Play-Doh Rainbow Animal Storage Set":{"Argos":"https://www.argos.co.uk/product/7122448"},
   "Crayola Super Tips washable felt tips (24)":{"Sainsbury’s":"https://www.sainsburys.co.uk/groceries/product/crayola-pack-of-24-super-tips","Ryman":"https://www.ryman.co.uk/crayola-supertips-washable-pens-pack-of-24"},
@@ -437,12 +598,52 @@ const listings = {
 };
 // UK standard item prices in pence. Only record matching editions with a direct listing.
 const checks = {
-  "LEGO Creator 3-in-1 Magical Unicorn (31140)":{"Argos":[720,"2026-12-18T07:40:00Z"]},
-  "Play-Doh Rainbow Animal Storage Set":{"Argos":[1000,"2026-12-18T07:40:00Z"]},
-  "LEGO Botanicals Rocking Plants":{"Argos":[1400,"2026-12-18T02:16:00Z"],"LEGO":[1799,"2026-12-18T02:16:00Z"]},
-  "Liar's UNO card game":{"Argos":[800,"2026-12-18T02:16:00Z"]},
-  "Dobble card game":{"Argos":[900,"2026-12-18T01:45:00Z"],"The Entertainer":[1000,"2026-12-18T01:45:00Z"]},
-  "Tomy Hide & Squeak Eggs":{"Argos":[1000,"2026-12-18T01:46:00Z"]}
+  "LEGO Creator 3-in-1 Magical Unicorn (31140)": {
+    "Argos": [
+      720,
+      "2026-12-19T21:17:00Z"
+    ]
+  },
+  "Play-Doh Rainbow Animal Storage Set": {
+    "Argos": [
+      1000,
+      "2026-12-19T21:17:00Z"
+    ]
+  },
+  "LEGO Botanicals Rocking Plants": {
+    "Argos": [
+      1400,
+      "2026-12-19T21:17:00Z"
+    ],
+    "LEGO": [
+      1799,
+      "2026-12-19T21:17:00Z"
+    ]
+  },
+  "Liar's UNO card game": {
+    "Argos": [
+      800,
+      "2026-12-19T21:17:00Z"
+    ]
+  },
+  "Dobble card game": {
+    "Argos": [
+      900,
+      "2026-12-19T21:17:00Z"
+    ]
+  },
+  "Tomy Hide & Squeak Eggs": {
+    "Argos": [
+      1000,
+      "2026-12-19T21:17:00Z"
+    ]
+  },
+  "Giftie Badge Maker": {
+    "Argos": [
+      3500,
+      "2026-12-19T21:17:00Z"
+    ]
+  }
 };
 const ttl = 24*60*60*1000;
 function currentPrices(name,now=Date.now()){
@@ -522,8 +723,16 @@ function demo(name){
  return video ? `<a class="demo" href="https://www.youtube.com/watch?v=${video[0]}" target="_blank" rel="noopener noreferrer">▶ ${esc(video[1])} · YouTube</a>` : "";
 }
 function photos(r){
+  if(r.img){
+    const safe = /^(?:https:\/\/|[a-zA-Z0-9_-]+\/)/.test(r.img);
+    if(safe){
+      const photo=`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(r.img)}" alt="${esc(r.name)}">`;
+      const body=r.shop!=="Amazon" ? `<a href="${esc(r.url)}" target="_blank" rel="noopener sponsored">${photo}View at ${esc(r.shop)} ↗</a>` : photo;
+      return `<details class="photos"><summary>See product photo</summary>${body}</details>`;
+    }
+  }
   if(r.name==="Dobble card game") return `<details class="photos"><summary>See 2 photos of the game</summary>
-    <img loading="lazy" src="${esc(r.img || PHOTOS[r.name])}" alt="Dobble being played">
+    <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/8/84/Dobble_jeu.jpg" alt="Dobble being played">
     <small>Dobble jeu · zizou man · CC BY 2.0</small>
     <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/9/97/Playing_Dobble.jpg" alt="A second view of Dobble in play">
     <small>Playing Dobble · Dan Hughes · CC BY-SA 2.0. Editions may vary. Full credits below.</small></details>`;

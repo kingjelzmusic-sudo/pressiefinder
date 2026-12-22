@@ -793,7 +793,10 @@ function dip(){
   box.scrollIntoView({block:"nearest"});
 }
 function ship(){
-  $("ship").textContent = "Need it before Christmas? Check delivery to your postcode with each shop. For a gift without postage, choose Email a gift.";
+  const xmas = Date.now() < Date.parse("2026-12-24T16:00:00Z");
+  $("ship").textContent = xmas
+    ? "Christmas delivery: order Amazon Prime by Wed 23 Dec and check the date shown at checkout. Argos: next-day delivery to Wed 23 Dec, same-day on selected items and free Click & Collect until 4pm on Christmas Eve. Out of time? Choose Email gifts only."
+    : "Need it before Christmas? Check delivery to your postcode with each shop. For a gift without postage, choose Email a gift.";
 }
 function shortcut(key){
   const games = key === "games", email = key === "email";

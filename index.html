@@ -71,6 +71,15 @@ select:hover{border-color:light-dark(#dcb8c6,#5a3042)}
 .chips button:hover{border-color:light-dark(#dcb8c6,#5a3042)}
 .chips button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
 .chips button[aria-pressed=true]::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:7px;vertical-align:2px}
+.chips.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+@media (min-width:700px){.chips.tiles{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}}
+.chips.tiles button{display:flex;flex-direction:column;align-items:stretch;padding:0;border-radius:14px;overflow:hidden;min-height:0;text-align:center;font-size:14px;line-height:1.2}
+.chips.tiles img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.chips.tiles span{padding:7px 4px;font-size:13px}
+.chips.tiles button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold)}
+.chips.tiles button[aria-pressed=true]::before{display:none}
+.chips.tiles button[aria-pressed=true] span::before{content:"\2713  ";color:var(--gold)}
+.tilenote{font-size:12px;opacity:.7;margin:6px 0 0}
 .go{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:26px;align-items:center}
 .go button{font:600 18px Fredoka,sans-serif;min-height:54px;padding:8px 24px;border-radius:14px;cursor:pointer;border:0}
 .see{background:var(--red);color:#fff;box-shadow:0 6px 18px rgba(195,18,63,.28)}
@@ -224,7 +233,8 @@ footer .logo{color:#fff;margin-bottom:12px}
 <option value="any">No rush</option><option value="fast">Last minute: check delivery</option><option value="day">Email gifts only</option></select></div>
 </div>
 <p class="step" id="intl"><b>3</b>What do they love? <small>Optional</small></p>
-<div class="chips" id="chips" role="group" aria-labelledby="intl"></div>
+<div class="chips tiles" id="chips" role="group" aria-labelledby="intl"></div>
+<p class="tilenote">Pictures are illustrative, not the actual products.</p>
 <div class="go"><button type="submit" class="see">Show my gifts</button><button type="button" class="dipb" id="dipbtn">Lucky dip</button><span>Can't decide? Lucky dip picks one for you.</span></div>
 <p class="ship" id="ship"></p>
 </form>
@@ -349,7 +359,7 @@ const overlap = (a,b) => a[0] <= b[1] && b[0] <= a[1];
 let budget = 20, picked = new Set(), rows = [];
 try { const s = JSON.parse(localStorage.getItem("pf") || "{}"); if (TIERS.includes(s.b)) budget = s.b; if (s.w) $("who").value = s.w; if (s.o) $("occ").value = s.o; if (s.n) $("when").value = s.n; if (s.i) picked = new Set(s.i); } catch (e) {}
 $("tiers").innerHTML = TIERS.map(v => `<button type="button" data-v="${v}">${v > 100 ? "£50+" : "£" + v}</button>`).join("");
-$("chips").innerHTML = INTS.map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${picked.has(k)}">${l}</button>`).join("");
+$("chips").innerHTML = INTS.map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${picked.has(k)}"><img src="img/cat/${k}.jpg" alt="" width="480" height="360" loading="lazy"><span>${l}</span></button>`).join("");
 const illustrations={
   "LEGO Creator 3-in-1 Magical Unicorn (31140)": "art/lego-creator-3-in-1-magical-unicorn-31140.svg",
   "Play-Doh Rainbow Animal Storage Set": "art/play-doh-rainbow-animal-storage-set.svg",

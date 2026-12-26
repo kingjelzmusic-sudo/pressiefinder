@@ -333,6 +333,20 @@ const SLOW = "Delivery only, so order early";
 // [name, price, shop, url, [minAge,maxAge], interests, occasions, popular, why]
 // occasions: x christmas, b birthday, s secret santa, w wedding, n new baby, t thanks
 const G = [
+["That's Not My Bunny touchy-feely book",6.99,"Amazon","https://www.amazon.co.uk/s?k=that%27s+not+my+bunny+usborne",[0,2],["stories","sensory"],"xbn",0,"A board book with patches to stroke on every page. A well-loved first book."],
+["Dear Zoo lift-the-flap book",7.99,"Amazon","https://www.amazon.co.uk/s?k=dear+zoo+board+book+rod+campbell",[1,3],["stories"],"xbn",0,"Lift each flap to see which animal the zoo sent. A classic for one and two-year-olds."],
+["Fisher-Price Rock-a-Stack rings",9,"Amazon","https://www.amazon.co.uk/s?k=fisher+price+rock+a+stack",[0.5,2],["sensory","build"],"xbn",0,"Five chunky rings to grab and stack on a rocking base."],
+["Sophie la girafe teether",15.99,"Amazon","https://www.amazon.co.uk/s?k=sophie+la+girafe+original+teether",[0,1],["sensory"],"xbn",0,"The natural rubber giraffe that babies chew and squeak. Comes in a gift box."],
+["Jellycat Bashful Beige Bunny (small)",18,"Amazon","https://www.amazon.co.uk/s?k=jellycat+bashful+beige+bunny+small",[0,99],["cuddly"],"xbnt",0,"Floppy ears and very soft fur. A lovely first cuddly, suitable from birth."],
+["Ewan the Dream Sheep",32.99,"Amazon","https://www.amazon.co.uk/s?k=ewan+the+dream+sheep",[0,2],["cuddly","music"],"xbn",0,"A soft sheep with a warm glow and gentle sounds for bedtime. A kind present for tired new parents."],
+["Casio F-91W digital watch",10.99,"Amazon","https://www.amazon.co.uk/s?k=casio+f-91w",[11,99],["tech"],"xbst",0,"The slim retro digital watch, with an alarm, stopwatch and light."],
+["Bananagrams word game",15.99,"Amazon","https://www.amazon.co.uk/s?k=bananagrams",[7,99],["games"],"xbst",0,"Race to use up your letter tiles. No board needed, and it packs into a banana pouch."],
+["Codenames word game",19.99,"Amazon","https://www.amazon.co.uk/s?k=codenames+board+game",[14,99],["games"],"xbst",0,"Two teams, one-word clues and a lot of arguing. Best with four or more players."],
+["Exploding Kittens card game",19.99,"Amazon","https://www.amazon.co.uk/dp/B08FXGYP5C",[7,99],["games"],"xbst",0,"Draw cards and try not to explode. Quick, silly and easy to learn, for 2 to 5 players."],
+["Moleskine classic notebook (large)",21.99,"Amazon","https://www.amazon.co.uk/dp/8883701127",[13,99],["create","stories"],"xbt",0,"A hardback notebook with 240 lined pages. Good for writers, students and list makers."],
+["Chilly's Original bottle (500ml)",24,"Amazon","https://www.amazon.co.uk/s?k=chillys+original+bottle+500ml",[11,99],["sport","home"],"xbt",0,"Keeps drinks cold for up to 24 hours or hot for 12. Pick a colour they'd choose."],
+["soundcore P20i wireless earbuds",29.99,"Amazon","https://www.amazon.co.uk/dp/B0BTYCJXBK",[13,99],["tech","music"],"xb",0,"Wireless earbuds with up to 30 hours of play using the case. Check what earbuds they already have."],
+["Lodge cast iron skillet (26cm)",42.53,"Amazon","https://www.amazon.co.uk/dp/B00006JSUA",[18,99],["home"],"xbw",0,"A heavy pan that goes from hob to oven and can last for decades. A solid wedding present."],
 ["LEGO Creator 3-in-1 Magical Unicorn (31140)",7.2,"Amazon","https://www.amazon.co.uk/s?k=lego+creator+31140",[7,99],["build","pretend"],"xbs",0,"Build a unicorn, then take it apart and turn it into a seahorse or a peacock. One model at a time."],
 ["Play-Doh Rainbow Animal Storage Set",10,"Amazon","https://www.amazon.co.uk/s?k=play+doh+rainbow+animal+storage+set+8+tubs",[3,10],["create","sensory"],"xb",0,"Eight tubs and 22 tools for making colourful animals. Everything packs back into the case."],
 ["Liar's UNO card game",5.99,"Amazon","https://www.amazon.co.uk/s?k=uno+liars+card+game",[7,99],["games"],"xbst",0,"A bluffing twist on UNO. Brilliant small gift for the whole family."],
@@ -379,6 +393,8 @@ const G = [
 ];
 // Ideas without one checked product: price guide + a search link. d = 1 means it can be given as a print-at-home or email voucher on the day.
 const IDEAS = [
+["Cheese board and knife set",[15,35],"cheese board and knife set gift",[18,99],["home"],"xbwt",0,"For the couple who like having people round."],
+["Picnic basket for two",[30,50],"picnic basket for two",[18,99],["home","experience"],"bw",0,"A basket with plates and glasses for days out together."],
 ["Personalised chopping board",[15,30],"personalised wooden chopping board",[18,99],["home"],"wtx",0,"A keepsake for a couple's new kitchen."],
 ["Couples' photo frame",[10,25],"wedding photo frame mr and mrs",[18,99],["home"],"w",0,"Somewhere for the first wedding photo."],
 ["Board game night bundle",[15,40],"family board game",[8,99],["games"],"xbw",0,"Fun the whole household can share."],
@@ -409,6 +425,22 @@ try { const s = JSON.parse(localStorage.getItem("pf") || "{}"); if (TIERS.includ
 $("tiers").innerHTML = TIERS.map(v => `<button type="button" data-v="${v}">${v > 100 ? "£50+" : "£" + v}</button>`).join("");
 $("chips").innerHTML = INTS.map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${picked.has(k)}"><img src="img/cat/${k}.jpg" alt="" width="480" height="360" loading="lazy"><span>${l}</span></button>`).join("");
 const illustrations={
+  "Fisher-Price Rock-a-Stack rings": "art/fisher-price-rock-a-stack-rings.svg",
+  "Sophie la girafe teether": "art/sophie-la-girafe-teether.svg",
+  "That's Not My Bunny touchy-feely book": "art/that-s-not-my-bunny-touchy-feely-book.svg",
+  "Dear Zoo lift-the-flap book": "art/dear-zoo-lift-the-flap-book.svg",
+  "Jellycat Bashful Beige Bunny (small)": "art/jellycat-bashful-beige-bunny-small.svg",
+  "Ewan the Dream Sheep": "art/ewan-the-dream-sheep.svg",
+  "Casio F-91W digital watch": "art/casio-f-91w-digital-watch.svg",
+  "Exploding Kittens card game": "art/exploding-kittens-card-game.svg",
+  "soundcore P20i wireless earbuds": "art/soundcore-p20i-wireless-earbuds.svg",
+  "Codenames word game": "art/codenames-word-game.svg",
+  "Bananagrams word game": "art/bananagrams-word-game.svg",
+  "Chilly's Original bottle (500ml)": "art/chilly-s-original-bottle-500ml.svg",
+  "Moleskine classic notebook (large)": "art/moleskine-classic-notebook-large.svg",
+  "Lodge cast iron skillet (26cm)": "art/lodge-cast-iron-skillet-26cm.svg",
+  "Cheese board and knife set": "art/cheese-board-and-knife-set.svg",
+  "Picnic basket for two": "art/picnic-basket-for-two.svg",
   "LEGO Creator 3-in-1 Magical Unicorn (31140)": "art/lego-creator-3-in-1-magical-unicorn-31140.svg",
   "Play-Doh Rainbow Animal Storage Set": "art/play-doh-rainbow-animal-storage-set.svg",
   "Liar's UNO card game": "art/liar-s-uno-card-game.svg",
@@ -652,6 +684,20 @@ const shops = {
   "Hamleys":"hamleys.com", "Early Learning Centre":"elc.co.uk", "John Lewis":"johnlewis.com", "The Range":"therange.co.uk", "Very":"very.co.uk", "eBay UK":"ebay.co.uk"
 };
 const listings = {
+  "Fisher-Price Rock-a-Stack rings":{"Argos":"https://www.argos.co.uk/product/5495751"},
+  "Sophie la girafe teether":{"John Lewis":"https://www.johnlewis.com/sophie-la-girafe-teether-in-gift-box/p231050761","Hamleys":"https://www.hamleys.com/sophie-la-girafe-original-teether"},
+  "That's Not My Bunny touchy-feely book":{"Waterstones":"https://www.waterstones.com/book/9780746066928"},
+  "Dear Zoo lift-the-flap book":{"Scholastic":"https://shop.scholastic.co.uk/products/Dear-Zoo-Rod-Campbell-9781529074932"},
+  "Jellycat Bashful Beige Bunny (small)":{"Jellycat":"https://jellycat.com/bashful-beige-bunny/?sku=BASS6B"},
+  "Ewan the Dream Sheep":{"Sweet Dreamers":"https://sweetdreamers.co.uk/collections/ewan-the-dream-sheep"},
+  "Casio F-91W digital watch":{"Argos":"https://www.argos.co.uk/product/2533393","Casio":"https://www.casio.co.uk/f-91w-1xy"},
+  "Bananagrams word game":{"Waterstones":"https://www.waterstones.com/product/bananagrams/0856739001159","Zatu":"https://zatu.com/products/bananagrams"},
+  "Codenames word game":{"Hobbycraft":"https://www.hobbycraft.co.uk/codenames-2025-edition/6884641000.html"},
+  "Exploding Kittens card game":{"John Lewis":"https://www.johnlewis.com/exploding-kittens-game/p3114234","The Entertainer":"https://www.thetoyshop.com/games/card-games/Exploding-Kittens-Original-Edition-Game/p/583308"},
+  "Moleskine classic notebook (large)":{"Bradbury Art":"https://www.bradburyart.co.uk/products/ms-large-ruled-notebook"},
+  "Chilly's Original bottle (500ml)":{"John Lewis":"https://www.johnlewis.com/chillys-vacuum-insulated-leak-proof-drinks-bottle-500ml/emerald/p4247240","Very":"https://www.very.co.uk/chillys-original-bottle-500ml/1601310374.prd"},
+  "soundcore P20i wireless earbuds":{"Anker":"https://www.anker.com/uk/products/a3949"},
+  "Lodge cast iron skillet (26cm)":{"The Artisan Food Company":"https://theartisanfoodcompany.com/product/lodge-round-skillet-cast-iron-26cm"},
   "Giftie Badge Maker":{"Argos":"https://www.argos.co.uk/product/8982601"},
   "LEGO Creator 3-in-1 Magical Unicorn (31140)":{"Argos":"https://www.argos.co.uk/product/3128642"},
   "Play-Doh Rainbow Animal Storage Set":{"Argos":"https://www.argos.co.uk/product/7122448"},
@@ -808,7 +854,7 @@ function photos(r){
 }
 function card(r){
   if (r.k === "p") return `<article class="card">${pic(r.tag, r.img, r.name)}<div class="body"><h3>${esc(r.name)}</h3>
-<div class="line">${r.ages ? `<span>Age guide: ${r.ages[1]===99 ? r.ages[0]+"+" : r.ages.join("–")}</span>` : ""}${r.pop ? '<span class="pop">Popular pick</span>' : ''}</div><div class="fast">${esc(r.speed)}</div>
+<div class="line">${r.ages ? `<span>Age guide: ${r.ages[1]===99 ? r.ages[0]+"+" : r.ages[0]===.5 ? "6 months to "+r.ages[1]+" years" : r.ages.join("–")}</span>` : ""}${r.pop ? '<span class="pop">Popular pick</span>' : ''}</div><div class="fast">${esc(r.speed)}</div>
 <p class="why">${esc(r.why)}</p>${demo(r.name)}</div>
 ${photos(r)}<div class="btns"><a class="buy" href="${esc(tagged(r.url))}" target="_blank" rel="noopener sponsored">${r.url.includes("/dp/") ? "See photos &amp; price" : "Search"} on ${esc(r.shop)}</a>${r.shop !== "Amazon" ? `<a class="alt" href="${esc(amz(r.name))}" target="_blank" rel="noopener sponsored">Compare on Amazon</a>` : ""}${priceBox(r)}${shopPhoto(r)}</div>${compare(r)}</article>`;
   const link = r.q.startsWith("http") ? r.q : amz(r.q), where = r.q.startsWith("http") ? new URL(r.q).hostname.replace("www.","") : "Amazon";

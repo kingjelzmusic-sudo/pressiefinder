@@ -249,6 +249,8 @@ header nav{justify-content:space-between}
 <div class="wrap">
 <form class="panel" id="f">
 <div class="chips" aria-label="Quick picks" role="group" style="margin-bottom:20px">
+<button type="button" data-preset="him">Gifts for him</button>
+<button type="button" data-preset="her">Gifts for her</button>
 <button type="button" data-preset="five">Five TikTok picks</button>
 <button type="button" data-preset="ten">£10 gift ideas</button>
 <button type="button" data-preset="games">£20 family games</button>
@@ -258,8 +260,8 @@ header nav{justify-content:space-between}
 <div class="tiers" id="tiers" role="group" aria-label="Budget"></div>
 <p class="step"><b>2</b>Who's it for?</p>
 <div class="row">
-<div><label for="who">Age</label><select id="who">
-<option value="any">Anyone</option><option value="baby">Baby (0-2)</option><option value="little">Little one (3-5)</option><option value="kid" selected>Kid (6-9)</option><option value="tween">Tween (10-12)</option><option value="teen">Teen (13-17)</option><option value="adult">Adult</option><option value="family">The whole family</option></select></div>
+<div><label for="who">Who</label><select id="who">
+<option value="any">Anyone</option><option value="baby">Baby (0-2)</option><option value="little">Little one (3-5)</option><option value="kid" selected>Kid (6-9)</option><option value="tween">Tween (10-12)</option><option value="teen">Teen (13-17)</option><option value="man">Man</option><option value="woman">Woman</option><option value="adult">Any adult</option><option value="family">The whole family</option></select></div>
 <div><label for="occ">Occasion</label><select id="occ">
 <option value="birthday">Birthday</option><option value="secret">Secret Santa</option><option value="wedding">Wedding</option><option value="newbaby">New baby</option><option value="thanks">Thank you</option><option value="christmas">Christmas</option></select></div>
 <div><label for="when">How fast do you need it?</label><select id="when">
@@ -333,6 +335,14 @@ const SLOW = "Delivery only, so order early";
 // [name, price, shop, url, [minAge,maxAge], interests, occasions, popular, why]
 // occasions: x christmas, b birthday, s secret santa, w wedding, n new baby, t thanks
 const G = [
+["Carhartt knit cuffed beanie",17.99,"Amazon","https://www.amazon.co.uk/s?k=carhartt+a18+knit+cuffed+beanie",[16,99],["sport"],"xbst",0,"The classic ribbed workwear hat. Warm, one size, and it comes in lots of colours."],
+["LEGO Speed Champions '65 Ford Mustang (77262)",23,"Amazon","https://www.amazon.co.uk/s?k=lego+speed+champions+77262",[9,99],["build"],"xb",0,"Ken Block's Hoonicorn in 345 pieces. A good build for car fans of any age, from 9 up."],
+["Philips OneBlade 360 trimmer",44.99,"Amazon","https://www.amazon.co.uk/s?k=philips+oneblade+360+face",[18,99],["tech"],"xb",0,"Trims, edges and shaves stubble or a beard. Replacement blades are sold separately."],
+["LEGO Botanicals Mini Orchid (10343)",24.99,"Amazon","https://www.amazon.co.uk/s?k=lego+10343+mini+orchid",[18,99],["build","home"],"xbt",0,"A 274-piece peach orchid in a pot. It never needs watering."],
+["Yankee Candle Clean Cotton (large jar)",28,"Amazon","https://www.amazon.co.uk/s?k=yankee+candle+clean+cotton+large+jar",[18,99],["home"],"xbt",0,"A big candle that smells of fresh washing. Pick another scent if they have a favourite."],
+["Sanctuary Spa Pamper Hamper",30,"Amazon","https://www.amazon.co.uk/s?k=sanctuary+spa+pamper+hamper+gift+set",[18,99],["home"],"xbt",0,"Bath and body treats in one gift set. Shops often discount it, so compare first."],
+["Stanley Quencher tumbler (1.18L)",45,"Amazon","https://www.amazon.co.uk/s?k=stanley+quencher+h2.0+1.18l",[14,99],["sport","home"],"xb",1,"The big insulated cup with a handle and straw. Some colours cost less than others."],
+["Revlon One-Step hair dryer and volumiser",50,"Amazon","https://www.amazon.co.uk/s?k=revlon+one+step+hair+dryer+volumiser",[16,99],["tech"],"xb",0,"Dries and styles at the same time. There are several versions, so check which one you are buying."],
 ["That's Not My Bunny touchy-feely book",6.99,"Amazon","https://www.amazon.co.uk/s?k=that%27s+not+my+bunny+usborne",[0,2],["stories","sensory"],"xbn",0,"A board book with patches to stroke on every page. A well-loved first book."],
 ["Dear Zoo lift-the-flap book",7.99,"Amazon","https://www.amazon.co.uk/s?k=dear+zoo+board+book+rod+campbell",[1,3],["stories"],"xbn",0,"Lift each flap to see which animal the zoo sent. A classic for one and two-year-olds."],
 ["Fisher-Price Rock-a-Stack rings",9,"Amazon","https://www.amazon.co.uk/s?k=fisher+price+rock+a+stack",[0.5,2],["sensory","build"],"xbn",0,"Five chunky rings to grab and stack on a rocking base."],
@@ -393,6 +403,14 @@ const G = [
 ];
 // Ideas without one checked product: price guide + a search link. d = 1 means it can be given as a print-at-home or email voucher on the day.
 const IDEAS = [
+["Men's skincare gift set",[10,25],"men's skincare gift set",[18,99],[],"xbst",0,"Face wash and moisturiser in a box. Easy, useful and hard to get wrong."],
+["Fun socks gift box",[8,15],"novelty socks gift box",[16,99],[],"xbst",0,"Bright socks with their favourite food, animal or hobby on. Check the shoe size range."],
+["Leather wallet",[15,30],"mens leather wallet gift box",[16,99],[],"xb",0,"Something they will use every day. Look for real leather and a gift box."],
+["BBQ tool set",[20,40],"bbq tool set gift",[18,99],["home"],"xbt",0,"Tongs, spatula and fork for whoever runs the barbecue."],
+["Personalised whisky glass",[12,25],"personalised whisky glass",[18,99],["home"],"xbwt",0,"Their name or initials on a proper tumbler. Check the engraving time before you order."],
+["Hand cream gift set",[8,20],"hand cream gift set",[16,99],[],"xbst",0,"Three or more little tubes for a handbag, desk and bedside."],
+["Satin pillowcase and eye mask set",[10,25],"satin pillowcase and eye mask set",[16,99],["home"],"xbt",0,"A small treat for anyone who loves an early night."],
+["Initial necklace",[15,35],"initial necklace women gift box",[14,99],[],"xbt",0,"A simple necklace with their letter on it. Check the metal if they have sensitive skin."],
 ["Cheese board and knife set",[15,35],"cheese board and knife set gift",[18,99],["home"],"xbwt",0,"For the couple who like having people round."],
 ["Picnic basket for two",[30,50],"picnic basket for two",[18,99],["home","experience"],"bw",0,"A basket with plates and glasses for days out together."],
 ["Personalised chopping board",[15,30],"personalised wooden chopping board",[18,99],["home"],"wtx",0,"A keepsake for a couple's new kitchen."],
@@ -411,8 +429,16 @@ const IDEAS = [
 ];
 // Real product photos, by gift name. Only add photos you have the right to use: your own, a retailer's affiliate feed, or Amazon's Creators API.
 const PHOTOS = {};
-const WHO = {any:[0,99],baby:[0,2],little:[3,5],kid:[6,9],tween:[10,12],teen:[13,17],adult:[18,99],family:[8,99]};
+const WHO = {any:[0,99],baby:[0,2],little:[3,5],kid:[6,9],tween:[10,12],teen:[13,17],adult:[18,99],man:[18,99],woman:[18,99],family:[8,99]};
 const OCC = {christmas:"x",birthday:"b",secret:"s",wedding:"w",newbaby:"n",thanks:"t"};
+// Picking Man or Woman puts these gifts first. Everything else that suits an adult still shows below them.
+const FOR = {"man":["Carhartt knit cuffed beanie","LEGO Speed Champions '65 Ford Mustang (77262)","BBQ tool set","Fun socks gift box","Personalised whisky glass","Casio F-91W digital watch","Lodge cast iron skillet (26cm)","soundcore P20i wireless earbuds"],"woman":["LEGO Botanicals Mini Orchid (10343)","Yankee Candle Clean Cotton (large jar)","Stanley Quencher tumbler (1.18L)","Hand cream gift set","Satin pillowcase and eye mask set","LEGO Botanicals Rocking Plants","Jellycat Bashful Beige Bunny (small)","Moleskine classic notebook (large)"]};
+// These show only for that choice, or when no choice is made (Any adult, Anyone).
+const ONLY = {"man":["Philips OneBlade 360 trimmer","Men's skincare gift set","Leather wallet"],"woman":["Sanctuary Spa Pamper Hamper","Revlon One-Step hair dryer and volumiser","Initial necklace"]};
+const suits = (name,who) => !Object.keys(ONLY).some(k => ONLY[k].includes(name) && k !== who && !["any","adult"].includes(who));
+const madeFor = (name,who) => Number(!!(FOR[who]?.includes(name) || ONLY[who]?.includes(name)));
+// For a man or woman, gifts made with small children in mind come last.
+const grownUp = (r,who) => Number(!FOR[who] || r.ages[0] >= 8 || r.tags.includes("games"));
 const TIERS = [10,20,30,40,50,999];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -425,6 +451,22 @@ try { const s = JSON.parse(localStorage.getItem("pf") || "{}"); if (TIERS.includ
 $("tiers").innerHTML = TIERS.map(v => `<button type="button" data-v="${v}">${v > 100 ? "£50+" : "£" + v}</button>`).join("");
 $("chips").innerHTML = INTS.map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${picked.has(k)}"><img src="img/cat/${k}.jpg" alt="" width="480" height="360" loading="lazy"><span>${l}</span></button>`).join("");
 const illustrations={
+  "Carhartt knit cuffed beanie": "art/carhartt-knit-cuffed-beanie.svg",
+  "LEGO Speed Champions '65 Ford Mustang (77262)": "art/lego-speed-champions-65-ford-mustang-77262.svg",
+  "Philips OneBlade 360 trimmer": "art/philips-oneblade-360-trimmer.svg",
+  "LEGO Botanicals Mini Orchid (10343)": "art/lego-botanicals-mini-orchid-10343.svg",
+  "Yankee Candle Clean Cotton (large jar)": "art/yankee-candle-clean-cotton-large-jar.svg",
+  "Sanctuary Spa Pamper Hamper": "art/sanctuary-spa-pamper-hamper.svg",
+  "Stanley Quencher tumbler (1.18L)": "art/stanley-quencher-tumbler-1-18l.svg",
+  "Revlon One-Step hair dryer and volumiser": "art/revlon-one-step-hair-dryer-and-volumiser.svg",
+  "Men's skincare gift set": "art/men-s-skincare-gift-set.svg",
+  "Leather wallet": "art/leather-wallet.svg",
+  "BBQ tool set": "art/bbq-tool-set.svg",
+  "Personalised whisky glass": "art/personalised-whisky-glass.svg",
+  "Fun socks gift box": "art/fun-socks-gift-box.svg",
+  "Initial necklace": "art/initial-necklace.svg",
+  "Satin pillowcase and eye mask set": "art/satin-pillowcase-and-eye-mask-set.svg",
+  "Hand cream gift set": "art/hand-cream-gift-set.svg",
   "Fisher-Price Rock-a-Stack rings": "art/fisher-price-rock-a-stack-rings.svg",
   "Sophie la girafe teether": "art/sophie-la-girafe-teether.svg",
   "That's Not My Bunny touchy-feely book": "art/that-s-not-my-bunny-touchy-feely-book.svg",
@@ -684,6 +726,14 @@ const shops = {
   "Hamleys":"hamleys.com", "Early Learning Centre":"elc.co.uk", "John Lewis":"johnlewis.com", "The Range":"therange.co.uk", "Very":"very.co.uk", "eBay UK":"ebay.co.uk"
 };
 const listings = {
+  "Carhartt knit cuffed beanie":{"Carhartt":"https://www.carhartt.com/en-gb/p/knit-cuffed-beanie/A18"},
+  "LEGO Speed Champions '65 Ford Mustang (77262)":{"Argos":"https://www.argos.co.uk/product/8564081"},
+  "Philips OneBlade 360 trimmer":{"Argos":"https://www.argos.co.uk/product/4190088","Superdrug":"https://www.superdrug.com/p/848637"},
+  "LEGO Botanicals Mini Orchid (10343)":{"LEGO":"https://www.lego.com/en-gb/product/mini-orchid-10343","Argos":"https://www.argos.co.uk/product/4465452","John Lewis":"https://www.johnlewis.com/lego-botanicals-mini-orchid-faux-plant-set-for-adults-10343/p112772626"},
+  "Yankee Candle Clean Cotton (large jar)":{"Argos":"https://www.argos.co.uk/product/1235403","Tesco":"https://www.tesco.com/shop/en-GB/products/317189216"},
+  "Sanctuary Spa Pamper Hamper":{"Boots":"https://www.boots.com/sanctuary-spa-pamper-hamper-gift-set-10330382"},
+  "Stanley Quencher tumbler (1.18L)":{"John Lewis":"https://www.johnlewis.com/stanley-1913-quencher-2-0-stainless-steel-flowstate-tumbler-1-18l/p112931804","GO Outdoors":"https://www.gooutdoors.co.uk/products/stanley-quencher-h2-0-flowstate-tumbler-1-18l-sky-blue-803841"},
+  "Revlon One-Step hair dryer and volumiser":{"Argos":"https://www.argos.co.uk/product/2072751","John Lewis":"https://www.johnlewis.com/revlon-one-step-volumiser-hair-styler-black/p113925268"},
   "Fisher-Price Rock-a-Stack rings":{"Argos":"https://www.argos.co.uk/product/5495751"},
   "Sophie la girafe teether":{"John Lewis":"https://www.johnlewis.com/sophie-la-girafe-teether-in-gift-box/p231050761","Hamleys":"https://www.hamleys.com/sophie-la-girafe-original-teether"},
   "That's Not My Bunny touchy-feely book":{"Waterstones":"https://www.waterstones.com/book/9780746066928"},
@@ -881,14 +931,16 @@ function render(presetKey){
   const score = tags => picked.size ? tags.filter(t => picked.has(t)).length : 0;
   const likes = tags => !picked.size || score(tags) > 0;
   const gift = g => ({k:"p", ages:g[4], tags:g[5], name:g[0], price:currentPrices(g[0])[0]?.pence/100 || g[1], shop:g[2], url:g[3], pop:g[7], why:g[8], img:PHOTOS[g[0]] || "", tag:(g[5].find(t => picked.has(t)) || g[5][0]), speed:(SHOP[g[2]] || [0, SLOW])[1], s:score(g[5]) * 100 + g[1] / Math.min(budget, 150) * 50 + g[7] * 20});
-  const idea = i => ({k:"i", tags:i[4], name:i[0], price:i[1][0], range:i[1], q:i[2], day:i[6], why:i[7], pop:0, tag:i[4][0], s:score(i[4]) * 100 + 10});
+  const idea = i => ({k:"i", ages:i[3], tags:i[4], name:i[0], price:i[1][0], range:i[1], q:i[2], day:i[6], why:i[7], pop:0, tag:i[4][0], s:score(i[4]) * 100 + 10});
   rows = [];
   if (when !== "day") rows = G.filter(g => (currentPrices(g[0])[0]?.pence/100 || g[1]) <= budget && overlap(g[4], w) && g[6].includes(o) && likes(g[5]) && (when !== "fast" || (SHOP[g[2]] || [0])[0]))
     .map(gift);
   rows = rows.concat(IDEAS.filter(i => i[1][0] <= budget && overlap(i[3], w) && i[5].includes(o) && likes(i[4]) && (when !== "day" || i[6]) && (when !== "fast" || i[6]))
     .map(idea));
+  const who = $("who").value;
+  rows = rows.filter(r => suits(r.name, who));
   for (const r of rows) r.coverage=Math.min(2,currentPrices(r.name).length);
-  const f = {fit:(a,c) => score(c.tags)-score(a.tags) || c.coverage-a.coverage || direct(c)-direct(a) || c.s - a.s, low:(a,c) => a.price - c.price, high:(a,c) => c.price - a.price, viral:(a,c) => c.pop - a.pop || c.s - a.s}[sort];
+  const f = {fit:(a,c) => score(c.tags)-score(a.tags) || madeFor(c.name,who)-madeFor(a.name,who) || grownUp(c,who)-grownUp(a,who) || c.coverage-a.coverage || direct(c)-direct(a) || c.s - a.s, low:(a,c) => a.price - c.price, high:(a,c) => c.price - a.price, viral:(a,c) => c.pop - a.pop || c.s - a.s}[sort];
   rows.sort(f);
   if(inVideos){
     const selected=currentList==="five"?tiktokPicks:currentList==="creative"?creativePicks:[...new Set([...creativePicks,...tiktokPicks])];
@@ -925,8 +977,8 @@ function ship(){
 }
 function shortcut(key){
   const games = key === "games", email = key === "email";
-  budget = games ? 20 : email ? 50 : 10;
-  $("who").value = games ? "family" : "any";
+  budget = games ? 20 : email ? 50 : key === "him" || key === "her" ? 30 : 10;
+  $("who").value = games ? "family" : key === "him" ? "man" : key === "her" ? "woman" : "any";
   $("occ").value = "birthday";
   $("when").value = email ? "day" : "any";
   $("sort").value = "fit";
@@ -1020,7 +1072,7 @@ const q = new URLSearchParams(location.search);
 if (Object.hasOwn(WHO, q.get("age"))) { $("who").value = q.get("age"); picked.clear(); for (const x of $("chips").querySelectorAll("[data-k]")) x.setAttribute("aria-pressed", "false"); $("occ").value = "birthday"; $("when").value = "any"; }
 if (TIERS.includes(+q.get("budget"))) budget = +q.get("budget");
 const preset = q.get("list");
-if (["ten","games","email","five","videos","creative"].includes(preset)) shortcut(preset);
+if (["ten","games","email","him","her","five","videos","creative"].includes(preset)) shortcut(preset);
 else render(sharedIds.length ? "shared" : undefined);
 cookies(false);
 }

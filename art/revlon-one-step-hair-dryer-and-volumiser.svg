@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 152" width="600" height="456">
+<defs>
+<radialGradient id="bg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#f4f8ff"/><stop offset="1" stop-color="#c3d2f8"/></radialGradient>
+<radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#16294a" stop-opacity=".28"/><stop offset="1" stop-color="#16294a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="200" height="152" fill="url(#bg)"/>
+<g fill="#fff" opacity=".9"><circle cx="22" cy="24" r="2"/><circle cx="178" cy="30" r="1.6"/><circle cx="170" cy="122" r="2.2"/><circle cx="30" cy="118" r="1.4"/></g>
+<path d="M24 104l1.2 2.600 2.600 1.200-2.600 1.200-1.200 2.600-1.200-2.600-2.600-1.200 2.600-1.200z" fill="#8ec2ef"/>
+<g stroke="#16294a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="100" cy="136" rx="66" ry="6" fill="url(#sh)" stroke="none"/>
+<g transform="translate(100 74) rotate(-38)"><rect x="6" y="-11" width="70" height="22" rx="9" fill="#2b3b5c"/><circle cx="28" cy="0" r="5" fill="#d9455f"/><path d="M42-4h20M42 4h20" stroke="#8ec2ef" stroke-width="2"/><rect x="-66" y="-22" width="74" height="44" rx="20" fill="#f7a8bd"/><path d="M-48 -22v-9M-48 22v9"/><circle cx="-48" cy="-9" r="2.500" fill="#2b3b5c" stroke="none"/><circle cx="-48" cy="0" r="2.500" fill="#2b3b5c" stroke="none"/><circle cx="-48" cy="9" r="2.500" fill="#2b3b5c" stroke="none"/><path d="M-36 -22v-9M-36 22v9"/><circle cx="-36" cy="-9" r="2.500" fill="#2b3b5c" stroke="none"/><circle cx="-36" cy="0" r="2.500" fill="#2b3b5c" stroke="none"/><circle cx="-36" cy="9" r="2.500" fill="#2b3b5c" stroke="none"/><path d="M-24 -22v-9M-24 22v9"/><circle cx="-24" cy="-9" r="2.500" fill="#2b3b5c" stroke="none"/><circle cx="-24" cy="0" r="2.500" fill="#2b3b5c" stroke="none"/><circle cx="-24" cy="9" r="2.500" fill="#2b3b5c" stroke="none"/><path d="M-12 -22v-9M-12 22v9"/><circle cx="-12" cy="-9" r="2.500" fill="#2b3b5c" stroke="none"/><circle cx="-12" cy="0" r="2.500" fill="#2b3b5c" stroke="none"/><circle cx="-12" cy="9" r="2.500" fill="#2b3b5c" stroke="none"/></g><path d="M36 58q-8-10 2-18t2-18M52 48q-8-10 2-18t2-16" fill="none" stroke="#d9455f"/>
+</g></svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 152" width="600" height="456">
+<defs>
+<radialGradient id="bg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#f4f8ff"/><stop offset="1" stop-color="#c3d2f8"/></radialGradient>
+<radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#16294a" stop-opacity=".28"/><stop offset="1" stop-color="#16294a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="200" height="152" fill="url(#bg)"/>
+<g fill="#fff" opacity=".9"><circle cx="22" cy="24" r="2"/><circle cx="178" cy="30" r="1.6"/><circle cx="170" cy="122" r="2.2"/><circle cx="30" cy="118" r="1.4"/></g>
+<path d="M24 104l1.2 2.600 2.600 1.200-2.600 1.200-1.200 2.600-1.200-2.600-2.600-1.200 2.600-1.200z" fill="#8ec2ef"/>
+<g stroke="#16294a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="100" cy="136" rx="66" ry="6" fill="url(#sh)" stroke="none"/>
+<path d="M98 100q-8-40 14-66 14-14 34-8" fill="none" stroke-width="7"/><path d="M98 100q-8-40 14-66 14-14 34-8" fill="none" stroke="#36c48a" stroke-width="3"/><path d="M98 100q-34 2-44-20 30-4 44 20zM100 100q30 4 42-16-30-6-42 16z" fill="#36c48a"/><g transform="translate(100 62) scale(0.85)"><g fill="#ffb59b"><ellipse cy="-13" rx="8" ry="10"/><ellipse cx="-14" cy="-2" rx="11" ry="9"/><ellipse cx="14" cy="-2" rx="11" ry="9"/><ellipse cx="-8" cy="11" rx="7" ry="9"/><ellipse cx="8" cy="11" rx="7" ry="9"/></g><circle r="5" fill="#d9455f"/></g><g transform="translate(116 36) scale(0.85)"><g fill="#ffb59b"><ellipse cy="-13" rx="8" ry="10"/><ellipse cx="-14" cy="-2" rx="11" ry="9"/><ellipse cx="14" cy="-2" rx="11" ry="9"/><ellipse cx="-8" cy="11" rx="7" ry="9"/><ellipse cx="8" cy="11" rx="7" ry="9"/></g><circle r="5" fill="#d9455f"/></g><g transform="translate(146 30) scale(0.8)"><g fill="#ffb59b"><ellipse cy="-13" rx="8" ry="10"/><ellipse cx="-14" cy="-2" rx="11" ry="9"/><ellipse cx="14" cy="-2" rx="11" ry="9"/><ellipse cx="-8" cy="11" rx="7" ry="9"/><ellipse cx="8" cy="11" rx="7" ry="9"/></g><circle r="5" fill="#d9455f"/></g><path d="M76 98h48l-6 28H82z" fill="#d98a63"/><rect x="72" y="92" width="56" height="12" rx="3" fill="#e59b74"/><rect x="66" y="126" width="68" height="9" rx="2" fill="#a8693f"/>
+</g></svg>

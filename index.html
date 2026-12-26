@@ -213,11 +213,33 @@ footer .logo{color:#fff;margin-bottom:12px}
 #results:has(#video-nav:not([hidden])) .sort{display:none}
 .season{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 14px;margin:14px 0 0}.season b{color:var(--gold)}
 .btns .offer{flex-basis:100%}.btns a.shop-photo{flex-basis:100%;min-height:36px;padding:2px 0;font-weight:600;font-size:14px;text-decoration:underline;color:var(--mute)}
+
+/* saved gifts, sharing and birthday reminder */
+header nav{justify-content:space-between}
+.mylist{font:600 15px Figtree,sans-serif;min-height:44px;padding:6px 16px;border-radius:999px;border:1.5px solid #ffffff4d;background:#ffffff14;color:#fff;cursor:pointer}
+.mylist:hover{background:#ffffff26}
+.save{position:absolute;right:8px;top:8px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:#2f5bd3;cursor:pointer;box-shadow:0 2px 8px rgba(22,41,74,.22)}
+.save svg{width:22px;height:22px;max-height:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.save[aria-pressed=true] svg{fill:currentColor}
+.save:focus-visible{outline:3px solid #2f5bd3;outline-offset:2px}
+#list-nav{margin-bottom:22px}#list-nav[hidden],.sort[hidden],.chips button[hidden]{display:none}
+#list-nav p{margin:.5em 0 14px;color:var(--mute);max-width:60ch}
+#list-nav [role=status]{margin:10px 0 0;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.remind{margin-top:44px;padding:clamp(18px,3vw,30px);border-radius:24px;background:var(--panel);border:1px solid var(--line)}
+.remind h2{font-size:clamp(23px,3.2vw,30px)}
+.remind p{color:var(--mute);margin:.5em 0 18px;max-width:60ch}
+.remind form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:14px;align-items:end}
+.remind input{width:100%;font:inherit;font-weight:600;min-height:50px;padding:8px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
+.remind form button{font:600 17px Fredoka,sans-serif;min-height:50px;padding:8px 22px;border:0;border-radius:14px;background:var(--red);color:#fff;cursor:pointer}
+.remind form button:hover{background:#2449b0}
+.remind [role=status]{margin:12px 0 0;font-weight:600;font-size:14px}
+@media(max-width:700px){.save{width:32px;height:32px;right:4px;top:4px}.save::after{content:"";position:absolute;inset:-6px}.save svg{width:17px;height:17px}}
+@media(max-width:760px){.remind form{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
-<nav><a class="logo" href="#top" id="top">Pressie Finder</a></nav>
+<nav><a class="logo" href="#top" id="top">Pressie Finder</a><button type="button" class="mylist" id="mylist">My list</button></nav>
 <div class="heroin">
 <h1>Quality presents on a budget</h1>
 <p class="season"><b>January sales are on.</b> Got Christmas money or a gift card to spend? Find something good for less.</p>
@@ -260,11 +282,25 @@ footer .logo{color:#fff;margin-bottom:12px}
 </div>
 <a href="#f">Choose your own filters ↑</a>
 </nav>
+<div id="list-nav" hidden>
+<h2 id="list-title">My gift list</h2>
+<p id="list-note"></p>
+<div class="chips"><button type="button" id="list-share">Share this list</button><button type="button" id="list-clear">Clear my list</button><button type="button" id="list-back">Back to all gifts</button></div>
+<p role="status" id="list-status"></p>
+</div>
 <section id="dip" aria-live="polite"></section>
 <div class="bar"><div><h2 id="count">Gift ideas</h2><p class="checked">Guide prices exclude delivery and expire after 24 hours. Check age, stock and total at the shop.</p></div>
 <div class="sort"><label for="sort">Sort</label><select id="sort"><option value="fit">Best fit</option><option value="viral">Most popular first</option><option value="low">Lower budgets first</option><option value="high">Higher budgets first</option></select></div></div>
 <p class="adnote"><b>#ad</b>We may earn commission from Amazon links at no extra cost to you.</p>
 <div class="grid" id="grid"></div>
+<section class="remind" aria-labelledby="remind-title">
+<h2 id="remind-title">Never forget a birthday</h2>
+<p>Add it to your phone's calendar. It repeats every year and reminds you 14 days before, so there's time to find a good price. We never see the name or date.</p>
+<form id="remind"><div><label for="rname">Whose birthday?</label><input id="rname" type="text" maxlength="40" autocomplete="off" required></div>
+<div><label for="rdate">Next birthday</label><input id="rdate" type="date" required></div>
+<button type="submit">Add to calendar</button></form>
+<p role="status" id="rstatus"></p>
+</section>
 </main>
 <button type="button" id="fab">Lucky dip</button>
 <div id="cookie" role="dialog" aria-label="Cookies" hidden><p>Can we use Google Analytics cookies to see which gifts people like? It helps us pick better presents. No ads, and we never sell your data.</p><div><button type="button" class="yes" id="cookieyes">Accept</button><button type="button" id="cookieno">Reject</button></div></div>
@@ -275,6 +311,7 @@ footer .logo{color:#fff;margin-bottom:12px}
 <p><strong>Check prices and stock with each shop.</strong> Prices and stock change fast in the sales, so check at checkout before you buy. Same-day and next-day delivery depend on your postcode and Prime.</p>
 <p><strong>#ad</strong> As an Amazon Associate we earn from qualifying purchases. This costs you nothing extra and never changes which gifts we pick.</p>
 <p><a href="https://commons.wikimedia.org/wiki/File:Dobble_jeu.jpg">Dobble jeu</a> by zizou man, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Playing_Dobble.jpg">Playing Dobble</a> by Dan Hughes, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Game in play, edition may vary.</p>
+<p><a href="/gifts/">Gift guides</a> · <a href="/about/">About us and privacy</a></p>
 <p>We only use analytics cookies if you say yes. <button type="button" class="linkbtn" id="cookieset">Cookie settings</button></p>
 </div></footer>
 <script>
@@ -429,10 +466,20 @@ const illustrations={
   "Big cuddly soft toy": "art/big-cuddly-soft-toy.svg",
   "Kids' digital camera": "art/kids-digital-camera.svg"
 };
+// Saved gifts live in this browser only. A shared link carries gift ids, nothing about the person.
+const giftId = name => name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+let saved = [];
+try { const v = JSON.parse(localStorage.getItem("pf-list") || "[]"); if (Array.isArray(v)) saved = v.filter(x => typeof x === "string"); } catch (e) {}
+let sharedIds = [];
+const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6C20.5 15.4 12 20.5 12 20.5z"/></svg>';
+function saveBtn(name){
+ const on = saved.includes(giftId(name));
+ return `<button type="button" class="save" data-save="${esc(giftId(name))}" aria-pressed="${on}" aria-label="Save ${esc(name)} to my list">${heart}</button>`;
+}
 function pic(tag,img,name){
  const palette=["#e4f5ff","#ffefca","#ffe2ea","#e2f9ef","#f0e7ff"];
  const tint=palette[name.length%palette.length];
- return `<div class="pic" style="background:radial-gradient(ellipse at 48% 42%,#fff9,${tint} 75%),${tint}"><img src="${esc(illustrations[name])}" alt="${esc(name)} illustration" loading="lazy"><span class="ill">Illustration</span></div>`;
+ return `<div class="pic" style="background:radial-gradient(ellipse at 48% 42%,#fff9,${tint} 75%),${tint}"><img src="${esc(illustrations[name])}" alt="${esc(name)} illustration" loading="lazy"><span class="ill">Illustration</span>${saveBtn(name)}</div>`;
 }
 // Links to external product pages, not images for redistribution.
 const photoPages={
@@ -787,11 +834,13 @@ function render(presetKey){
   for (const x of $("tiers").querySelectorAll("[data-v]")) x.setAttribute("aria-pressed", x.classList.toggle("on", +x.dataset.v === budget));
   const score = tags => picked.size ? tags.filter(t => picked.has(t)).length : 0;
   const likes = tags => !picked.size || score(tags) > 0;
+  const gift = g => ({k:"p", ages:g[4], tags:g[5], name:g[0], price:currentPrices(g[0])[0]?.pence/100 || g[1], shop:g[2], url:g[3], pop:g[7], why:g[8], img:PHOTOS[g[0]] || "", tag:(g[5].find(t => picked.has(t)) || g[5][0]), speed:(SHOP[g[2]] || [0, SLOW])[1], s:score(g[5]) * 100 + g[1] / Math.min(budget, 150) * 50 + g[7] * 20});
+  const idea = i => ({k:"i", tags:i[4], name:i[0], price:i[1][0], range:i[1], q:i[2], day:i[6], why:i[7], pop:0, tag:i[4][0], s:score(i[4]) * 100 + 10});
   rows = [];
   if (when !== "day") rows = G.filter(g => (currentPrices(g[0])[0]?.pence/100 || g[1]) <= budget && overlap(g[4], w) && g[6].includes(o) && likes(g[5]) && (when !== "fast" || (SHOP[g[2]] || [0])[0]))
-    .map(g => ({k:"p", ages:g[4], tags:g[5], name:g[0], price:currentPrices(g[0])[0]?.pence/100 || g[1], shop:g[2], url:g[3], pop:g[7], why:g[8], img:PHOTOS[g[0]] || "", tag:(g[5].find(t => picked.has(t)) || g[5][0]), speed:(SHOP[g[2]] || [0, SLOW])[1], s:score(g[5]) * 100 + g[1] / Math.min(budget, 150) * 50 + g[7] * 20}));
+    .map(gift);
   rows = rows.concat(IDEAS.filter(i => i[1][0] <= budget && overlap(i[3], w) && i[5].includes(o) && likes(i[4]) && (when !== "day" || i[6]) && (when !== "fast" || i[6]))
-    .map(i => ({k:"i", tags:i[4], name:i[0], price:i[1][0], range:i[1], q:i[2], day:i[6], why:i[7], pop:0, tag:i[4][0], s:score(i[4]) * 100 + 10})));
+    .map(idea));
   for (const r of rows) r.coverage=Math.min(2,currentPrices(r.name).length);
   const f = {fit:(a,c) => score(c.tags)-score(a.tags) || c.coverage-a.coverage || direct(c)-direct(a) || c.s - a.s, low:(a,c) => a.price - c.price, high:(a,c) => c.price - a.price, viral:(a,c) => c.pop - a.pop || c.s - a.s}[sort];
   rows.sort(f);
@@ -799,9 +848,21 @@ function render(presetKey){
     const selected=currentList==="five"?tiktokPicks:currentList==="creative"?creativePicks:[...new Set([...creativePicks,...tiktokPicks])];
     rows=rows.filter(r=>selected.includes(r.name)).sort((a,b)=>selected.indexOf(a.name)-selected.indexOf(b.name));
   }
+  const ids = currentList==="saved" ? saved : currentList==="shared" ? sharedIds : null;
+  $("list-nav").hidden = !ids;
+  document.querySelector(".sort").hidden = !!ids;
+  if(ids){
+    const all = [...G.map(gift), ...IDEAS.map(idea)];
+    rows = ids.map(id => all.find(r => giftId(r.name)===id)).filter(Boolean);
+    $("list-title").textContent = currentList==="saved" ? "My gift list" : "A gift list for you";
+    $("list-note").textContent = currentList==="saved" ? "Saved on this device only. Share it so family can see what to buy." : "Someone shared these gift ideas with you. Tap a heart to keep one on your own list.";
+    $("list-status").textContent = "";
+    $("list-share").hidden = !rows.length;
+    $("list-clear").hidden = currentList!=="saved" || !rows.length;
+  }
   const lim = budget > 100 ? "any budget" : gbp(budget) + " budget";
-  $("count").textContent = rows.length ? `${rows.length} gift idea${rows.length > 1 ? "s" : ""}, ${lim}` : "No matches yet";
-  $("grid").innerHTML = rows.length ? rows.map(card).join("") : `<div class="empty">Nothing fits yet. Try fewer interests or choose "Anyone".</div>`;
+  $("count").textContent = ids ? `${rows.length} gift${rows.length===1 ? "" : "s"}` : rows.length ? `${rows.length} gift idea${rows.length > 1 ? "s" : ""}, ${lim}` : "No matches yet";
+  $("grid").innerHTML = rows.length ? rows.map(card).join("") : ids ? `<div class="empty">${currentList==="saved" ? "Nothing saved yet. Tap the heart on any gift to add it here." : "These gifts aren't on the site any more. Try the finder above."}</div>` : `<div class="empty">Nothing fits yet. Try fewer interests or choose "Anyone".</div>`;
 }
 function dip(){
   const box = $("dip");
@@ -866,10 +927,55 @@ const setCookies = v => { try { localStorage.setItem("pf-cookies", v); } catch (
 $("cookieyes").addEventListener("click", () => setCookies("yes"));
 $("cookieno").addEventListener("click", () => setCookies("no"));
 $("cookieset").addEventListener("click", () => cookies(true));
+function countList(){ $("mylist").textContent = saved.length ? `My list (${saved.length})` : "My list"; }
+function keep(){ try { localStorage.setItem("pf-list", JSON.stringify(saved)); } catch (e) {} countList(); }
+document.addEventListener("click", e => {
+  const b = e.target.closest(".save"); if (!b) return;
+  const id = b.dataset.save;
+  saved = saved.includes(id) ? saved.filter(x => x!==id) : [...saved, id];
+  keep();
+  for (const x of document.querySelectorAll(".save")) x.setAttribute("aria-pressed", saved.includes(x.dataset.save));
+});
+$("mylist").addEventListener("click", () => { render("saved"); $("results").scrollIntoView(); });
+$("list-back").addEventListener("click", () => { render(); $("results").scrollIntoView(); });
+$("list-clear").addEventListener("click", () => { saved = []; keep(); render("saved"); });
+$("list-share").addEventListener("click", async () => {
+  const url = "https://pressiefinder.co.uk/?gifts=" + rows.map(r => giftId(r.name)).join(",");
+  try {
+    if (navigator.share) { await navigator.share({title:"Gift list from Pressie Finder", text:"Some gift ideas:", url}); return; }
+    await navigator.clipboard.writeText(url);
+    $("list-status").textContent = "Link copied. Paste it into a message.";
+  } catch (e) { if (e.name !== "AbortError") $("list-status").textContent = "Copy this link: " + url; }
+});
+// Birthday reminder: a calendar file made on the visitor's device. Nothing is sent anywhere.
+$("remind").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("rname").value.trim(), date = $("rdate").value;
+  if (!name || !/^\d{4}-\d{2}-\d{2}$/.test(date)) { $("rstatus").textContent = "Add a name and a date first."; return; }
+  const day = date.replace(/-/g,"").replace(/0229$/,"0228"); // 29 Feb would only repeat in leap years
+  const next = new Date(Date.UTC(+day.slice(0,4), +day.slice(4,6)-1, +day.slice(6)+1)).toISOString().slice(0,10).replace(/-/g,"");
+  const text = name.replace(/[\\;,]/g, "\\$&");
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Pressie Finder//Birthday reminder//EN","BEGIN:VEVENT",
+    "UID:" + Date.now() + "-" + Math.random().toString(36).slice(2) + "@pressiefinder.co.uk",
+    "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d+/g,""),
+    "DTSTART;VALUE=DATE:" + day, "DTEND;VALUE=DATE:" + next, "RRULE:FREQ=YEARLY", "TRANSP:TRANSPARENT",
+    "SUMMARY:" + text + "'s birthday", "DESCRIPTION:Find a present: https://pressiefinder.co.uk/",
+    "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:" + text + "'s birthday is in 14 days","TRIGGER:-P14D","END:VALARM","END:VEVENT","END:VCALENDAR",""].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar"})); a.download = "birthday-reminder.ics";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  $("rstatus").textContent = "Calendar file ready. Open it to add the reminder.";
+});
+countList();
 ship();
-const preset = new URLSearchParams(location.search).get("list");
+sharedIds = (new URLSearchParams(location.search).get("gifts") || "").split(",").filter(Boolean).slice(0,60);
+// Gift guides link here with ?age=tween&budget=20
+const q = new URLSearchParams(location.search);
+if (Object.hasOwn(WHO, q.get("age"))) { $("who").value = q.get("age"); picked.clear(); for (const x of $("chips").querySelectorAll("[data-k]")) x.setAttribute("aria-pressed", "false"); $("occ").value = "birthday"; $("when").value = "any"; }
+if (TIERS.includes(+q.get("budget"))) budget = +q.get("budget");
+const preset = q.get("list");
 if (["ten","games","email","five","videos","creative"].includes(preset)) shortcut(preset);
-else render();
+else render(sharedIds.length ? "shared" : undefined);
 cookies(false);
 }
 </script>

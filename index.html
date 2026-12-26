@@ -203,6 +203,7 @@ footer .logo{color:#fff;margin-bottom:12px}
 #results:has(#video-nav:not([hidden])) .checked{max-width:52ch}
 #results:has(#video-nav:not([hidden])) .sort{display:none}
 .season{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 14px;margin:14px 0 0}.season b{color:var(--gold)}
+.btns .offer{flex-basis:100%}.btns a.shop-photo{flex-basis:100%;min-height:36px;padding:2px 0;font-weight:600;font-size:14px;text-decoration:underline;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -753,12 +754,12 @@ function photos(r){
 function card(r){
   if (r.k === "p") return `<article class="card">${pic(r.tag, r.img, r.name)}<div class="body"><h3>${esc(r.name)}</h3>
 <div class="line">${r.ages ? `<span>Age guide: ${r.ages[1]===99 ? r.ages[0]+"+" : r.ages.join("–")}</span>` : ""}${r.pop ? '<span class="pop">Popular pick</span>' : ''}</div><div class="fast">${esc(r.speed)}</div>
-<p class="why">${esc(r.why)}</p>${shopPhoto(r)}${demo(r.name)}</div>
-${photos(r)}<div class="btns">${priceBox(r)}<a class="buy" href="${esc(tagged(r.url))}" target="_blank" rel="noopener sponsored">${r.url.includes("/dp/") ? "See photos &amp; price" : "Search"} on ${esc(r.shop)}</a>${r.shop !== "Amazon" ? `<a class="alt" href="${esc(amz(r.name))}" target="_blank" rel="noopener sponsored">Compare on Amazon</a>` : ""}</div>${compare(r)}</article>`;
+<p class="why">${esc(r.why)}</p>${demo(r.name)}</div>
+${photos(r)}<div class="btns"><a class="buy" href="${esc(tagged(r.url))}" target="_blank" rel="noopener sponsored">${r.url.includes("/dp/") ? "See photos &amp; price" : "Search"} on ${esc(r.shop)}</a>${r.shop !== "Amazon" ? `<a class="alt" href="${esc(amz(r.name))}" target="_blank" rel="noopener sponsored">Compare on Amazon</a>` : ""}${priceBox(r)}${shopPhoto(r)}</div>${compare(r)}</article>`;
   const link = r.q.startsWith("http") ? r.q : amz(r.q), where = r.q.startsWith("http") ? new URL(r.q).hostname.replace("www.","") : "Amazon";
   return `<article class="card">${pic(r.tag,null,r.name)}<div class="body"><h3>${esc(r.name)}</h3>
-<div class="line"><span>Gift idea</span></div>${r.day ? '<div class="fast">Email delivery • check the arrival time</div>' : ''}<p class="why">${esc(r.why)}</p>${shopPhoto(r)}${demo(r.name)}</div>
-<div class="btns">${priceBox(r)}<a class="buy" href="${esc(link)}" target="_blank" rel="noopener sponsored">Search on ${esc(where)}</a></div>${compare(r)}</article>`;
+<div class="line"><span>Gift idea</span></div>${r.day ? '<div class="fast">Email delivery • check the arrival time</div>' : ''}<p class="why">${esc(r.why)}</p>${demo(r.name)}</div>
+<div class="btns"><a class="buy" href="${esc(link)}" target="_blank" rel="noopener sponsored">Search on ${esc(where)}</a>${priceBox(r)}${shopPhoto(r)}</div>${compare(r)}</article>`;
 }
 const direct = r => Number(!!r.url?.includes("/dp/"));
 const creativePicks=["LEGO Creator 3-in-1 Magical Unicorn (31140)","Play-Doh Rainbow Animal Storage Set","Crayola Super Tips washable felt tips (24)"];

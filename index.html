@@ -216,6 +216,28 @@ footer .logo{color:#fff;margin-bottom:12px}
 #results:has(#video-nav:not([hidden])) .sort{display:none}
 .season{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 14px;margin:14px 0 0}.season b{color:var(--gold)}
 .btns .offer{flex-basis:100%}.btns a.shop-photo{flex-basis:100%;min-height:36px;padding:2px 0;font-weight:600;font-size:14px;text-decoration:underline;color:var(--mute)}
+
+/* saved gifts, sharing and birthday reminder */
+header nav{justify-content:space-between}
+.mylist{font:600 15px Figtree,sans-serif;min-height:44px;padding:6px 16px;border-radius:999px;border:1.5px solid #ffffff4d;background:#ffffff14;color:#fff;cursor:pointer}
+.mylist:hover{background:#ffffff26}
+.save{position:absolute;right:8px;top:8px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:#2f5bd3;cursor:pointer;box-shadow:0 2px 8px rgba(22,41,74,.22)}
+.save svg{width:22px;height:22px;max-height:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.save[aria-pressed=true] svg{fill:currentColor}
+.save:focus-visible{outline:3px solid #2f5bd3;outline-offset:2px}
+#list-nav{margin-bottom:22px}#list-nav[hidden],.sort[hidden],.chips button[hidden]{display:none}
+#list-nav p{margin:.5em 0 14px;color:var(--mute);max-width:60ch}
+#list-nav [role=status]{margin:10px 0 0;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.remind{margin-top:44px;padding:clamp(18px,3vw,30px);border-radius:24px;background:var(--panel);border:1px solid var(--line)}
+.remind h2{font-size:clamp(23px,3.2vw,30px)}
+.remind p{color:var(--mute);margin:.5em 0 18px;max-width:60ch}
+.remind form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:14px;align-items:end}
+.remind input{width:100%;font:inherit;font-weight:600;min-height:50px;padding:8px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
+.remind form button{font:600 17px Fredoka,sans-serif;min-height:50px;padding:8px 22px;border:0;border-radius:14px;background:var(--red);color:#fff;cursor:pointer}
+.remind form button:hover{background:#2449b0}
+.remind [role=status]{margin:12px 0 0;font-weight:600;font-size:14px}
+@media(max-width:700px){.save{width:32px;height:32px;right:4px;top:4px}.save::after{content:"";position:absolute;inset:-6px}.save svg{width:17px;height:17px}}
+@media(max-width:760px){.remind form{grid-template-columns:minmax(0,1fr)}}
 #browse ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 #browse li a{display:inline-block;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;text-decoration:none;font-weight:600}
 #all-gifts,#browse{margin-block:28px}
@@ -225,7 +247,7 @@ footer .logo{color:#fff;margin-bottom:12px}
 </head>
 <body>
 <header class="hero"><div class="wrap">
-<nav><a class="logo" href="#top" id="top">Pressie Finder</a></nav>
+<nav><a class="logo" href="#top" id="top">Pressie Finder</a><button type="button" class="mylist" id="mylist">My list</button></nav>
 <div class="heroin">
 <h1>Birthday presents for kids, on a budget</h1>
 <p>Pick a budget, say how old they are, and get birthday gift ideas from UK shops. Looking for something bigger? Try the £50+ tier for presents to club together for.</p>
@@ -234,6 +256,8 @@ footer .logo{color:#fff;margin-bottom:12px}
 <div class="wrap">
 <form class="panel" id="f">
 <div class="chips" aria-label="Quick picks" role="group" style="margin-bottom:20px">
+<button type="button" data-preset="him">Gifts for him</button>
+<button type="button" data-preset="her">Gifts for her</button>
 <button type="button" data-preset="five">Five TikTok picks</button>
 <button type="button" data-preset="ten">£10 gift ideas</button>
 <button type="button" data-preset="games">£20 family games</button>
@@ -243,8 +267,8 @@ footer .logo{color:#fff;margin-bottom:12px}
 <div class="tiers" id="tiers" role="group" aria-label="Budget"></div>
 <p class="step"><b>2</b>Who's it for?</p>
 <div class="row">
-<div><label for="who">Age</label><select id="who">
-<option value="any">Anyone</option><option value="baby">Baby (0-2)</option><option value="little">Little one (3-5)</option><option value="kid" selected>Kid (6-9)</option><option value="tween">Tween (10-12)</option><option value="teen">Teen (13-17)</option><option value="adult">Adult</option><option value="family">The whole family</option></select></div>
+<div><label for="who">Who</label><select id="who">
+<option value="any">Anyone</option><option value="baby">Baby (0-2)</option><option value="little">Little one (3-5)</option><option value="kid" selected>Kid (6-9)</option><option value="tween">Tween (10-12)</option><option value="teen">Teen (13-17)</option><option value="man">Man</option><option value="woman">Woman</option><option value="adult">Any adult</option><option value="family">The whole family</option></select></div>
 <div><label for="occ">Occasion</label><select id="occ">
 <option value="birthday">Birthday</option><option value="secret">Secret Santa</option><option value="wedding">Wedding</option><option value="newbaby">New baby</option><option value="thanks">Thank you</option><option value="christmas">Christmas</option></select></div>
 <div><label for="when">How fast do you need it?</label><select id="when">
@@ -267,11 +291,25 @@ footer .logo{color:#fff;margin-bottom:12px}
 </div>
 <a href="#f">Choose your own filters ↑</a>
 </nav>
+<div id="list-nav" hidden>
+<h2 id="list-title">My gift list</h2>
+<p id="list-note"></p>
+<div class="chips"><button type="button" id="list-share">Share this list</button><button type="button" id="list-clear">Clear my list</button><button type="button" id="list-back">Back to all gifts</button></div>
+<p role="status" id="list-status"></p>
+</div>
 <section id="dip" aria-live="polite"></section>
 <div class="bar"><div><h2 id="count">Gift ideas</h2><p class="checked">Guide prices exclude delivery and expire after 24 hours. Check age, stock and total at the shop.</p></div>
 <div class="sort"><label for="sort">Sort</label><select id="sort"><option value="fit">Best fit</option><option value="viral">Most popular first</option><option value="low">Lower budgets first</option><option value="high">Higher budgets first</option></select></div></div>
 <p class="adnote"><b>#ad</b>We may earn commission from Amazon links at no extra cost to you.</p>
 <div class="grid" id="grid"></div>
+<section class="remind" aria-labelledby="remind-title">
+<h2 id="remind-title">Never forget a birthday</h2>
+<p>Add it to your phone's calendar. It repeats every year and reminds you 14 days before, so there's time to find a good price. We never see the name or date.</p>
+<form id="remind"><div><label for="rname">Whose birthday?</label><input id="rname" type="text" maxlength="40" autocomplete="off" required></div>
+<div><label for="rdate">Next birthday</label><input id="rdate" type="date" required></div>
+<button type="submit">Add to calendar</button></form>
+<p role="status" id="rstatus"></p>
+</section>
 </main>
 <nav class="wrap" id="browse" aria-label="Browse gift guides">
   <h2>Browse birthday gift guides</h2>
@@ -372,6 +410,7 @@ footer .logo{color:#fff;margin-bottom:12px}
 <p><strong>Check prices and stock with each shop.</strong> Prices and stock change often, so check at checkout before you buy. Same-day and next-day delivery depend on your postcode and Prime.</p>
 <p><strong>#ad</strong> As an Amazon Associate we earn from qualifying purchases. This costs you nothing extra and never changes which gifts we pick.</p>
 <p><a href="https://commons.wikimedia.org/wiki/File:Dobble_jeu.jpg">Dobble jeu</a> by zizou man, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Playing_Dobble.jpg">Playing Dobble</a> by Dan Hughes, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Game in play, edition may vary.</p>
+<p><a href="/gifts/">Gift guides</a> · <a href="/about/">About us and privacy</a></p>
 <p>We only use analytics cookies if you say yes. <button type="button" class="linkbtn" id="cookieset">Cookie settings</button></p>
 </div></footer>
 <script>
@@ -393,6 +432,28 @@ const SLOW = "Delivery only, so order early";
 // [name, price, shop, url, [minAge,maxAge], interests, occasions, popular, why]
 // occasions: x christmas, b birthday, s secret santa, w wedding, n new baby, t thanks
 const G = [
+["Carhartt knit cuffed beanie",17.99,"Amazon","https://www.amazon.co.uk/s?k=carhartt+a18+knit+cuffed+beanie",[16,99],["sport"],"xbst",0,"The classic ribbed workwear hat. Warm, one size, and it comes in lots of colours."],
+["LEGO Speed Champions '65 Ford Mustang (77262)",23,"Amazon","https://www.amazon.co.uk/s?k=lego+speed+champions+77262",[9,99],["build"],"xb",0,"Ken Block's Hoonicorn in 345 pieces. A good build for car fans of any age, from 9 up."],
+["Philips OneBlade 360 trimmer",44.99,"Amazon","https://www.amazon.co.uk/s?k=philips+oneblade+360+face",[18,99],["tech"],"xb",0,"Trims, edges and shaves stubble or a beard. Replacement blades are sold separately."],
+["LEGO Botanicals Mini Orchid (10343)",24.99,"Amazon","https://www.amazon.co.uk/s?k=lego+10343+mini+orchid",[18,99],["build","home"],"xbt",0,"A 274-piece peach orchid in a pot. It never needs watering."],
+["Yankee Candle Clean Cotton (large jar)",28,"Amazon","https://www.amazon.co.uk/s?k=yankee+candle+clean+cotton+large+jar",[18,99],["home"],"xbt",0,"A big candle that smells of fresh washing. Pick another scent if they have a favourite."],
+["Sanctuary Spa Pamper Hamper",30,"Amazon","https://www.amazon.co.uk/s?k=sanctuary+spa+pamper+hamper+gift+set",[18,99],["home"],"xbt",0,"Bath and body treats in one gift set. Shops often discount it, so compare first."],
+["Stanley Quencher tumbler (1.18L)",45,"Amazon","https://www.amazon.co.uk/s?k=stanley+quencher+h2.0+1.18l",[14,99],["sport","home"],"xb",1,"The big insulated cup with a handle and straw. Some colours cost less than others."],
+["Revlon One-Step hair dryer and volumiser",50,"Amazon","https://www.amazon.co.uk/s?k=revlon+one+step+hair+dryer+volumiser",[16,99],["tech"],"xb",0,"Dries and styles at the same time. There are several versions, so check which one you are buying."],
+["That's Not My Bunny touchy-feely book",6.99,"Amazon","https://www.amazon.co.uk/s?k=that%27s+not+my+bunny+usborne",[0,2],["stories","sensory"],"xbn",0,"A board book with patches to stroke on every page. A well-loved first book."],
+["Dear Zoo lift-the-flap book",7.99,"Amazon","https://www.amazon.co.uk/s?k=dear+zoo+board+book+rod+campbell",[1,3],["stories"],"xbn",0,"Lift each flap to see which animal the zoo sent. A classic for one and two-year-olds."],
+["Fisher-Price Rock-a-Stack rings",9,"Amazon","https://www.amazon.co.uk/s?k=fisher+price+rock+a+stack",[0.5,2],["sensory","build"],"xbn",0,"Five chunky rings to grab and stack on a rocking base."],
+["Sophie la girafe teether",15.99,"Amazon","https://www.amazon.co.uk/s?k=sophie+la+girafe+original+teether",[0,1],["sensory"],"xbn",0,"The natural rubber giraffe that babies chew and squeak. Comes in a gift box."],
+["Jellycat Bashful Beige Bunny (small)",18,"Amazon","https://www.amazon.co.uk/s?k=jellycat+bashful+beige+bunny+small",[0,99],["cuddly"],"xbnt",0,"Floppy ears and very soft fur. A lovely first cuddly, suitable from birth."],
+["Ewan the Dream Sheep",32.99,"Amazon","https://www.amazon.co.uk/s?k=ewan+the+dream+sheep",[0,2],["cuddly","music"],"xbn",0,"A soft sheep with a warm glow and gentle sounds for bedtime. A kind present for tired new parents."],
+["Casio F-91W digital watch",10.99,"Amazon","https://www.amazon.co.uk/s?k=casio+f-91w",[11,99],["tech"],"xbst",0,"The slim retro digital watch, with an alarm, stopwatch and light."],
+["Bananagrams word game",15.99,"Amazon","https://www.amazon.co.uk/s?k=bananagrams",[7,99],["games"],"xbst",0,"Race to use up your letter tiles. No board needed, and it packs into a banana pouch."],
+["Codenames word game",19.99,"Amazon","https://www.amazon.co.uk/s?k=codenames+board+game",[14,99],["games"],"xbst",0,"Two teams, one-word clues and a lot of arguing. Best with four or more players."],
+["Exploding Kittens card game",19.99,"Amazon","https://www.amazon.co.uk/dp/B08FXGYP5C",[7,99],["games"],"xbst",0,"Draw cards and try not to explode. Quick, silly and easy to learn, for 2 to 5 players."],
+["Moleskine classic notebook (large)",21.99,"Amazon","https://www.amazon.co.uk/dp/8883701127",[13,99],["create","stories"],"xbt",0,"A hardback notebook with 240 lined pages. Good for writers, students and list makers."],
+["Chilly's Original bottle (500ml)",24,"Amazon","https://www.amazon.co.uk/s?k=chillys+original+bottle+500ml",[11,99],["sport","home"],"xbt",0,"Keeps drinks cold for up to 24 hours or hot for 12. Pick a colour they'd choose."],
+["soundcore P20i wireless earbuds",29.99,"Amazon","https://www.amazon.co.uk/dp/B0BTYCJXBK",[13,99],["tech","music"],"xb",0,"Wireless earbuds with up to 30 hours of play using the case. Check what earbuds they already have."],
+["Lodge cast iron skillet (26cm)",42.53,"Amazon","https://www.amazon.co.uk/dp/B00006JSUA",[18,99],["home"],"xbw",0,"A heavy pan that goes from hob to oven and can last for decades. A solid wedding present."],
 ["LEGO Creator 3-in-1 Magical Unicorn (31140)",7.2,"Amazon","https://www.amazon.co.uk/s?k=lego+creator+31140",[7,99],["build","pretend"],"xbs",0,"Build a unicorn, then take it apart and turn it into a seahorse or a peacock. One model at a time."],
 ["Play-Doh Rainbow Animal Storage Set",10,"Amazon","https://www.amazon.co.uk/s?k=play+doh+rainbow+animal+storage+set+8+tubs",[3,10],["create","sensory"],"xb",0,"Eight tubs and 22 tools for making colourful animals. Everything packs back into the case."],
 ["Liar's UNO card game",5.99,"Amazon","https://www.amazon.co.uk/s?k=uno+liars+card+game",[7,99],["games"],"xbst",0,"A bluffing twist on UNO. Brilliant small gift for the whole family."],
@@ -439,6 +500,16 @@ const G = [
 ];
 // Ideas without one checked product: price guide + a search link. d = 1 means it can be given as a print-at-home or email voucher on the day.
 const IDEAS = [
+["Men's skincare gift set",[10,25],"men's skincare gift set",[18,99],[],"xbst",0,"Face wash and moisturiser in a box. Easy, useful and hard to get wrong."],
+["Fun socks gift box",[8,15],"novelty socks gift box",[16,99],[],"xbst",0,"Bright socks with their favourite food, animal or hobby on. Check the shoe size range."],
+["Leather wallet",[15,30],"mens leather wallet gift box",[16,99],[],"xb",0,"Something they will use every day. Look for real leather and a gift box."],
+["BBQ tool set",[20,40],"bbq tool set gift",[18,99],["home"],"xbt",0,"Tongs, spatula and fork for whoever runs the barbecue."],
+["Personalised whisky glass",[12,25],"personalised whisky glass",[18,99],["home"],"xbwt",0,"Their name or initials on a proper tumbler. Check the engraving time before you order."],
+["Hand cream gift set",[8,20],"hand cream gift set",[16,99],[],"xbst",0,"Three or more little tubes for a handbag, desk and bedside."],
+["Satin pillowcase and eye mask set",[10,25],"satin pillowcase and eye mask set",[16,99],["home"],"xbt",0,"A small treat for anyone who loves an early night."],
+["Initial necklace",[15,35],"initial necklace women gift box",[14,99],[],"xbt",0,"A simple necklace with their letter on it. Check the metal if they have sensitive skin."],
+["Cheese board and knife set",[15,35],"cheese board and knife set gift",[18,99],["home"],"xbwt",0,"For the couple who like having people round."],
+["Picnic basket for two",[30,50],"picnic basket for two",[18,99],["home","experience"],"bw",0,"A basket with plates and glasses for days out together."],
 ["Personalised chopping board",[15,30],"personalised wooden chopping board",[18,99],["home"],"wtx",0,"A keepsake for a couple's new kitchen."],
 ["Couples' photo frame",[10,25],"wedding photo frame mr and mrs",[18,99],["home"],"w",0,"Somewhere for the first wedding photo."],
 ["Board game night bundle",[15,40],"family board game",[8,99],["games"],"xbw",0,"Fun the whole household can share."],
@@ -455,8 +526,16 @@ const IDEAS = [
 ];
 // Real product photos, by gift name. Only add photos you have the right to use: your own, a retailer's affiliate feed, or Amazon's Creators API.
 const PHOTOS = {};
-const WHO = {any:[0,99],baby:[0,2],little:[3,5],kid:[6,9],tween:[10,12],teen:[13,17],adult:[18,99],family:[8,99]};
+const WHO = {any:[0,99],baby:[0,2],little:[3,5],kid:[6,9],tween:[10,12],teen:[13,17],adult:[18,99],man:[18,99],woman:[18,99],family:[8,99]};
 const OCC = {christmas:"x",birthday:"b",secret:"s",wedding:"w",newbaby:"n",thanks:"t"};
+// Picking Man or Woman puts these gifts first. Everything else that suits an adult still shows below them.
+const FOR = {"man":["Carhartt knit cuffed beanie","LEGO Speed Champions '65 Ford Mustang (77262)","BBQ tool set","Fun socks gift box","Personalised whisky glass","Casio F-91W digital watch","Lodge cast iron skillet (26cm)","soundcore P20i wireless earbuds"],"woman":["LEGO Botanicals Mini Orchid (10343)","Yankee Candle Clean Cotton (large jar)","Stanley Quencher tumbler (1.18L)","Hand cream gift set","Satin pillowcase and eye mask set","LEGO Botanicals Rocking Plants","Jellycat Bashful Beige Bunny (small)","Moleskine classic notebook (large)"]};
+// These show only for that choice, or when no choice is made (Any adult, Anyone).
+const ONLY = {"man":["Philips OneBlade 360 trimmer","Men's skincare gift set","Leather wallet"],"woman":["Sanctuary Spa Pamper Hamper","Revlon One-Step hair dryer and volumiser","Initial necklace"]};
+const suits = (name,who) => !Object.keys(ONLY).some(k => ONLY[k].includes(name) && k !== who && !["any","adult"].includes(who));
+const madeFor = (name,who) => Number(!!(FOR[who]?.includes(name) || ONLY[who]?.includes(name)));
+// For a man or woman, gifts made with small children in mind come last.
+const grownUp = (r,who) => Number(!FOR[who] || r.ages[0] >= 8 || r.tags.includes("games"));
 const TIERS = [10,20,30,40,50,999];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -469,6 +548,38 @@ try { const s = JSON.parse(localStorage.getItem("pf") || "{}"); if (TIERS.includ
 $("tiers").innerHTML = TIERS.map(v => `<button type="button" data-v="${v}">${v > 100 ? "£50+" : "£" + v}</button>`).join("");
 $("chips").innerHTML = INTS.map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${picked.has(k)}"><img src="img/cat/${k}.jpg" alt="" width="480" height="360" loading="lazy"><span>${l}</span></button>`).join("");
 const illustrations={
+  "Carhartt knit cuffed beanie": "art/carhartt-knit-cuffed-beanie.svg",
+  "LEGO Speed Champions '65 Ford Mustang (77262)": "art/lego-speed-champions-65-ford-mustang-77262.svg",
+  "Philips OneBlade 360 trimmer": "art/philips-oneblade-360-trimmer.svg",
+  "LEGO Botanicals Mini Orchid (10343)": "art/lego-botanicals-mini-orchid-10343.svg",
+  "Yankee Candle Clean Cotton (large jar)": "art/yankee-candle-clean-cotton-large-jar.svg",
+  "Sanctuary Spa Pamper Hamper": "art/sanctuary-spa-pamper-hamper.svg",
+  "Stanley Quencher tumbler (1.18L)": "art/stanley-quencher-tumbler-1-18l.svg",
+  "Revlon One-Step hair dryer and volumiser": "art/revlon-one-step-hair-dryer-and-volumiser.svg",
+  "Men's skincare gift set": "art/men-s-skincare-gift-set.svg",
+  "Leather wallet": "art/leather-wallet.svg",
+  "BBQ tool set": "art/bbq-tool-set.svg",
+  "Personalised whisky glass": "art/personalised-whisky-glass.svg",
+  "Fun socks gift box": "art/fun-socks-gift-box.svg",
+  "Initial necklace": "art/initial-necklace.svg",
+  "Satin pillowcase and eye mask set": "art/satin-pillowcase-and-eye-mask-set.svg",
+  "Hand cream gift set": "art/hand-cream-gift-set.svg",
+  "Fisher-Price Rock-a-Stack rings": "art/fisher-price-rock-a-stack-rings.svg",
+  "Sophie la girafe teether": "art/sophie-la-girafe-teether.svg",
+  "That's Not My Bunny touchy-feely book": "art/that-s-not-my-bunny-touchy-feely-book.svg",
+  "Dear Zoo lift-the-flap book": "art/dear-zoo-lift-the-flap-book.svg",
+  "Jellycat Bashful Beige Bunny (small)": "art/jellycat-bashful-beige-bunny-small.svg",
+  "Ewan the Dream Sheep": "art/ewan-the-dream-sheep.svg",
+  "Casio F-91W digital watch": "art/casio-f-91w-digital-watch.svg",
+  "Exploding Kittens card game": "art/exploding-kittens-card-game.svg",
+  "soundcore P20i wireless earbuds": "art/soundcore-p20i-wireless-earbuds.svg",
+  "Codenames word game": "art/codenames-word-game.svg",
+  "Bananagrams word game": "art/bananagrams-word-game.svg",
+  "Chilly's Original bottle (500ml)": "art/chilly-s-original-bottle-500ml.svg",
+  "Moleskine classic notebook (large)": "art/moleskine-classic-notebook-large.svg",
+  "Lodge cast iron skillet (26cm)": "art/lodge-cast-iron-skillet-26cm.svg",
+  "Cheese board and knife set": "art/cheese-board-and-knife-set.svg",
+  "Picnic basket for two": "art/picnic-basket-for-two.svg",
   "LEGO Creator 3-in-1 Magical Unicorn (31140)": "art/lego-creator-3-in-1-magical-unicorn-31140.svg",
   "Play-Doh Rainbow Animal Storage Set": "art/play-doh-rainbow-animal-storage-set.svg",
   "Liar's UNO card game": "art/liar-s-uno-card-game.svg",
@@ -526,10 +637,20 @@ const illustrations={
   "Big cuddly soft toy": "art/big-cuddly-soft-toy.svg",
   "Kids' digital camera": "art/kids-digital-camera.svg"
 };
+// Saved gifts live in this browser only. A shared link carries gift ids, nothing about the person.
+const giftId = name => name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+let saved = [];
+try { const v = JSON.parse(localStorage.getItem("pf-list") || "[]"); if (Array.isArray(v)) saved = v.filter(x => typeof x === "string"); } catch (e) {}
+let sharedIds = [];
+const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6C20.5 15.4 12 20.5 12 20.5z"/></svg>';
+function saveBtn(name){
+ const on = saved.includes(giftId(name));
+ return `<button type="button" class="save" data-save="${esc(giftId(name))}" aria-pressed="${on}" aria-label="Save ${esc(name)} to my list">${heart}</button>`;
+}
 function pic(tag,img,name){
  const palette=["#e4f5ff","#ffefca","#ffe2ea","#e2f9ef","#f0e7ff"];
  const tint=palette[name.length%palette.length];
- return `<div class="pic" style="background:radial-gradient(ellipse at 48% 42%,#fff9,${tint} 75%),${tint}"><img src="${esc(illustrations[name])}" alt="${esc(name)} illustration" loading="lazy"><span class="ill">Illustration</span></div>`;
+ return `<div class="pic" style="background:radial-gradient(ellipse at 48% 42%,#fff9,${tint} 75%),${tint}"><img src="${esc(illustrations[name])}" alt="${esc(name)} illustration" loading="lazy"><span class="ill">Illustration</span>${saveBtn(name)}</div>`;
 }
 // Links to external product pages, not images for redistribution.
 const photoPages={
@@ -702,6 +823,28 @@ const shops = {
   "Hamleys":"hamleys.com", "Early Learning Centre":"elc.co.uk", "John Lewis":"johnlewis.com", "The Range":"therange.co.uk", "Very":"very.co.uk", "eBay UK":"ebay.co.uk"
 };
 const listings = {
+  "Carhartt knit cuffed beanie":{"Carhartt":"https://www.carhartt.com/en-gb/p/knit-cuffed-beanie/A18"},
+  "LEGO Speed Champions '65 Ford Mustang (77262)":{"Argos":"https://www.argos.co.uk/product/8564081"},
+  "Philips OneBlade 360 trimmer":{"Argos":"https://www.argos.co.uk/product/4190088","Superdrug":"https://www.superdrug.com/p/848637"},
+  "LEGO Botanicals Mini Orchid (10343)":{"LEGO":"https://www.lego.com/en-gb/product/mini-orchid-10343","Argos":"https://www.argos.co.uk/product/4465452","John Lewis":"https://www.johnlewis.com/lego-botanicals-mini-orchid-faux-plant-set-for-adults-10343/p112772626"},
+  "Yankee Candle Clean Cotton (large jar)":{"Argos":"https://www.argos.co.uk/product/1235403","Tesco":"https://www.tesco.com/shop/en-GB/products/317189216"},
+  "Sanctuary Spa Pamper Hamper":{"Boots":"https://www.boots.com/sanctuary-spa-pamper-hamper-gift-set-10330382"},
+  "Stanley Quencher tumbler (1.18L)":{"John Lewis":"https://www.johnlewis.com/stanley-1913-quencher-2-0-stainless-steel-flowstate-tumbler-1-18l/p112931804","GO Outdoors":"https://www.gooutdoors.co.uk/products/stanley-quencher-h2-0-flowstate-tumbler-1-18l-sky-blue-803841"},
+  "Revlon One-Step hair dryer and volumiser":{"Argos":"https://www.argos.co.uk/product/2072751","John Lewis":"https://www.johnlewis.com/revlon-one-step-volumiser-hair-styler-black/p113925268"},
+  "Fisher-Price Rock-a-Stack rings":{"Argos":"https://www.argos.co.uk/product/5495751"},
+  "Sophie la girafe teether":{"John Lewis":"https://www.johnlewis.com/sophie-la-girafe-teether-in-gift-box/p231050761","Hamleys":"https://www.hamleys.com/sophie-la-girafe-original-teether"},
+  "That's Not My Bunny touchy-feely book":{"Waterstones":"https://www.waterstones.com/book/9780746066928"},
+  "Dear Zoo lift-the-flap book":{"Scholastic":"https://shop.scholastic.co.uk/products/Dear-Zoo-Rod-Campbell-9781529074932"},
+  "Jellycat Bashful Beige Bunny (small)":{"Jellycat":"https://jellycat.com/bashful-beige-bunny/?sku=BASS6B"},
+  "Ewan the Dream Sheep":{"Sweet Dreamers":"https://sweetdreamers.co.uk/collections/ewan-the-dream-sheep"},
+  "Casio F-91W digital watch":{"Argos":"https://www.argos.co.uk/product/2533393","Casio":"https://www.casio.co.uk/f-91w-1xy"},
+  "Bananagrams word game":{"Waterstones":"https://www.waterstones.com/product/bananagrams/0856739001159","Zatu":"https://zatu.com/products/bananagrams"},
+  "Codenames word game":{"Hobbycraft":"https://www.hobbycraft.co.uk/codenames-2025-edition/6884641000.html"},
+  "Exploding Kittens card game":{"John Lewis":"https://www.johnlewis.com/exploding-kittens-game/p3114234","The Entertainer":"https://www.thetoyshop.com/games/card-games/Exploding-Kittens-Original-Edition-Game/p/583308"},
+  "Moleskine classic notebook (large)":{"Bradbury Art":"https://www.bradburyart.co.uk/products/ms-large-ruled-notebook"},
+  "Chilly's Original bottle (500ml)":{"John Lewis":"https://www.johnlewis.com/chillys-vacuum-insulated-leak-proof-drinks-bottle-500ml/emerald/p4247240","Very":"https://www.very.co.uk/chillys-original-bottle-500ml/1601310374.prd"},
+  "soundcore P20i wireless earbuds":{"Anker":"https://www.anker.com/uk/products/a3949"},
+  "Lodge cast iron skillet (26cm)":{"The Artisan Food Company":"https://theartisanfoodcompany.com/product/lodge-round-skillet-cast-iron-26cm"},
   "Giftie Badge Maker":{"Argos":"https://www.argos.co.uk/product/8982601"},
   "LEGO Creator 3-in-1 Magical Unicorn (31140)":{"Argos":"https://www.argos.co.uk/product/3128642"},
   "Play-Doh Rainbow Animal Storage Set":{"Argos":"https://www.argos.co.uk/product/7122448"},
@@ -858,7 +1001,7 @@ function photos(r){
 }
 function card(r){
   if (r.k === "p") return `<article class="card">${pic(r.tag, r.img, r.name)}<div class="body"><h3>${esc(r.name)}</h3>
-<div class="line">${r.ages ? `<span>Age guide: ${r.ages[1]===99 ? r.ages[0]+"+" : r.ages.join("–")}</span>` : ""}${r.pop ? '<span class="pop">Popular pick</span>' : ''}</div><div class="fast">${esc(r.speed)}</div>
+<div class="line">${r.ages ? `<span>Age guide: ${r.ages[1]===99 ? r.ages[0]+"+" : r.ages[0]===.5 ? "6 months to "+r.ages[1]+" years" : r.ages.join("–")}</span>` : ""}${r.pop ? '<span class="pop">Popular pick</span>' : ''}</div><div class="fast">${esc(r.speed)}</div>
 <p class="why">${esc(r.why)}</p>${demo(r.name)}</div>
 ${photos(r)}<div class="btns"><a class="buy" href="${esc(tagged(r.url))}" target="_blank" rel="noopener sponsored">${r.url.includes("/dp/") ? "See photos &amp; price" : "Search"} on ${esc(r.shop)}</a>${r.shop !== "Amazon" ? `<a class="alt" href="${esc(amz(r.name))}" target="_blank" rel="noopener sponsored">Compare on Amazon</a>` : ""}${priceBox(r)}${shopPhoto(r)}</div>${compare(r)}</article>`;
   const link = r.q.startsWith("http") ? r.q : amz(r.q), where = r.q.startsWith("http") ? new URL(r.q).hostname.replace("www.","") : "Amazon";
@@ -884,21 +1027,37 @@ function render(presetKey){
   for (const x of $("tiers").querySelectorAll("[data-v]")) x.setAttribute("aria-pressed", x.classList.toggle("on", +x.dataset.v === budget));
   const score = tags => picked.size ? tags.filter(t => picked.has(t)).length : 0;
   const likes = tags => !picked.size || score(tags) > 0;
+  const gift = g => ({k:"p", ages:g[4], tags:g[5], name:g[0], price:currentPrices(g[0])[0]?.pence/100 || g[1], shop:g[2], url:g[3], pop:g[7], why:g[8], img:PHOTOS[g[0]] || "", tag:(g[5].find(t => picked.has(t)) || g[5][0]), speed:(SHOP[g[2]] || [0, SLOW])[1], s:score(g[5]) * 100 + g[1] / Math.min(budget, 150) * 50 + g[7] * 20});
+  const idea = i => ({k:"i", ages:i[3], tags:i[4], name:i[0], price:i[1][0], range:i[1], q:i[2], day:i[6], why:i[7], pop:0, tag:i[4][0], s:score(i[4]) * 100 + 10});
   rows = [];
   if (when !== "day") rows = G.filter(g => (currentPrices(g[0])[0]?.pence/100 || g[1]) <= budget && overlap(g[4], w) && g[6].includes(o) && likes(g[5]) && (when !== "fast" || (SHOP[g[2]] || [0])[0]))
-    .map(g => ({k:"p", ages:g[4], tags:g[5], name:g[0], price:currentPrices(g[0])[0]?.pence/100 || g[1], shop:g[2], url:g[3], pop:g[7], why:g[8], img:PHOTOS[g[0]] || "", tag:(g[5].find(t => picked.has(t)) || g[5][0]), speed:(SHOP[g[2]] || [0, SLOW])[1], s:score(g[5]) * 100 + g[1] / Math.min(budget, 150) * 50 + g[7] * 20}));
+    .map(gift);
   rows = rows.concat(IDEAS.filter(i => i[1][0] <= budget && overlap(i[3], w) && i[5].includes(o) && likes(i[4]) && (when !== "day" || i[6]) && (when !== "fast" || i[6]))
-    .map(i => ({k:"i", tags:i[4], name:i[0], price:i[1][0], range:i[1], q:i[2], day:i[6], why:i[7], pop:0, tag:i[4][0], s:score(i[4]) * 100 + 10})));
+    .map(idea));
+  const who = $("who").value;
+  rows = rows.filter(r => suits(r.name, who));
   for (const r of rows) r.coverage=Math.min(2,currentPrices(r.name).length);
-  const f = {fit:(a,c) => score(c.tags)-score(a.tags) || c.coverage-a.coverage || direct(c)-direct(a) || c.s - a.s, low:(a,c) => a.price - c.price, high:(a,c) => c.price - a.price, viral:(a,c) => c.pop - a.pop || c.s - a.s}[sort];
+  const f = {fit:(a,c) => score(c.tags)-score(a.tags) || madeFor(c.name,who)-madeFor(a.name,who) || grownUp(c,who)-grownUp(a,who) || c.coverage-a.coverage || direct(c)-direct(a) || c.s - a.s, low:(a,c) => a.price - c.price, high:(a,c) => c.price - a.price, viral:(a,c) => c.pop - a.pop || c.s - a.s}[sort];
   rows.sort(f);
   if(inVideos){
     const selected=currentList==="five"?tiktokPicks:currentList==="creative"?creativePicks:[...new Set([...creativePicks,...tiktokPicks])];
     rows=rows.filter(r=>selected.includes(r.name)).sort((a,b)=>selected.indexOf(a.name)-selected.indexOf(b.name));
   }
+  const ids = currentList==="saved" ? saved : currentList==="shared" ? sharedIds : null;
+  $("list-nav").hidden = !ids;
+  document.querySelector(".sort").hidden = !!ids;
+  if(ids){
+    const all = [...G.map(gift), ...IDEAS.map(idea)];
+    rows = ids.map(id => all.find(r => giftId(r.name)===id)).filter(Boolean);
+    $("list-title").textContent = currentList==="saved" ? "My gift list" : "A gift list for you";
+    $("list-note").textContent = currentList==="saved" ? "Saved on this device only. Share it so family can see what to buy." : "Someone shared these gift ideas with you. Tap a heart to keep one on your own list.";
+    $("list-status").textContent = "";
+    $("list-share").hidden = !rows.length;
+    $("list-clear").hidden = currentList!=="saved" || !rows.length;
+  }
   const lim = budget > 100 ? "any budget" : gbp(budget) + " budget";
-  $("count").textContent = rows.length ? `${rows.length} gift idea${rows.length > 1 ? "s" : ""}, ${lim}` : "No matches yet";
-  $("grid").innerHTML = rows.length ? rows.map(card).join("") : `<div class="empty">Nothing fits yet. Try fewer interests or choose "Anyone".</div>`;
+  $("count").textContent = ids ? `${rows.length} gift${rows.length===1 ? "" : "s"}` : rows.length ? `${rows.length} gift idea${rows.length > 1 ? "s" : ""}, ${lim}` : "No matches yet";
+  $("grid").innerHTML = rows.length ? rows.map(card).join("") : ids ? `<div class="empty">${currentList==="saved" ? "Nothing saved yet. Tap the heart on any gift to add it here." : "These gifts aren't on the site any more. Try the finder above."}</div>` : `<div class="empty">Nothing fits yet. Try fewer interests or choose "Anyone".</div>`;
 }
 function dip(){
   const box = $("dip");
@@ -915,8 +1074,8 @@ function ship(){
 }
 function shortcut(key){
   const games = key === "games", email = key === "email";
-  budget = games ? 20 : email ? 50 : 10;
-  $("who").value = games ? "family" : "any";
+  budget = games ? 20 : email ? 50 : key === "him" || key === "her" ? 30 : 10;
+  $("who").value = games ? "family" : key === "him" ? "man" : key === "her" ? "woman" : "any";
   $("occ").value = "birthday";
   $("when").value = email ? "day" : "any";
   $("sort").value = "fit";
@@ -963,10 +1122,55 @@ const setCookies = v => { try { localStorage.setItem("pf-cookies", v); } catch (
 $("cookieyes").addEventListener("click", () => setCookies("yes"));
 $("cookieno").addEventListener("click", () => setCookies("no"));
 $("cookieset").addEventListener("click", () => cookies(true));
+function countList(){ $("mylist").textContent = saved.length ? `My list (${saved.length})` : "My list"; }
+function keep(){ try { localStorage.setItem("pf-list", JSON.stringify(saved)); } catch (e) {} countList(); }
+document.addEventListener("click", e => {
+  const b = e.target.closest(".save"); if (!b) return;
+  const id = b.dataset.save;
+  saved = saved.includes(id) ? saved.filter(x => x!==id) : [...saved, id];
+  keep();
+  for (const x of document.querySelectorAll(".save")) x.setAttribute("aria-pressed", saved.includes(x.dataset.save));
+});
+$("mylist").addEventListener("click", () => { render("saved"); $("results").scrollIntoView(); });
+$("list-back").addEventListener("click", () => { render(); $("results").scrollIntoView(); });
+$("list-clear").addEventListener("click", () => { saved = []; keep(); render("saved"); });
+$("list-share").addEventListener("click", async () => {
+  const url = "https://pressiefinder.co.uk/?gifts=" + rows.map(r => giftId(r.name)).join(",");
+  try {
+    if (navigator.share) { await navigator.share({title:"Gift list from Pressie Finder", text:"Some gift ideas:", url}); return; }
+    await navigator.clipboard.writeText(url);
+    $("list-status").textContent = "Link copied. Paste it into a message.";
+  } catch (e) { if (e.name !== "AbortError") $("list-status").textContent = "Copy this link: " + url; }
+});
+// Birthday reminder: a calendar file made on the visitor's device. Nothing is sent anywhere.
+$("remind").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("rname").value.trim(), date = $("rdate").value;
+  if (!name || !/^\d{4}-\d{2}-\d{2}$/.test(date)) { $("rstatus").textContent = "Add a name and a date first."; return; }
+  const day = date.replace(/-/g,"").replace(/0229$/,"0228"); // 29 Feb would only repeat in leap years
+  const next = new Date(Date.UTC(+day.slice(0,4), +day.slice(4,6)-1, +day.slice(6)+1)).toISOString().slice(0,10).replace(/-/g,"");
+  const text = name.replace(/[\\;,]/g, "\\$&");
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Pressie Finder//Birthday reminder//EN","BEGIN:VEVENT",
+    "UID:" + Date.now() + "-" + Math.random().toString(36).slice(2) + "@pressiefinder.co.uk",
+    "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d+/g,""),
+    "DTSTART;VALUE=DATE:" + day, "DTEND;VALUE=DATE:" + next, "RRULE:FREQ=YEARLY", "TRANSP:TRANSPARENT",
+    "SUMMARY:" + text + "'s birthday", "DESCRIPTION:Find a present: https://pressiefinder.co.uk/",
+    "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:" + text + "'s birthday is in 14 days","TRIGGER:-P14D","END:VALARM","END:VEVENT","END:VCALENDAR",""].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar"})); a.download = "birthday-reminder.ics";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  $("rstatus").textContent = "Calendar file ready. Open it to add the reminder.";
+});
+countList();
 ship();
-const preset = new URLSearchParams(location.search).get("list");
-if (["ten","games","email","five","videos","creative"].includes(preset)) shortcut(preset);
-else render();
+sharedIds = (new URLSearchParams(location.search).get("gifts") || "").split(",").filter(Boolean).slice(0,60);
+// Gift guides link here with ?age=tween&budget=20
+const q = new URLSearchParams(location.search);
+if (Object.hasOwn(WHO, q.get("age"))) { $("who").value = q.get("age"); picked.clear(); for (const x of $("chips").querySelectorAll("[data-k]")) x.setAttribute("aria-pressed", "false"); $("occ").value = "birthday"; $("when").value = "any"; }
+if (TIERS.includes(+q.get("budget"))) budget = +q.get("budget");
+const preset = q.get("list");
+if (["ten","games","email","him","her","five","videos","creative"].includes(preset)) shortcut(preset);
+else render(sharedIds.length ? "shared" : undefined);
 cookies(false);
 }
 </script>

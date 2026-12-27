@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 152" width="600" height="456">
+<defs>
+<radialGradient id="bg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#f2fffb"/><stop offset="1" stop-color="#c3e9ea"/></radialGradient>
+<radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#16294a" stop-opacity=".28"/><stop offset="1" stop-color="#16294a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="200" height="152" fill="url(#bg)"/>
+<g fill="#fff" opacity=".9"><circle cx="22" cy="24" r="2"/><circle cx="178" cy="30" r="1.6"/><circle cx="170" cy="122" r="2.2"/><circle cx="30" cy="118" r="1.4"/></g>
+<path d="M24 104l1.2 2.600 2.600 1.200-2.600 1.200-1.200 2.600-1.200-2.600-2.600-1.200 2.600-1.200z" fill="#8ec2ef"/>
+<g stroke="#16294a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="100" cy="136" rx="66" ry="6" fill="url(#sh)" stroke="none"/>
+<rect x="90" y="40" width="20" height="12" fill="#d7deea"/><rect x="82" y="18" width="36" height="24" rx="4" fill="#2b3b5c"/><path d="M76 50h48q6 0 6 6v68q0 6-6 6H76q-6 0-6-6V56q0-6 6-6z" fill="#4fa3e0"/><path d="M78 92h44v20h-44z" fill="#fffdf6" stroke-width="2"/><path d="M90 102h20" stroke-width="2.500"/><path d="M74 72v12" stroke="#fff" stroke-opacity=".7" stroke-width="4"/><path d="M34 116q8-9 16 0t16 0M134 116q8-9 16 0t16 0" fill="none" stroke="#2f5bd3"/>
+</g></svg>

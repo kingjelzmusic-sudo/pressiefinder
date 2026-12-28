@@ -200,7 +200,7 @@ footer{background:var(--wine);color:#d9e6f7;font-size:14px;padding-block:36px 96
 footer p{margin:.5em 0;max-width:80ch}
 footer a{color:#fff}
 footer .logo{color:#fff;margin-bottom:12px}
-#cookie{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;max-width:560px;margin-inline:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px rgba(19,33,58,.3);padding:16px 18px;font-size:15px}
+#cookie{position:relative;margin:0 0 20px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px rgba(19,33,58,.3);padding:16px 18px;font-size:15px}
 #cookie p{margin:0 0 12px}
 #cookie div{display:flex;gap:8px;flex-wrap:wrap}
 #cookie button{flex:1 1 0;font:600 16px Fredoka,sans-serif;min-height:46px;border-radius:12px;cursor:pointer;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
@@ -255,6 +255,7 @@ header nav{justify-content:space-between}
 </div></div></header>
 <div class="wrap">
 <form class="panel" id="f">
+<div id="cookie" role="dialog" aria-label="Cookies" hidden><p>Can we use Google Analytics cookies to see which gifts people like? It helps us pick better presents. No ads, and we never sell your data.</p><div><button type="button" class="yes" id="cookieyes">Accept</button><button type="button" id="cookieno">Reject</button></div></div>
 <div class="chips" aria-label="Quick picks" role="group" style="margin-bottom:20px">
 <button type="button" data-preset="him">Gifts for him</button>
 <button type="button" data-preset="her">Gifts for her</button>
@@ -322,6 +323,7 @@ header nav{justify-content:space-between}
     <li><a href="/birthday-gifts-for-4-year-olds/">Birthday gifts for a 4 year old</a></li>
     <li><a href="/birthday-gifts-for-5-year-olds/">Birthday gifts for a 5 year old</a></li>
     <li><a href="/birthday-gifts-for-6-to-9-year-olds/">Birthday gifts for 6 to 9 year olds</a></li>
+    <li><a href="/gifts/10-year-old-under-20/">Gifts for 10-year-olds under £20</a></li>
     <li><a href="/party-bag-fillers/">Party bag fillers</a></li>
     <li><a href="/bigger-birthday-presents/">Bigger birthday presents to club together for</a></li>
     <li><a href="/january-sales-kids-gifts/">January sales gift ideas for kids</a></li>
@@ -467,7 +469,6 @@ header nav{justify-content:space-between}
     </ul>
 </section>
 <button type="button" id="fab">Lucky dip</button>
-<div id="cookie" role="dialog" aria-label="Cookies" hidden><p>Can we use Google Analytics cookies to see which gifts people like? It helps us pick better presents. No ads, and we never sell your data.</p><div><button type="button" class="yes" id="cookieyes">Accept</button><button type="button" id="cookieno">Reject</button></div></div>
 <footer><div class="wrap">
 <div class="logo">Pressie Finder</div>
 <p><strong>Popular picks</strong> come from the toy industry's official <a href="https://www.madeformums.com/news/product-news/dreamtoys-2026-top-toy-list-revealed/">DreamToys 2026 list</a> and the <a href="https://www.which.co.uk/news/article/trending-toys-and-where-to-find-them-cheapest-abtng5w466TT">Which?</a> and <a href="https://www.madeformums.com/reviews/must-have-toys-for-christmas-from-the-biggest-sellers/">MadeForMums</a> Christmas 2026 trend guides.</p>
@@ -1275,6 +1276,7 @@ function cookies(show){
   let c = ""; try { c = localStorage.getItem("pf-cookies") || ""; } catch (e) {}
   if (c === "yes") loadGA();
   $("cookie").hidden = !(live && GA_ID && (show || !c));
+  if (show && !$("cookie").hidden) $("cookie").scrollIntoView({block:"center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
 }
 const setCookies = v => { try { localStorage.setItem("pf-cookies", v); } catch (e) {} if (v === "no" && window.gtag) location.reload(); cookies(false); };
 $("cookieyes").addEventListener("click", () => setCookies("yes"));
@@ -1332,5 +1334,6 @@ else render(sharedIds.length ? "shared" : undefined);
 cookies(false);
 }
 </script>
+<script type="text/javascript" src="https://s.skimresources.com/js/315506X1804399.skimlinks.js"></script>
 </body>
 </html>

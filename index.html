@@ -250,7 +250,7 @@ header nav{justify-content:space-between}
 </div></div></header>
 <div class="wrap">
 <form class="panel" id="f">
-<div id="cookie" role="dialog" aria-label="Cookies" hidden><p>Can we use Google Analytics cookies to see which gifts people like? It helps us pick better presents. No ads, and we never sell your data.</p><div><button type="button" class="yes" id="cookieyes">Accept</button><button type="button" id="cookieno">Reject</button></div></div>
+<div id="cookie" role="dialog" aria-label="Cookies" hidden><p>Can we use cookies? Google Analytics shows us which gifts people like, and Skimlinks lets some shop links earn us a small commission. It costs you nothing, and we never sell your data. <a href="/about/#privacy">More about privacy</a></p><div><button type="button" class="yes" id="cookieyes">Accept</button><button type="button" id="cookieno">Reject</button></div></div>
 <div class="chips" aria-label="Quick picks" role="group" style="margin-bottom:20px">
 <button type="button" data-preset="him">Gifts for him</button>
 <button type="button" data-preset="her">Gifts for her</button>
@@ -293,7 +293,7 @@ header nav{justify-content:space-between}
 <section id="dip" aria-live="polite"></section>
 <div class="bar"><div><h2 id="count">Gift ideas</h2><p class="checked">Any shop price shown excludes delivery and disappears 24 hours after we checked it. Check age, stock and total at the shop.</p></div>
 <div class="sort"><label for="sort">Sort</label><select id="sort"><option value="fit">Best fit</option><option value="viral">Most popular first</option><option value="low">Lower budgets first</option><option value="high">Higher budgets first</option></select></div></div>
-<p class="adnote"><b>#ad</b>We may earn commission from Amazon links at no extra cost to you.</p>
+<p class="adnote"><b>#ad</b>We may earn commission from Amazon and other shop links at no extra cost to you.</p>
 <div class="grid" id="grid"></div>
 <section class="remind" aria-labelledby="remind-title">
 <h2 id="remind-title">Never forget a birthday</h2>
@@ -324,7 +324,7 @@ header nav{justify-content:space-between}
 <section class="wrap" id="all-gifts" aria-labelledby="all-gifts-h">
   <h2 id="all-gifts-h">All our gift ideas</h2>
   <p>Every gift in Pressie Finder, grouped by who it suits and listed by guide price. Guide prices exclude delivery and change often, so check the price, age guide and stock at the shop before you buy.</p>
-  <p><b>#ad</b> As an Amazon Associate we earn from qualifying purchases.</p>
+  <p><b>#ad</b> As an Amazon Associate we earn from qualifying purchases. We may also earn from other shop links through Skimlinks.</p>
     <details data-w="b"><summary>Gifts for babies and toddlers</summary>
     <ul>
       <li data-w="b"><strong>The Very Hungry Caterpillar board book</strong>: Age guide 0–3. Guide price £5. <a href="https://www.amazon.co.uk/dp/0241003008?tag=pressiefinder-21" rel="sponsored noopener" target="_blank">See on Amazon</a></li>
@@ -579,7 +579,7 @@ header nav{justify-content:space-between}
 <p><strong>Popular picks</strong> are well-known gifts that thousands of shoppers have bought and rated highly. We check each gift's reviews and who it suits before adding it.</p>
 <p>Cartoons are illustrative. Designs and packaging may vary. Follow the photo links to see the product and check its edition before buying.</p>
 <p><strong>Check prices and stock with each shop.</strong> Prices and stock change often, so check at checkout before you buy. Same-day and next-day delivery depend on your postcode and Prime.</p>
-<p><strong>#ad</strong> As an Amazon Associate we earn from qualifying purchases. This costs you nothing extra.</p>
+<p><strong>#ad</strong> As an Amazon Associate we earn from qualifying purchases. We may also earn from other shop links through Skimlinks. This costs you nothing extra.</p>
 <p><a href="https://commons.wikimedia.org/wiki/File:Dobble_jeu.jpg">Dobble jeu</a> by zizou man, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Playing_Dobble.jpg">Playing Dobble</a> by Dan Hughes, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Game in play, edition may vary.</p>
 <p><a href="/gifts/">Gift guides</a> · <a href="/about/">About us and privacy</a></p>
 <p>We only use analytics cookies if you say yes. <button type="button" class="linkbtn" id="cookieset">Cookie settings</button></p>
@@ -1245,7 +1245,7 @@ function dip(){
   if (!rows.length) { box.className = "show"; box.innerHTML = `<div><h2>Lucky dip</h2><p>Nothing to pick from yet. Try a bigger budget or a different occasion.</p></div>`; return; }
   const r = rows[Math.floor(Math.random() * rows.length)];
   box.className = ""; void box.offsetWidth;
-  box.innerHTML = `<div><h2>Your <span>lucky dip</span></h2><p>#ad · Amazon affiliate link</p><p>One surprise pick from ${rows.length} gifts that match your budget and filters.</p><button type="button" id="again">Dip again</button><button type="button" id="close">Close</button></div>${card(r)}`;
+  box.innerHTML = `<div><h2>Your <span>lucky dip</span></h2><p>#ad · affiliate link</p><p>One surprise pick from ${rows.length} gifts that match your budget and filters.</p><button type="button" id="again">Dip again</button><button type="button" id="close">Close</button></div>${card(r)}`;
   box.className = "show";
   $("again").onclick = dip; $("close").onclick = () => { box.className = ""; };
   box.scrollIntoView({block:"nearest"});
@@ -1293,11 +1293,11 @@ function loadGA(){
 }
 function cookies(show){
   let c = ""; try { c = localStorage.getItem("pf-cookies") || ""; } catch (e) {}
-  if (c === "yes") loadGA();
+  if (c === "yes") { loadGA(); if (window.pfLoadSkim) window.pfLoadSkim(); }
   $("cookie").hidden = !(live && GA_ID && (show || !c));
   if (show && !$("cookie").hidden) $("cookie").scrollIntoView({block:"center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
 }
-const setCookies = v => { try { localStorage.setItem("pf-cookies", v); } catch (e) {} if (v === "no" && window.gtag) location.reload(); cookies(false); };
+const setCookies = v => { try { localStorage.setItem("pf-cookies", v); } catch (e) {} if (v === "no" && (window.gtag || window.pfSkimLoaded)) location.reload(); cookies(false); };
 $("cookieyes").addEventListener("click", () => setCookies("yes"));
 $("cookieno").addEventListener("click", () => setCookies("no"));
 $("cookieset").addEventListener("click", () => cookies(true));
@@ -1353,6 +1353,6 @@ else render(sharedIds.length ? "shared" : undefined);
 cookies(false);
 }
 </script>
-<script type="text/javascript" src="https://s.skimresources.com/js/315506X1804399.skimlinks.js"></script>
+<script src="/consent.js"></script>
 </body>
 </html>
